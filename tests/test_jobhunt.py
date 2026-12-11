@@ -231,3 +231,16 @@ class TestFamilyEvidence:
     def test_test_postings_are_penalised(self):
         from jobhunt.score import penalties
         assert penalties("Development Coordinator (TEST)", "", "full_time", None)[0] >= 25
+
+
+class TestRescoreStable:
+    def test_rescoring_keeps_pay_text(self):
+        from jobhunt.pipeline import build_row, score_row
+        stub = {"title": "Research Associate", "company": "Example", "location": "New York, NY",
+                "description": "Pay Range: $58,000 - $62,000. 35 hours per week.",
+                "url": "https://example-ats.test/x/9", "application_url": "https://example-ats.test/x/9"}
+        first = score_row(build_row(dict(stub)))
+        again = score_row(build_row(dict(stub, salary_min=first["salary_min"], salary_max=first["salary_max"],
+                                         salary_text="")))
+        assert first["salary_text"] != "UNKNOWN"
+        assert again["salary_text"] == first["salary_text"]

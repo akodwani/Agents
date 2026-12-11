@@ -29,6 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("crawl"); c.add_argument("-n", "--employers", type=int, default=40)
     r = sub.add_parser("run"); r.add_argument("-i", "--iterations", type=int, default=12)
     r.add_argument("-n", "--employers", type=int, default=40)
+    r.add_argument("--recrawl", action="store_true",
+               help="re-list every board now, ignoring the 3-day revisit interval")
     g = sub.add_parser("ingest"); g.add_argument("file")
     v = sub.add_parser("verify"); v.add_argument("-n", "--limit", type=int, default=60)
     v.add_argument("--min-score", type=float, default=55.0)
@@ -50,6 +52,9 @@ def main(argv: list[str] | None = None) -> int:
                           reason="manual crawl invocation")
         print(f"candidates={s.candidates} admitted={s.admitted} verified={s.verified}")
     elif a.cmd == "run":
+        if a.recrawl:
+            conn.execute("UPDATE employers SET last_checked=NULL")
+            conn.commit()
         run(max_iterations=a.iterations, employer_budget=a.employers)
     elif a.cmd == "ingest":
         print(ingest_file(a.file, conn))

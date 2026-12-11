@@ -75,6 +75,14 @@ def build_row(raw: dict[str, Any]) -> dict[str, Any]:
         # An annualised hourly rate must be shown as such, or the stored number
         # and the printed text disagree.
         stext = parsed_text if "annualised" in parsed_text else (stext or parsed_text)
+    elif not stext or stext == "UNKNOWN":
+        # A number with no text (a re-scored row): recover the text from the
+        # posting, so the pay a reader sees never reads UNKNOWN beside a figure.
+        p_min, _p_max, parsed_text = parse_salary(blob)
+        if p_min is not None and parsed_text != "UNKNOWN":
+            stext = parsed_text
+        else:
+            stext = f"${smin:,}" + (f" - ${smax:,}" if smax and smax != smin else "")
     if not stext:
         stext = "UNKNOWN"
 

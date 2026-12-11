@@ -173,7 +173,9 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
         stub.setdefault("company", emp["name"])
         stub["company"] = stub.get("company") or emp["name"]
         stub["source_discovered_from"] = f"employer_crawl:{emp['name']}"
-        if "AMBIGUOUS" in (emp["notes"] or ""):
+        # A one-word board match is confirmed when the posting itself names the employer.
+        if "AMBIGUOUS" in (emp["notes"] or "") and \
+                emp["name"].lower() not in (stub.get("description") or "").lower():
             stub["extra_red_flags"] = ["employer identity unconfirmed: board matched by a single-word company name - check this is the right company"]
         row = score_row(build_row(stub))
         if row["score"] < 45:
