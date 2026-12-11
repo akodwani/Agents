@@ -198,12 +198,22 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bbusiness intelligence\b", r"\bdata analyst\b", r"\bbusiness analyst\b",
     r"\bcontroller\b", r"\bbookkeep", r"\bunderwrit", r"\bcredit analyst\b",
     r"\brecruiter\b", r"\bsdr\b", r"\bbdr\b", r"\bteller\b",
+    # Not on any of the candidate's lists, and close to the excluded fields.
+    r"\bhuman resources\b", r"\bhr\b", r"\bbenefits\b", r"\bpayroll\b",
+    r"\bclinical\b", r"\bmedical\b", r"\bpatient\b", r"\bit support\b",
+    r"\bhelp ?desk\b", r"\bcustomer support\b", r"\btechnical support\b",
+    r"\bsupport specialist\b", r"\btalent acquisition\b",
 ]
 
 HARD_EXCLUDE_TITLE_PATTERNS = [
     r"\bmanager\b", r"\bdirector\b", r"\bhead of\b", r"\bvp\b", r"\bvice president\b",
     r"\bprincipal\b", r"\bstaff engineer\b", r"\bchief\b", r"\blead\b(?!s? generation)",
     r"\bsenior\b", r"\bsr\.?\b", r"\bexecutive director\b",
+    # Credentialed or technical professions the candidate has no path into
+    # within weeks, however "research"-sounding the title.
+    r"\bengineer\b", r"\bscientist\b", r"\bpost-?doc", r"\bdeveloper\b",
+    r"\bcontroller\b", r"\battorney\b", r"\bcounsel\b", r"\bparalegal\b",
+    r"\bphysician\b", r"\bnurse\b", r"\bpharmac", r"\btherapist\b",
 ]
 
 HARD_EXCLUDE_BODY_PATTERNS = [

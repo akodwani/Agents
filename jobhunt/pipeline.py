@@ -11,7 +11,7 @@ from typing import Any, Iterable
 from .config.taxonomy import (FAMILIES, LEARNED_PATH, load_learned_titles,
                               save_learned_titles)
 from .db import now, upsert
-from .normalize import (classify_family, clean, content_hash, detect_remote,
+from .normalize import (location_scope, classify_family, clean, content_hash, detect_remote,
                         drain_estimate, employment_type, estimate_hours,
                         norm_company, norm_location, norm_title, parse_experience,
                         parse_salary, remote_employable_from_ny, scan_flags)
@@ -145,6 +145,12 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
         res.rationale.append("remote work appears restricted to other states (-25)")
         res.tier = "REJECT" if res.total < 40 else res.tier
 
+    # Hard gate: the candidate is staying in New York City.
+    in_scope, why_loc = location_scope(row.get("location") or "", row.get("remote_status") or "")
+    if not in_scope:
+        res.rationale.append(f"out of scope: {why_loc}")
+        res.tier = "REJECT"
+
     out = dict(row)
     out["score"] = res.total
     out["acting_schedule_compatibility"] = res.acting
@@ -238,3 +244,36 @@ def learn_titles(conn: sqlite3.Connection, min_score: float = 62.0) -> list[str]
     if new:
         save_learned_titles(load_learned_titles() + new)
     return sorted(set(new))
+
+
+# ----------------------------------------------------------------- rescore --
+_RESCORED = ("score", "tier", "acting_schedule_compatibility", "candidate_accessibility",
+             "score_breakdown", "family", "estimated_hours", "hours_confidence",
+             "mental_drain_estimate", "red_flags", "green_flags", "salary_min", "salary_max",
+             "salary_text", "employment_type", "remote_status", "schedule_flexibility")
+
+
+def rescore_all(conn: sqlite3.Connection) -> dict[str, int]:
+    """Re-run normalisation and scoring over every stored row.
+
+    Used when the scoring model changes: discovery and verification results
+    (URLs, timestamps, live status, first_seen) are kept; only the derived
+    fields are recomputed."""
+    changed = 0
+    tiers: dict[str, int] = {}
+    for r in conn.execute("SELECT * FROM jobs").fetchall():
+        reds = json.loads(r["red_flags"] or "[]")
+        raw = {k: r[k] for k in r.keys()}
+        raw.update({
+            "url": r["official_job_url"], "employment_type_raw": r["employment_type"],
+            "salary_text": "" if (r["salary_text"] or "") == "UNKNOWN" else r["salary_text"],
+            "extra_red_flags": [x for x in reds if x.startswith("employer identity unconfirmed")],
+        })
+        new = score_row(build_row(raw))
+        if new["score"] != r["score"] or new["tier"] != r["tier"]:
+            changed += 1
+        conn.execute(f"UPDATE jobs SET {', '.join(c + '=?' for c in _RESCORED)} WHERE job_id=?",
+                     [new.get(c) for c in _RESCORED] + [r["job_id"]])
+        tiers[new["tier"]] = tiers.get(new["tier"], 0) + 1
+    conn.commit()
+    return {"rows": sum(tiers.values()), "changed": changed, **tiers}

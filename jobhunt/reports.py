@@ -14,6 +14,7 @@ OUT = Path(__file__).resolve().parents[1] / "out"
 TIER_LABEL = {
     "APPLY_NOW": "APPLY NOW", "APPLY_GOOD_FIT": "APPLY - GOOD FIT",
     "STRETCH": "STRETCH", "RESEARCH_ONLY": "RESEARCH ONLY", "REJECT": "REJECT",
+    "PART_TIME": "PART-TIME (below income floor on its own)",
 }
 
 FILM_FAMILIES = {"entertainment_development", "physical_production", "ai_creative_production"}
@@ -131,13 +132,23 @@ def apply_now_md(conn: sqlite3.Connection, path: Path | None = None, limit: int 
         body.append("\n## Secondary list — likely live, verification incomplete\n")
         body += [_job_block(r) for r in likely]
     if unverified:
-        body.append(f"\n## Not yet verifiable on this machine ({len(unverified)})\n")
-        body.append("These were discovered through search and scored normally, but the direct-fetch "
-                    "verifier could not open them from the machine that ran discovery (see "
-                    "`search_log.md` → Sources). Run `python -m jobhunt.cli verify -n 200 "
-                    "--min-score 0` on a machine with ordinary web access to promote them to "
-                    "LIVE_CONFIRMED or mark them DEAD.\n")
+        body.append(f"\n## Could not be verified ({len(unverified)})\n")
+        body.append("Scored normally, but the verifier could not settle whether these are open: "
+                    "the board refused this machine (Workday answers 429, some hosts are outside "
+                    "the allowed network), or the page loaded without recognisable posting content. "
+                    "Open the link before spending time on an application. See `search_log.md` → "
+                    "Sources for which hosts were unreachable.\n")
         body += [_job_block(r) for r in unverified]
+    part = conn.execute(
+        "SELECT * FROM jobs WHERE tier='PART_TIME' AND verification_status IN "
+        "('LIVE_CONFIRMED','LIKELY_LIVE') ORDER BY score DESC").fetchall()
+    if part:
+        body.append(f"\n## Part-time options, listed separately ({len(part)})\n")
+        body.append("Good fits on schedule and subject, but at their stated hours they are unlikely "
+                    "to clear the $45K floor on their own (a part-time annual range is read as "
+                    "pro-rated, the conservative assumption). Worth it only paired with other "
+                    "income, or if the employer confirms the pay is not pro-rated.\n")
+        body += [_job_block(r) for r in part]
     path.write_text("\n".join(body))
     return path
 

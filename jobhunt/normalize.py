@@ -87,6 +87,44 @@ def remote_employable_from_ny(blob: str) -> bool | None:
     return None
 
 
+_NYC_LOC = re.compile(r"\b(new york|nyc|brooklyn|queens|manhattan|bronx|staten island|"
+                      r"long island city|ny,? ny|ny \d{5}|new york,? ny)\b", re.I)
+_US_REMOTE = re.compile(r"\b(us|u\.s\.|usa|united states|north america|nationwide|"
+                        r"anywhere in the (?:us|u\.s\.|united states))\b", re.I)
+_FOREIGN = re.compile(
+    r"\b(canada|toronto|vancouver|montreal|mexico|brazil|argentina|colombia|uk|united kingdom|"
+    r"england|london|ireland|dublin|france|paris|germany|berlin|munich|netherlands|amsterdam|"
+    r"spain|madrid|barcelona|portugal|lisbon|italy|poland|warsaw|romania|sweden|stockholm|"
+    r"denmark|norway|finland|switzerland|zurich|austria|czech|ukraine|israel|tel aviv|uae|dubai|"
+    r"india|bangalore|bengaluru|mumbai|delhi|hyderabad|pakistan|philippines|manila|singapore|"
+    r"japan|tokyo|korea|seoul|china|shanghai|beijing|hong kong|taiwan|australia|sydney|"
+    r"melbourne|new zealand|south africa|nigeria|kenya|emea|apac|latam|europe)\b", re.I)
+
+
+def location_scope(location: str, remote_status: str) -> tuple[bool, str]:
+    """Is this job doable while living in New York City?
+
+    In scope: anything located in NYC (on-site, hybrid or remote), or remote
+    work whose scope is the US (or unstated). Out of scope: on-site or hybrid
+    work elsewhere, and remote work scoped to another country."""
+    loc = (location or "").strip()
+    if not loc or loc.upper() == "UNKNOWN":
+        return True, "location not stated"
+    if _NYC_LOC.search(loc):
+        return True, "New York City"
+    loc_says_remote = re.search(r"\bremote\b|\banywhere\b|\bdistributed\b", loc, re.I)
+    if remote_status == "remote" and not loc_says_remote:
+        # Only the description mentions remote work; the location field names
+        # another city. Trust the field: "remote-friendly" often means "hybrid
+        # from that office".
+        return False, f"based in {loc[:60]}; remote only mentioned in the text"
+    if loc_says_remote:
+        if _FOREIGN.search(loc) and not _US_REMOTE.search(loc):
+            return False, f"remote, but scoped outside the US ({loc[:60]})"
+        return True, "US remote" if _US_REMOTE.search(loc) else "remote (scope not stated)"
+    return False, f"not in New York City and not remote ({loc[:60]})"
+
+
 # ---------------------------------------------------------------- salary ---
 def parse_salary(blob: str) -> tuple[int | None, int | None, str]:
     b = blob or ""

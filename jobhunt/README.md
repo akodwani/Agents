@@ -61,9 +61,26 @@ else runs on `requests` alone.
 | 5 | Accessibility | 15 | 0–2 yrs full marks; 5+ yrs heavily penalised |
 | 6 | Career optionality | 5 | capped, so film proximity can never outweigh acting freedom |
 
-Penalties (seniority titles, excluded fields, student-only, unpaid, commission-only)
-are subtracted afterwards. Tiers: `APPLY_NOW` ≥75 · `APPLY_GOOD_FIT` 65–74 ·
-`STRETCH` 55–64 · `RESEARCH_ONLY` 40–54 · `REJECT` <40.
+Penalties (seniority titles, credentialed/technical professions such as engineer,
+scientist or counsel, excluded fields, a pay floor of $110K+ that implies a senior
+role, student-only, unpaid, commission-only) are subtracted afterwards. Tiers:
+`APPLY_NOW` ≥75 · `APPLY_GOOD_FIT` 65–74 · `STRETCH` 55–64 · `RESEARCH_ONLY` 40–54 ·
+`REJECT` <40.
+
+Two rules sit outside the points:
+
+- **Location gate.** A job must be in New York City (any arrangement) or remote with
+  a US (or unstated) scope. Remote roles scoped to another country, and on-site or
+  hybrid roles elsewhere, are `REJECT` whatever they score. When only the description
+  says "remote" but the location field names another city, the field wins.
+- **Part-time income.** Under 30 h/wk, compensation is scored on what the hours
+  actually pay: an annual range is pro-rated to the hours (the conservative reading,
+  since postings often quote a full-time-equivalent range). A part-time role that
+  cannot clear $45K that way gets tier `PART_TIME` and is listed separately instead
+  of competing with full-time work.
+
+After changing the model, `python -m jobhunt.cli rescore` recomputes every stored
+row without touching discovery or verification results.
 
 By construction a $60K remote 32-hour research job outranks a $55K film job at
 55 hours. That is the point, not a bug.

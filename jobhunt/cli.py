@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
                help="re-verify live rows whose verdict is older than this")
     rep = sub.add_parser("report"); rep.add_argument("--preamble", default="")
     sub.add_parser("stats")
+    sub.add_parser("rescore")
     pb = sub.add_parser("probe-boards"); pb.add_argument("-n", "--limit", type=int, default=400)
 
     a = p.parse_args(argv)
@@ -59,6 +60,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "report":
         for path in generate_all(preamble=a.preamble):
             print(path)
+    elif a.cmd == "rescore":
+        from .pipeline import rescore_all
+        print(rescore_all(conn))
     elif a.cmd == "probe-boards":
         from .slugprobe import probe_all
         print(probe_all(conn, Fetcher(default_retries=0), limit=a.limit,

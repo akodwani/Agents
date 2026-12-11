@@ -142,14 +142,21 @@ def score_interest(family: str, blob: str) -> tuple[float, list[str]]:
 
 # ------------------------------------------------- 4. compensation (15) ---
 def score_comp(smin: int | None, smax: int | None, employment_type: str,
-               hours: HoursEstimate) -> tuple[float, list[str]]:
+               hours: HoursEstimate, salary_text: str = "") -> tuple[float, list[str]]:
     why = []
+    part_time = hours.midpoint < 30
     if smin is None and smax is None:
-        base = 8.0                       # unknown: neutral, do not punish
-        why.append("salary UNKNOWN → neutral 8.0/15")
+        if part_time:
+            # Unknown pay at under 30 hours is unlikely to clear the floor.
+            base = 3.0
+            why.append(f"salary UNKNOWN at ~{hours.midpoint:.0f}h/wk → 3.0/15 (income floor unlikely)")
+        else:
+            base = 8.0                   # unknown: neutral, do not punish
+            why.append("salary UNKNOWN → neutral 8.0/15")
     else:
-        mid = (smin or smax or 0 + (smax or smin or 0)) / 1
-        mid = ((smin or smax) + (smax or smin)) / 2
+        mid = effective_income(smin, smax, hours, salary_text)
+        if part_time:
+            why.append(f"part-time (~{hours.midpoint:.0f}h/wk): pay read as ~${mid:,.0f}/yr at those hours")
         if mid < 40_000:
             base = 1.0
         elif mid < C.salary_floor:
@@ -262,12 +269,39 @@ def penalties(title: str, blob: str, employment_type: str,
     if salary_min is not None and salary_min < 40_000:
         p += 8.0
         why.append(f"salary floor ${salary_min:,} below viability (-8)")
+    if salary_min is not None and salary_min >= 110_000:
+        # A pay floor this high is set for people well past two years in.
+        p += 15.0
+        why.append(f"pay floor ${salary_min:,} implies a role far above 2 years' experience (-15)")
     return p, why
 
 
-def tier_for(score: float, verification: str, employment_type: str) -> str:
+def effective_income(smin: int | None, smax: int | None, hours: HoursEstimate,
+                     salary_text: str = "") -> int | None:
+    """What the job would actually pay per year at the hours it implies.
+
+    Postings quote part-time pay as a full-time-equivalent annual range as
+    often as not, and there is no way to tell which from the number alone. A
+    part-time role's annual figure is therefore pro-rated to its hours (the
+    conservative reading). Hourly rates were already annualised at the
+    posting's own hours when the row was built."""
+    if smin is None and smax is None:
+        return None
+    mid = ((smin or smax) + (smax or smin)) / 2
+    if hours.midpoint < 30 and "annualised at" not in (salary_text or ""):
+        mid = mid * hours.midpoint / 40
+    return int(mid)
+
+
+def tier_for(score: float, verification: str, employment_type: str,
+             hours: HoursEstimate | None = None, income: int | None = None) -> str:
     if verification == "DEAD":
         return "REJECT"
+    # A part-time role that cannot clear the income floor is not a day job on
+    # its own. It is listed separately rather than ranked against full-time work.
+    if hours is not None and hours.midpoint < 30 and score >= 55 and (
+            income is None or income < C.salary_floor):
+        return "PART_TIME"
     if score >= 75:
         return "APPLY_NOW" if verification == "LIVE_CONFIRMED" else "APPLY_GOOD_FIT"
     if score >= 65:
@@ -290,7 +324,8 @@ def score_job(job: dict, hours: HoursEstimate, red_flags: list[str], red_weight:
                               green_flags, family, et)
     work, w2 = score_workload(hours, red_weight, green_weight)
     interest, w3 = score_interest(family, blob)
-    comp, w4 = score_comp(job.get("salary_min"), job.get("salary_max"), et, hours)
+    comp, w4 = score_comp(job.get("salary_min"), job.get("salary_max"), et, hours,
+                          job.get("salary_text") or "")
     access, label, w5 = score_access(job.get("years_required"), job.get("title") or "", blob, family)
     opt, w6 = score_optionality(family, blob)
     pen, w7 = penalties(job.get("title") or "", blob, et, job.get("salary_min"))
@@ -300,7 +335,9 @@ def score_job(job: dict, hours: HoursEstimate, red_flags: list[str], red_weight:
         total=round(total, 1), acting=round(acting, 1), workload=round(work, 1),
         interest=round(interest, 1), comp=round(comp, 1), access=round(access, 1),
         optionality=round(opt, 1), penalties=round(pen, 1),
-        tier=tier_for(total, job.get("verification_status") or "UNCERTAIN", et),
+        tier=tier_for(total, job.get("verification_status") or "UNCERTAIN", et, hours,
+                      effective_income(job.get("salary_min"), job.get("salary_max"), hours,
+                                       job.get("salary_text") or "")),
         accessibility_label=label,
         rationale=w1 + w2 + w3 + w4 + w5 + w6 + w7,
     )

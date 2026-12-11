@@ -147,3 +147,37 @@ class TestBoardProbe:
         warned = score_row(build_row(dict(stub, extra_red_flags=["employer identity unconfirmed"])))
         assert plain["score"] == warned["score"]
         assert "employer identity unconfirmed" in warned["red_flags"]
+
+
+class TestScopeAndIncome:
+    def _row(self, **kw):
+        from jobhunt.pipeline import build_row, score_row
+        stub = {"title": "Research Associate", "company": "Example Foundation",
+                "location": "New York, NY", "description": "Research and writing. 35 hours per week.",
+                "url": "https://example-ats.test/x/1", "application_url": "https://example-ats.test/x/1"}
+        stub.update(kw)
+        return score_row(build_row(stub))
+
+    def test_other_city_and_foreign_remote_are_out_of_scope(self):
+        assert self._row(location="Los Angeles, CA")["tier"] == "REJECT"
+        assert self._row(location="Remote - Poland")["tier"] == "REJECT"
+        assert self._row(location="Remote (US)")["tier"] != "REJECT"
+
+    def test_technical_titles_are_not_research_jobs(self):
+        eng = self._row(title="Research Scientist / Engineer")
+        ra = self._row()
+        assert ra["score"] - eng["score"] >= 20
+
+    def test_senior_pay_band_is_penalised(self):
+        hi = self._row(description="Research and writing. 35 hours per week. $160,000 - $180,000")
+        ok = self._row(description="Research and writing. 35 hours per week. $60,000 - $65,000")
+        assert ok["score"] > hi["score"]
+
+    def test_part_time_below_income_floor_is_listed_separately(self):
+        pt = self._row(title="Editorial Assistant",
+                       description="This part-time position requires 20 hours per week. "
+                                   "The range is $70,000 - $85,000.")
+        assert pt["tier"] == "PART_TIME"           # ~$39K at 20h, below the $45K floor
+
+    def test_full_time_role_is_not_part_time_tier(self):
+        assert self._row(description="35 hours per week. $60,000 - $65,000")["tier"] != "PART_TIME"
