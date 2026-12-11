@@ -203,6 +203,15 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bclinical\b", r"\bmedical\b", r"\bpatient\b", r"\bit support\b",
     r"\bhelp ?desk\b", r"\bcustomer support\b", r"\btechnical support\b",
     r"\bsupport specialist\b", r"\btalent acquisition\b",
+    r"\bmarketing ops\b", r"\binfluencer\b", r"\bugc\b", r"\bcreator partnerships?\b",
+    r"\bsocial media (?:coordinator|specialist|associate)\b",
+    # Generic clerical work: steady, but the brief asks for work interesting
+    # enough not to be mind-numbing, and none of these appear on its lists.
+    r"\boffice assistant\b", r"\badministrative\b", r"\breceptionist\b",
+    r"\bfront desk\b", r"\blegal (?:department )?assistant\b", r"\bdata entry\b",
+    r"^finance (?:associate|assistant|analyst|coordinator)\b",
+    r"\bperformance creative\b", r"\bpaid (?:ads|media|social|search)\b",
+    r"\b(?:creator|customer|client) success\b", r"\bpeer tutor\b", r"\bintern\b",
 ]
 
 HARD_EXCLUDE_TITLE_PATTERNS = [
@@ -227,6 +236,15 @@ HARD_EXCLUDE_BODY_PATTERNS = [
 # Red flags -> (weight, human label). Weight is subtracted from workload score.
 # --------------------------------------------------------------------------
 RED_FLAGS: dict[str, tuple[float, str]] = {
+    # Sleep is the candidate's priority #2 (health, appearance, energy).
+    r"\bovernight\b|\bgraveyard shift\b|\b(?:1[0-2]|[1-9]):\d\d\s?(?:pm|p\.m\.)\s*[-–to]+\s*(?:[1-7]):\d\d\s?(?:am|a\.m\.)|"
+    r"\b(?:[1-4]):\d\d\s?(?:am|a\.m\.)": (6.0, "overnight or pre-dawn shift"),
+    # "Low emotional carryover" is an explicit constraint.
+    # "domestic violence victim status" is New York EEO boilerplate, not the work.
+    r"(?<!victim of )(?<!victims of )\bdomestic violence\b(?! victim status)(?!/victim)|\btrauma\b|\bcrisis (?:intervention|line|response|counsel)|"
+    r"\bsurvivors? of\b|\bcaseloads? of (?:clients|participants|families|survivors|patients|youth|individuals)\b|\bcase management\b|\bchild welfare\b|"
+    r"\bsuicid|\bsubstance (?:use|abuse)\b|\bhomeless(?:ness)? services\b":
+        (4.0, "emotionally heavy subject matter (carryover risk)"),
     r"\bnights and weekends\b|\bnights/weekends\b|\bevenings and weekends\b": (5.0, "nights and weekends required"),
     r"\bweekend(s)? (?:work|availability|shifts?|required)\b": (4.0, "weekend work"),
     r"\bovertime\b(?!\s*(?:is|are)?\s*(?:not|rarely))": (3.0, "overtime expected"),

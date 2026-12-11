@@ -98,7 +98,12 @@ _FOREIGN = re.compile(
     r"denmark|norway|finland|switzerland|zurich|austria|czech|ukraine|israel|tel aviv|uae|dubai|"
     r"india|bangalore|bengaluru|mumbai|delhi|hyderabad|pakistan|philippines|manila|singapore|"
     r"japan|tokyo|korea|seoul|china|shanghai|beijing|hong kong|taiwan|australia|sydney|"
-    r"melbourne|new zealand|south africa|nigeria|kenya|emea|apac|latam|europe)\b", re.I)
+    r"melbourne|new zealand|south africa|nigeria|kenya|emea|apac|latam|europe|"
+    r"saudi|saudi arabia|riyadh|egypt|cairo|morocco|jordan|qatar|doha|kuwait|bahrain|oman|"
+    r"turkey|istanbul|greece|athens|belgium|brussels|hungary|budapest|serbia|croatia|"
+    r"bulgaria|estonia|latvia|lithuania|vietnam|indonesia|jakarta|malaysia|thailand|"
+    r"bangkok|sri lanka|bangladesh|nepal|ghana|chile|peru|uruguay|costa rica|guatemala|"
+    r"puerto rico)\b", re.I)
 
 
 def location_scope(location: str, remote_status: str) -> tuple[bool, str]:
@@ -329,7 +334,16 @@ def employment_type(blob: str, given: str = "") -> str:
     return "unknown"
 
 
+_PRODUCT_DEV = re.compile(r"\bproduct (?:development|developer|design)\b", re.I)
+_SCREEN = re.compile(r"\b(film|television|tv|series|script|screenplay|slate|feature|documentar|unscripted)\b", re.I)
+
+
 def classify_family(title: str, description: str) -> tuple[str, str, int]:
     fam = family_for_title(title, description)
+    # "Product Development Coordinator" at a consumer brand shares words with a
+    # development coordinator at a studio, but not the job.
+    if (fam == "entertainment_development" and _PRODUCT_DEV.search(title or "")
+            and not _SCREEN.search(title or "")):
+        fam = "freedom_professional"
     meta = FAMILIES[fam]
     return fam, meta["film_relevance"], meta["interest"]

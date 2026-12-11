@@ -181,3 +181,38 @@ class TestScopeAndIncome:
 
     def test_full_time_role_is_not_part_time_tier(self):
         assert self._row(description="35 hours per week. $60,000 - $65,000")["tier"] != "PART_TIME"
+
+
+class TestReviewFixes:
+    def test_consumer_product_development_is_not_film_development(self):
+        from jobhunt.normalize import classify_family
+        assert classify_family("Product Development Coordinator", "jewelry line")[0] != "entertainment_development"
+        assert classify_family("Development Coordinator", "scripted film slate")[0] == "entertainment_development"
+
+    def test_remote_abroad_is_out_of_scope(self):
+        from jobhunt.normalize import location_scope
+        assert not location_scope("Remote in Saudi Arabia", "remote")[0]
+
+    def test_contract_never_reaches_apply_now(self):
+        from jobhunt.score import tier_for
+        assert tier_for(80, "LIVE_CONFIRMED", "contract") == "APPLY_GOOD_FIT"
+        assert tier_for(80, "LIVE_CONFIRMED", "full_time") == "APPLY_NOW"
+
+
+class TestCarryoverAndSleep:
+    def test_pre_dawn_shift_is_flagged(self):
+        reds, w, _, _ = scan_flags("You will be offered the following shift: Monday-Friday; 2:00 AM, ET - 10:00 AM, ET")
+        assert "overnight or pre-dawn shift" in reds
+
+    def test_daytime_hours_are_not_flagged(self):
+        reds, _, _, _ = scan_flags("Office hours are 9:00 AM - 5:00 PM, Monday to Friday")
+        assert "overnight or pre-dawn shift" not in reds
+
+    def test_emotionally_heavy_work_is_flagged(self):
+        reds, _, _, _ = scan_flags("HRA Domestic Violence Services Coordinator supporting survivors of abuse")
+        assert "emotionally heavy subject matter (carryover risk)" in reds
+
+    def test_eeo_boilerplate_is_not_carryover(self):
+        reds, _, _, _ = scan_flags("We do not discriminate on marital status, domestic violence victim status, "
+                                   "or arrest record. Applicants who are victims of domestic violence are protected.")
+        assert "emotionally heavy subject matter (carryover risk)" not in reds

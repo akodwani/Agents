@@ -74,7 +74,8 @@ def score_acting(remote_status: str, hours: HoursEstimate, red_flags: list[str],
     ah = 10.0
     unpredictable = {"nights and weekends required", "weekend work", "on-call expectations",
                      "rotating shifts", "unpredictable schedule", "24/7 availability",
-                     "long shoot days", "50+ hour weeks referenced"}
+                     "long shoot days", "50+ hour weeks referenced",
+                     "overnight or pre-dawn shift"}
     for f in red_flags:
         if f in unpredictable:
             ah -= 3.0
@@ -303,7 +304,10 @@ def tier_for(score: float, verification: str, employment_type: str,
             income is None or income < C.salary_floor):
         return "PART_TIME"
     if score >= 75:
-        return "APPLY_NOW" if verification == "LIVE_CONFIRMED" else "APPLY_GOOD_FIT"
+        # Contract income is not the primary recommendation, however good the fit.
+        if verification == "LIVE_CONFIRMED" and employment_type not in ("contract", "internship"):
+            return "APPLY_NOW"
+        return "APPLY_GOOD_FIT"
     if score >= 65:
         return "APPLY_GOOD_FIT"
     if score >= 55:

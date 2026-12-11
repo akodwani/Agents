@@ -37,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     rep = sub.add_parser("report"); rep.add_argument("--preamble", default="")
     sub.add_parser("stats")
     sub.add_parser("rescore")
+    sub.add_parser("enrich")
     pb = sub.add_parser("probe-boards"); pb.add_argument("-n", "--limit", type=int, default=400)
 
     a = p.parse_args(argv)
@@ -60,6 +61,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "report":
         for path in generate_all(preamble=a.preamble):
             print(path)
+    elif a.cmd == "enrich":
+        from .enrich import enrich_missing
+        print(enrich_missing(conn, Fetcher()))
     elif a.cmd == "rescore":
         from .pipeline import rescore_all
         print(rescore_all(conn))

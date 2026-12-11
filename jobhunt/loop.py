@@ -311,6 +311,14 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
                          ("error", now(), emp["employer_id"]))
             conn.commit()
 
+    # Title-only listings (Workday) are filled in before anything is verified
+    # or reported, then re-scored on the real text.
+    from .enrich import enrich_missing
+    from .pipeline import rescore_all
+    filled = enrich_missing(conn, f)
+    if filled["filled"]:
+        rescore_all(conn)
+    stats.notes.append(f"posting text fetched for {filled['filled']} of {filled['thin_rows']} title-only rows")
     verify_pending(conn, f, stats)
     stats.new_titles = learn_titles(conn)
     expand_employers_from_jobs(conn, stats)
