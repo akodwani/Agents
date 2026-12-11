@@ -80,6 +80,10 @@ def build_row(raw: dict[str, Any]) -> dict[str, Any]:
 
     years, years_raw = parse_experience(blob)
     reds, red_w, greens, green_w = scan_flags(blob)
+    # Identity warnings (e.g. a board matched by name alone) are shown to the
+    # reader but carry no weight: they are not a lifestyle signal.
+    life_reds = reds
+    reds = reds + [x for x in (raw.get("extra_red_flags") or []) if x not in reds]
     hours = estimate_hours(title, company, blob, family, et)
 
     # An hourly rate annualised at 2080h overstates a part-time role by up to
@@ -123,7 +127,7 @@ def build_row(raw: dict[str, Any]) -> dict[str, Any]:
         "raw_snapshot": (raw.get("raw_snapshot") or desc)[:4000],
         "dedupe_key": dedupe_key(company, title, location),
         "first_seen": now(), "last_seen": now(),
-        "_hours": hours, "_reds": reds, "_red_w": red_w, "_greens": greens, "_green_w": green_w,
+        "_hours": hours, "_reds": life_reds, "_red_w": red_w, "_greens": greens, "_green_w": green_w,
         "_years": years, "_blob": blob,
         "_remote_ny_ok": remote_employable_from_ny(blob),
     }

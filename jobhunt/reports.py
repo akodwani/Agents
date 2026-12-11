@@ -222,13 +222,44 @@ def search_log_md(conn: sqlite3.Connection, path: Path | None = None, preamble: 
         lines.append("")
 
     lines.append("\n## Searches executed\n")
-    rows = conn.execute("SELECT * FROM searches ORDER BY iteration, id").fetchall()
-    lines.append(f"Total distinct queries: **{len(rows)}**\n")
+    rows = conn.execute("SELECT * FROM searches WHERE channel <> 'slug_probe' "
+                        "ORDER BY iteration, id").fetchall()
+    lines.append(f"Total distinct queries (excluding board probes, summarised below): **{len(rows)}**\n")
     lines.append("| # | iter | channel | query | results | new |")
     lines.append("|---|------|---------|-------|---------|-----|")
     for i, r in enumerate(rows, 1):
         q = (r["query"] or "").replace("|", "\\|")
         lines.append(f"| {i} | {r['iteration']} | {r['channel']} | {q} | {r['results_count']} | {r['new_urls']} |")
+
+    probes = conn.execute("SELECT COUNT(*) c, SUM(results_count) h FROM searches "
+                          "WHERE channel='slug_probe'").fetchone()
+    if probes["c"]:
+        lines.append("\n## ATS board probes\n")
+        lines.append(
+            "Employers whose own websites could not be reached were looked up directly on the "
+            "public ATS board APIs, using slugs built from the full company name. A board was "
+            "accepted only if the ATS reported a matching company name, or (for ATSs that report "
+            "no name) the slug was an exact rendering of the whole company name and the board "
+            "had openings. One-word names are flagged as unconfirmed.\n")
+        lines.append(f"- probes sent: **{probes['c']}**; boards that exist: **{probes['h'] or 0}**")
+        acc = conn.execute("SELECT name, ats_provider, ats_slug, notes FROM employers "
+                           "WHERE notes LIKE 'board found by slug probe%' ORDER BY name").fetchall()
+        lines.append(f"- boards accepted as belonging to the employer: **{len(acc)}**\n")
+        if acc:
+            lines.append("| employer | ATS | slug | identity |")
+            lines.append("|----------|-----|------|----------|")
+            for r in acc:
+                ident = "unconfirmed (one-word name)" if "AMBIGUOUS" in (r["notes"] or "") else "matched"
+                lines.append(f"| {r['name']} | {r['ats_provider']} | {r['ats_slug']} | {ident} |")
+        rej = conn.execute("SELECT query, notes FROM searches WHERE channel='slug_probe' "
+                           "AND results_count > 0 ORDER BY query").fetchall()
+        accepted = {f"{r['ats_provider']}:{r['ats_slug']}" for r in acc}
+        rej = [r for r in rej if r["query"] not in accepted]
+        if rej:
+            lines.append("\nBoards that exist under a guessed slug but were **rejected** as "
+                         "belonging to a different company (or unverifiable):\n")
+            for r in rej:
+                lines.append(f"- `{r['query']}` — {r['notes']}")
 
     lines.append("\n## Sources and their status\n")
     lines.append("| domain | status | detail | last checked |")

@@ -32,8 +32,11 @@ def main(argv: list[str] | None = None) -> int:
     g = sub.add_parser("ingest"); g.add_argument("file")
     v = sub.add_parser("verify"); v.add_argument("-n", "--limit", type=int, default=60)
     v.add_argument("--min-score", type=float, default=55.0)
+    v.add_argument("--recheck-hours", type=float, default=24.0,
+               help="re-verify live rows whose verdict is older than this")
     rep = sub.add_parser("report"); rep.add_argument("--preamble", default="")
     sub.add_parser("stats")
+    pb = sub.add_parser("probe-boards"); pb.add_argument("-n", "--limit", type=int, default=400)
 
     a = p.parse_args(argv)
     conn = connect()
@@ -50,11 +53,16 @@ def main(argv: list[str] | None = None) -> int:
         print(ingest_file(a.file, conn))
     elif a.cmd == "verify":
         stats = IterationStats(iteration=_next_iter(conn) - 1)
-        verify_pending(conn, Fetcher(), stats, limit=a.limit, min_score=a.min_score)
+        verify_pending(conn, Fetcher(), stats, limit=a.limit, min_score=a.min_score,
+                       recheck_hours=a.recheck_hours)
         print(f"verified {stats.verified}")
     elif a.cmd == "report":
         for path in generate_all(preamble=a.preamble):
             print(path)
+    elif a.cmd == "probe-boards":
+        from .slugprobe import probe_all
+        print(probe_all(conn, Fetcher(default_retries=0), limit=a.limit,
+                        iteration=_next_iter(conn)))
     elif a.cmd == "stats":
         for q, label in [("SELECT verification_status k, COUNT(*) c FROM jobs GROUP BY k", "verification"),
                          ("SELECT tier k, COUNT(*) c FROM jobs GROUP BY k", "tier"),

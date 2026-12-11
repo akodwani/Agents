@@ -117,3 +117,33 @@ class TestPlumbing:
 
     def test_contract_language_detected(self):
         assert employment_type("this is a contract-style engagement") == "contract"
+
+
+class TestBoardProbe:
+    def test_slugs_render_the_whole_name_only(self):
+        from jobhunt.slugprobe import candidate_slugs
+        slugs = candidate_slugs("The Criterion Collection")
+        assert slugs[0] == "criterioncollection"
+        assert "criterion" not in slugs          # never a truncation of the name
+
+    def test_board_owner_must_match(self):
+        from jobhunt.slugprobe import _name_matches
+        assert _name_matches("A24", "A24")
+        assert _name_matches("Conde Nast", "Condé Nast".replace("é", "e"))
+        assert not _name_matches("Imagine Entertainment", "Imagine Learning")
+
+    def test_short_common_word_names_are_flagged(self):
+        from jobhunt.slugprobe import _ambiguous
+        assert _ambiguous("Neon")
+        assert not _ambiguous("A24")
+        assert not _ambiguous("Conde Nast")
+
+    def test_identity_warning_does_not_change_score(self):
+        from jobhunt.pipeline import build_row, score_row
+        stub = {"title": "Development Coordinator", "company": "Neon",
+                "location": "New York, NY", "description": "Read scripts and track the slate.",
+                "url": "https://example-ats.test/neon/1", "application_url": "https://example-ats.test/neon/1"}
+        plain = score_row(build_row(dict(stub)))
+        warned = score_row(build_row(dict(stub, extra_red_flags=["employer identity unconfirmed"])))
+        assert plain["score"] == warned["score"]
+        assert "employer identity unconfirmed" in warned["red_flags"]

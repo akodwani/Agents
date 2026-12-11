@@ -272,13 +272,15 @@ HOURLY_RE = re.compile(r"\$\s*(\d{1,3}(?:\.\d{1,2})?)\s*(?:-|–|to|and)?\s*\$?\
 
 CLOSED_PATTERNS = [
     r"no longer accepting applications",
-    r"this (?:job|position|posting|role) (?:is|has been) (?:closed|filled|expired|removed)",
+    r"this (?:job|position|posting|role|job ad|opening) (?:is|has been|has) (?:now )?(?:closed|filled|expired|removed)",
+    r"sorry,? this job has expired",
     r"position (?:has been )?filled",
-    r"job (?:expired|no longer available|not found)",
-    r"posting (?:is )?no longer (?:active|available)",
+    r"job (?:ad )?(?:has )?(?:expired|is no longer available|no longer available|not found)",
+    r"(?:posting|job|position) (?:is )?no longer (?:active|available|open)",
     r"we are no longer accepting",
-    r"applications (?:are )?closed",
-    r"404",
+    r"applications (?:are|have) (?:now )?closed",
+    # a bare "404" would match street numbers ("1404 Broadway"), so require context
+    r"\b(?:error\s*404|404\s*(?:error|not found|page not found))\b",
     r"page not found",
     r"this position is no longer open",
     r"oops.{0,20}(?:can.t find|doesn.t exist)",

@@ -14,6 +14,7 @@ re-opened at its canonical URL and classified:
 from __future__ import annotations
 
 import datetime as dt
+import pathlib
 import re
 
 from .config.taxonomy import CLOSED_PATTERNS
@@ -29,6 +30,8 @@ APPLY_RE = re.compile(
 
 CLOSED_RE = re.compile("|".join(CLOSED_PATTERNS), re.I)
 
+_CHROMIUM = "/opt/pw-browsers/chromium"
+
 
 def _title_present(title: str, text: str) -> bool:
     if not title:
@@ -40,6 +43,97 @@ def _title_present(title: str, text: str) -> bool:
     hay = norm_title(text[:20000])
     hits = sum(1 for w in words if w in hay)
     return hits >= max(1, int(len(words) * 0.6))
+
+
+# ------------------------------------------------------------ ATS APIs --
+# A posting page can keep rendering after the job closes (SmartRecruiters), or
+# redirect to the board root (Greenhouse), so the page alone is weak evidence.
+# Each ATS also exposes the posting through its public board API, which drops
+# a job the moment it closes. That answer is decisive either way.
+
+_GH = re.compile(r"(?:job-boards|boards)\.greenhouse\.io/([^/?#]+)/jobs/(\d+)")
+_LEVER = re.compile(r"jobs\.lever\.co/([^/?#]+)/([0-9a-f-]{36})")
+_ASHBY = re.compile(r"jobs\.ashbyhq\.com/([^/?#]+)/([0-9a-f-]{36})")
+_SR = re.compile(r"jobs\.smartrecruiters\.com/([^/?#]+)/(\d+)")
+_WORKABLE = re.compile(r"apply\.workable\.com/([^/?#]+)/j/([0-9A-Za-z]+)")
+_WORKDAY = re.compile(r"https://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([^/?#]+)/job/([^?#]+)")
+
+
+def _json(r):
+    import json
+    try:
+        return json.loads(r.text)
+    except Exception:
+        return None
+
+
+def ats_api_status(url: str, f: Fetcher) -> tuple[str | None, str]:
+    """Ask the posting's own ATS whether it is still open.
+
+    Returns ("open" | "closed" | None, evidence). None means the ATS could not
+    say (unsupported provider, network refusal, unexpected response)."""
+    u = url or ""
+    m = _GH.search(u)
+    if m:
+        r = f.get(f"https://boards-api.greenhouse.io/v1/boards/{m[1]}/jobs/{m[2]}", retries=1)
+        if r.status == 404:
+            return "closed", "Greenhouse board API: posting no longer on the board (404)"
+        if r.ok and (_json(r) or {}).get("id"):
+            return "open", "Greenhouse board API lists the posting"
+        return None, ""
+    m = _LEVER.search(u)
+    if m:
+        r = f.get(f"https://api.lever.co/v0/postings/{m[1]}/{m[2]}", retries=1)
+        if r.status == 404:
+            return "closed", "Lever postings API: posting not found (404)"
+        if r.ok and (_json(r) or {}).get("id"):
+            return "open", "Lever postings API lists the posting"
+        return None, ""
+    m = _SR.search(u)
+    if m:
+        r = f.get(f"https://api.smartrecruiters.com/v1/companies/{m[1]}/postings/{m[2]}", retries=1)
+        if r.status == 404:
+            return "closed", "SmartRecruiters API: posting not found (404)"
+        d = _json(r) if r.ok else None
+        if d and d.get("id"):
+            if d.get("active") is False:
+                return "closed", "SmartRecruiters API: posting marked inactive"
+            return "open", "SmartRecruiters API lists the posting"
+        return None, ""
+    m = _ASHBY.search(u)
+    if m:
+        r = f.get(f"https://api.ashbyhq.com/posting-api/job-board/{m[1]}", retries=1)
+        d = _json(r) if r.ok else None
+        if d and isinstance(d.get("jobs"), list):
+            ids = {str(j.get("id")) for j in d["jobs"]}
+            if m[2] in ids:
+                return "open", "Ashby job-board API lists the posting"
+            return "closed", "Ashby job-board API: posting no longer on the board"
+        return None, ""
+    m = _WORKABLE.search(u)
+    if m:
+        r = f.get(f"https://apply.workable.com/api/v1/widget/accounts/{m[1]}", retries=1)
+        d = _json(r) if r.ok else None
+        if d and isinstance(d.get("jobs"), list):
+            codes = {str(j.get("shortcode", "")).upper() for j in d["jobs"]}
+            if m[2].upper() in codes:
+                return "open", "Workable widget API lists the posting"
+            return "closed", "Workable widget API: posting no longer on the board"
+        return None, ""
+    m = _WORKDAY.search(u)
+    if m:
+        tenant, wd, site, path = m[1], m[2], m[3], m[4]
+        r = f.get(f"https://{tenant}.{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/job/{path}", retries=1)
+        if r.status in (404, 410):
+            return "closed", f"Workday CXS API: posting not found ({r.status})"
+        d = _json(r) if r.ok else None
+        info = (d or {}).get("jobPostingInfo") if d else None
+        if info:
+            if info.get("canApply") is False:
+                return "closed", "Workday CXS API: posting no longer accepts applications"
+            return "open", "Workday CXS API lists the posting"
+        return None, ""
+    return None, ""
 
 
 def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
@@ -56,12 +150,28 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
         out["verification_evidence"] = "no usable URL"
         return out
 
+    api_state, api_ev = ats_api_status(url, f)
+    if api_state == "closed":
+        out["verification_status"] = "DEAD"
+        out["verification_evidence"] = api_ev
+        return out
+
     r = f.get(url)
-    evidence: list[str] = []
+    evidence: list[str] = [api_ev] if api_ev else []
+
+    # Greenhouse sends a closed posting back to the board root with ?error=true.
+    if r.ok and r.final_url and "error=true" in r.final_url and "greenhouse" in r.final_url:
+        out["verification_status"] = "DEAD"
+        out["verification_evidence"] = "Greenhouse redirected to board root (?error=true): posting closed"
+        return out
 
     if r.status == 404 or (r.status and r.status >= 400 and r.status not in (401, 403, 429)):
         out["verification_status"] = "DEAD"
         out["verification_evidence"] = f"HTTP {r.status}"
+        return out
+    if not r.ok and api_state == "open":
+        out["verification_status"] = "LIKELY_LIVE"
+        out["verification_evidence"] = api_ev + "; posting page itself could not be loaded"
         return out
     if not r.ok:
         reason = (r.reason or f"HTTP {r.status}")
@@ -74,6 +184,15 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
     html = r.text
     out["final_url"] = r.final_url or url
     text = html_to_text(html, limit=60000)
+
+    # Check closure on the server-rendered page *before* any browser render:
+    # some boards print "this job has expired" statically and then hydrate a
+    # generic shell that no longer says so.
+    m = CLOSED_RE.search(text[:8000])
+    if m:
+        out["verification_status"] = "DEAD"
+        out["verification_evidence"] = f"closure language: '{m.group(0)[:60]}'"
+        return out
 
     if len(text) < 400 and use_browser:
         rendered = render_with_browser(url)
@@ -119,7 +238,11 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
     if apply_ok:
         evidence.append("apply mechanism found")
 
-    if title_ok and apply_ok and (company_ok or ld):
+    if api_state == "open" and (title_ok or company_ok or ld):
+        # The employer's own ATS lists it as open and the posting page loaded:
+        # that is the apply mechanism, whether or not the button is server-rendered.
+        out["verification_status"] = "LIVE_CONFIRMED"
+    elif title_ok and apply_ok and (company_ok or ld):
         out["verification_status"] = "LIVE_CONFIRMED"
     elif title_ok or ld:
         out["verification_status"] = "LIKELY_LIVE"
@@ -146,7 +269,12 @@ def render_with_browser(url: str, timeout_ms: int = 25000) -> str | None:
         return None
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            # This machine ships Chromium at a fixed path that does not match
+            # Playwright's own browser registry, so point at it when present.
+            opts: dict = {"headless": True, "args": ["--no-sandbox"]}
+            if pathlib.Path(_CHROMIUM).exists():
+                opts["executable_path"] = _CHROMIUM
+            browser = p.chromium.launch(**opts)
             page = browser.new_page(user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
                                               "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
             page.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")

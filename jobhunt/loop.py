@@ -120,6 +120,7 @@ class IterationStats:
     new_employers: list[str] = field(default_factory=list)
     blocked_domains: list[str] = field(default_factory=list)
     expansion_reason: str = ""
+    notes: list[str] = field(default_factory=list)
 
 
 def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
@@ -172,6 +173,8 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
         stub.setdefault("company", emp["name"])
         stub["company"] = stub.get("company") or emp["name"]
         stub["source_discovered_from"] = f"employer_crawl:{emp['name']}"
+        if "AMBIGUOUS" in (emp["notes"] or ""):
+            stub["extra_red_flags"] = ["employer identity unconfirmed: board matched by a single-word company name - check this is the right company"]
         row = score_row(build_row(stub))
         if row["score"] < 45:
             stats.rejected += 1
@@ -188,10 +191,16 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
 
 
 def verify_pending(conn: sqlite3.Connection, f: Fetcher, stats: IterationStats,
-                   limit: int = 60, min_score: float = 55.0) -> None:
+                   limit: int = 60, min_score: float = 55.0, recheck_hours: float = 24.0) -> None:
+    """Verify unverified rows, and re-verify live ones whose verdict has aged:
+    a job confirmed open last week may have closed since."""
+    cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - recheck_hours * 3600))
     rows = conn.execute(
-        "SELECT * FROM jobs WHERE verification_status IN ('UNCERTAIN','') AND score >= ? "
-        "ORDER BY score DESC LIMIT ?", (min_score, limit)).fetchall()
+        "SELECT * FROM jobs WHERE score >= ? AND ("
+        "  verification_status IN ('UNCERTAIN','') OR"
+        "  (verification_status IN ('LIVE_CONFIRMED','LIKELY_LIVE')"
+        "   AND COALESCE(verification_timestamp,'') <= ?)) "
+        "ORDER BY score DESC LIMIT ?", (min_score, cutoff, limit)).fetchall()
     for r in rows:
         url = r["application_url"] or r["official_job_url"]
         res = verify(url, r["title"], r["company"], f)
@@ -280,9 +289,17 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
                  (iteration, now()))
     conn.commit()
 
+    # Employers that have no known board yet are looked up on the public ATS
+    # APIs first; their own websites may be unreachable from this machine.
+    from .slugprobe import probe_all
+    probed = probe_all(conn, f, limit=employer_budget, verbose=False, iteration=iteration)
+    stats.notes.append(f"board probe: {probed['boards_found']} boards found "
+                       f"among {probed['probed']} employers without one")
+
     todo = conn.execute(
         "SELECT * FROM employers WHERE last_checked IS NULL OR last_checked < ? "
-        "ORDER BY priority DESC, matching_jobs DESC LIMIT ?",
+        "ORDER BY (COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
+        "priority DESC, matching_jobs DESC LIMIT ?",
         (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 86400)), employer_budget)
     ).fetchall()
 
@@ -309,7 +326,7 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
         "new_titles=?, new_employers=?, expansion_reason=?, self_critique=? WHERE iteration=?",
         (now(), stats.candidates, stats.verified, stats.admitted, stats.rejected,
          ", ".join(stats.new_titles[:40]), ", ".join(stats.new_employers[:40]),
-         stats.expansion_reason, critique, iteration))
+         "; ".join(filter(None, [stats.expansion_reason, *stats.notes])), critique, iteration))
     conn.commit()
     return stats
 
@@ -319,8 +336,10 @@ def run(max_iterations: int = 12, employer_budget: int = 40) -> list[IterationSt
     seed_employers(conn)
     f = Fetcher()
     history: list[IterationStats] = []
-    for i in range(1, max_iterations + 1):
-        reason = ("initial seed sweep" if i == 1 else
+    # Continue the numbering: earlier runs' iterations stay in the log.
+    first = (conn.execute("SELECT MAX(iteration) m FROM iterations").fetchone()["m"] or 0) + 1
+    for i in range(first, first + max_iterations):
+        reason = ("first sweep of this run over all watched employers" if i == first else
                   "previous round admitted new jobs; continuing employer + title expansion")
         stats = run_iteration(conn, f, i, employer_budget, reason)
         history.append(stats)

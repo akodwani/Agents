@@ -21,6 +21,7 @@ Other commands:
 ```bash
 python -m jobhunt.cli crawl -n 40                 # one crawl iteration
 python -m jobhunt.cli verify -n 200 --min-score 0 # re-verify stored postings
+python -m jobhunt.cli probe-boards               # find ATS boards for employers without one
 python -m jobhunt.cli ingest data/ingest/leads.jsonl
 python -m jobhunt.cli stats
 ```
@@ -40,7 +41,8 @@ else runs on `requests` alone.
 | `extract.py` | JSON-LD `JobPosting`, `__NEXT_DATA__`, Nuxt/Apollo state, HTML→text. |
 | `ats/` | 17 ATS adapters (Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Breezy, BambooHR, Teamtailor, Jobvite, iCIMS, JazzHR, Pinpoint, Comeet, Rippling, Gem, Workday). |
 | `discover.py` | Careers-URL resolution, ATS detection, sitemap scanning, careers-page scraping. |
-| `verify.py` | Live verification → `LIVE_CONFIRMED` / `LIKELY_LIVE` / `UNCERTAIN` / `DEAD`, with Playwright fallback. |
+| `slugprobe.py` | Finds an employer's board directly on the public ATS APIs (Greenhouse, Workable, Lever, Ashby) from slugs of its full name, when its own website is unreachable. Accepts a board only if the ATS reports a matching company name, or the slug is the whole name and the board has openings; one-word names are flagged as unconfirmed. |
+| `verify.py` | Live verification → `LIVE_CONFIRMED` / `LIKELY_LIVE` / `UNCERTAIN` / `DEAD`. Asks the posting's own ATS API first (a closed job drops off the board immediately, even when its page still renders), then checks the page for closure text before and after any headless-browser render. |
 | `normalize.py` | Salary, experience, remote status, employment type, red/green flags, hours inference with stated confidence. |
 | `score.py` | The 100-point model. |
 | `pipeline.py` | Normalise → dedupe → score → persist; title learning. |
@@ -79,6 +81,10 @@ Only publicly accessible pages are requested. `fetch.py` honours robots.txt,
 rate-limits per host, and treats 401/403/429 as "this source is inaccessible" —
 recorded in the `sources` table and reported in `search_log.md`. Nothing here
 attempts to bypass CAPTCHAs, logins, paywalls or anti-bot systems.
+
+- `api.smartrecruiters.com` disallows all crawlers but LinkedIn's in robots.txt, so it is never called; SmartRecruiters postings are verified from their public pages only.
+- A host the network proxy refuses is recorded once and never retried in the same run.
+- HTTP 429 (e.g. Workday's bot protection) is treated as a block: recorded, not retried.
 
 ## Outputs (`out/`)
 

@@ -4,3 +4,4 @@ __pycache__/
 
 # jobhunt runtime
 data/cache/
+data/jobs.db-journal

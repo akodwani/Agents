@@ -7,6 +7,7 @@ recorded as an inaccessible source and the crawl moves on.
 
 from __future__ import annotations
 
+import hashlib
 import random
 import time
 import urllib.robotparser as robotparser
@@ -53,6 +54,7 @@ class Fetcher:
         self.timeout = timeout
         self.cache = cache
         self.default_retries = default_retries
+        self._refused: set[str] = set()
         self._last: dict[str, float] = {}
         self._robots: dict[str, robotparser.RobotFileParser | None] = {}
         self.host_status: dict[str, str] = {}
@@ -72,6 +74,10 @@ class Fetcher:
                 rp.parse(r.text.splitlines())
             else:
                 rp = None                      # no robots.txt => allowed
+        except requests.exceptions.ProxyError:
+            self._refused.add(host)
+            self.host_status[host] = "blocked_network"
+            rp = None
         except requests.RequestException:
             rp = None
         self._robots[host] = rp
@@ -106,7 +112,12 @@ class Fetcher:
             self.host_status[host] = "blocked_robots"
             return Response(url, 0, "", False, "robots.txt disallows this path")
 
-        cache_file = CACHE_DIR / f"{abs(hash(url))}.html"
+        if host in self._refused:
+            return Response(url, 0, "", False, "host refused by network policy; not retried")
+
+        # sha1, not hash(): str hashes are salted per process, so hash() keys
+        # never hit the cache from a second run.
+        cache_file = CACHE_DIR / f"{hashlib.sha1(url.encode()).hexdigest()}.html"
         if self.cache and cache_file.exists() and time.time() - cache_file.stat().st_mtime < 6 * 3600:
             return Response(url, 200, cache_file.read_text(errors="ignore"), True, "cache")
 
@@ -115,6 +126,12 @@ class Fetcher:
             self._throttle(host)
             try:
                 r = self.session.get(url, timeout=self.timeout, allow_redirects=True)
+            except requests.exceptions.ProxyError as exc:
+                # The egress proxy refused this host: a policy decision, not a
+                # transient fault. Retrying it is pointless and impolite.
+                self._refused.add(host)
+                self.host_status[host] = "blocked_network"
+                return Response(url, 0, "", False, f"network: ProxyError: {exc}")
             except requests.RequestException as exc:
                 if attempt == retries:
                     self.host_status[host] = "network_error"
