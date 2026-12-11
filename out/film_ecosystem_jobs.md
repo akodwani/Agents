@@ -1,25 +1,11 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-11T04:34:27Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-11T04:35:14Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
 
-## Entertainment development (8)
-
-### Professional Development Quality Assurance Associate — Research Foundation CUNY
-
-- **Score:** 75.1/100 (APPLY NOW)
-- **Compensation:** $51,000 - $56,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 36-43 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** entertainment development; acting-compat 19/30; workload 13/20; ~36-43 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 19.4/30 — onsite, ~36-43 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Professional-Development-Quality-Assurance-Associate_JR852
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:04Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-05; title present on page; employer present on page
+## Entertainment development (2)
 
 ### Acquisition, Production and Development Coordinator — Mantis
 
@@ -35,34 +21,6 @@ Generated 2026-12-11T04:34:27Z. Development, production planning, physical produ
 - **Direct application:** https://job-boards.greenhouse.io/mantis/jobs/4670399007
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:21:20Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
-### Instructional Designer, Learning and Development Project Management Office — Research Foundation CUNY
-
-- **Score:** 63.9/100 (STRETCH)
-- **Compensation:** $90,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 38-46 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** entertainment development; acting-compat 17/30; workload 6/20; ~38-46 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** emotionally heavy subject matter (carryover risk)
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 16.9/30 — onsite, ~38-46 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Instructional-Designer--Learning-and-Development-Project-Management-Office_JR5138
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:30Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
-
-### Acquisition, Production and Development Coordinator (TEST) — Mantis
-
-- **Score:** 63.2/100 (STRETCH)
-- **Compensation:** UNKNOWN
-- **Location:** New York, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 40-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
-- **Why this fits:** entertainment development; acting-compat 18/30; workload 9/20; ~40-48 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 17.5/30 — onsite, ~40-48 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/mantis/jobs/4790150007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:22:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
 ### Coordinator, Content Strategy and Acquisitions — AMC Networks
 
 - **Score:** 61.5/100 (STRETCH)
@@ -77,106 +35,8 @@ Generated 2026-12-11T04:34:27Z. Development, production planning, physical produ
 - **Direct application:** https://amcn.wd5.myworkdayjobs.com/en-US/amcnetworks/job/Coordinator--Content-Strategy-and-Acquisitions_R-4886
 - **Verified live:** UNCERTAIN at 2026-12-11T04:32:36Z — rendered with headless browser; page loaded but posting content not recognised
 
-### Writer, FOX & Friends First — Fox Corporation
 
-- **Score:** 53.5/100 (RESEARCH ONLY)
-- **Compensation:** $60,000
-- **Location:** New York, New York, USA
-- **Work arrangement:** On-site
-- **Estimated workload:** 43-54 h/wk — confidence **LIKELY**; drain estimate: high
-- **Why this fits:** entertainment development; acting-compat 12/30; workload 0/20; ~43-54 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** overnight or pre-dawn shift
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 12.5/30 — onsite, ~43-54 h/wk
-- **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Writer--FOX---Friends-First_R50034045
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:01:02Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-30; title present on page; employer present on page
-
-### Sales Operation Specialist — WITHIN
-
-- **Score:** 53.4/100 (RESEARCH ONLY)
-- **Compensation:** $60,000 - $126,658
-- **Location:** Long Island City, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 40-47 h/wk — confidence **LIKELY**; drain estimate: high
-- **Why this fits:** entertainment development; acting-compat 18/30; workload 9/20; ~40-47 h/wk (LIKELY); accessibility: strong; positive signals: generous PTO
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: entry-level; candidate accessibility: **strong**
-- **Acting compatibility:** 17.5/30 — onsite, ~40-47 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/agencywithin/jobs/4077847007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:28:38Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Postdoctoral Research Fellow — Research Foundation CUNY
-
-- **Score:** 50.0/100 (RESEARCH ONLY)
-- **Compensation:** $85,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 36-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** entertainment development; acting-compat 20/30; workload 14/20; ~36-42 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 20.0/30 — onsite, ~36-42 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Postdoctoral-Research-Fellow_JR5503
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:14Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; validThrough 2027-01-06 still in future; datePosted 2026-12-04; title present on page; employer present on page
-
-
-## Physical production / production planning (21)
-
-### Executive Assistant, NYT Wirecutter — The New York Times
-
-- **Score:** 76.1/100 (PART-TIME (below income floor on its own))
-- **Compensation:** $70,000 - $85,000
-- **Location:** New York, NY
-- **Work arrangement:** Hybrid
-- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 28/30; workload 18/20; ~20 h/wk (KNOWN); accessibility: strong; positive signals: defined hybrid days
-- **Main concern:** quota/commission-driven
-- **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
-- **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4743754005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:44:11Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Executive Assistant to the President — Research Foundation CUNY
-
-- **Score:** 73.1/100 (APPLY - GOOD FIT)
-- **Compensation:** $90,402 - $105,469
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 38-43 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 19/30; workload 13/20; ~38-43 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 19.4/30 — onsite, ~38-43 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/P013857_JR5416
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:45:54Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-23; title present on page; employer present on page
-
-### Advisement/Career Specialist — Research Foundation CUNY
-
-- **Score:** 73.0/100 (APPLY - GOOD FIT)
-- **Compensation:** $60,000
-- **Location:** Brooklyn, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/Advisement-Career-Specialist_JR5337
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:24Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-18; title present on page; employer present on page
-
-### Analyst, Marketing Financial Planning — Sony Music Entertainment
-
-- **Score:** 63.5/100 (STRETCH)
-- **Compensation:** $61,000 - $66,000
-- **Location:** United States, New York, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 41-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
-- **Why this fits:** physical production; acting-compat 18/30; workload 9/20; ~41-48 h/wk (UNCERTAIN); accessibility: strong
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: entry-level; candidate accessibility: **strong**
-- **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/sonymusicentertainment/jobs/8871782002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:22:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+## Physical production / production planning (11)
 
 ### Production Assistant, Media Production Group — Fox Corporation
 
@@ -191,20 +51,6 @@ Generated 2026-12-11T04:34:27Z. Development, production planning, physical produ
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Production-Assistant--Media-Production-Group_R50034633
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:12:27Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; validThrough 2026-12-17 still in future; datePosted 2026-12-10; title present on page; employer present on page
-
-### Legal Department Assistant — Research Foundation CUNY
-
-- **Score:** 61.5/100 (STRETCH)
-- **Compensation:** $66,560 - $79,040
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Legal-Department-Assistant_JR5205
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:46:37Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-05; title present on page; employer present on page
 
 ### Producer - Thinkingbox — Thinkingbox
 
@@ -247,20 +93,6 @@ Generated 2026-12-11T04:34:27Z. Development, production planning, physical produ
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Production-Coordinator--Production-Management_R-23354-2
 - **Verified live:** UNCERTAIN at 2026-12-11T04:32:39Z — rendered with headless browser; page loaded but posting content not recognised
-
-### Fullstack Web Development Peer Tutor — Research Foundation CUNY
-
-- **Score:** 59.5/100 (PART-TIME (below income floor on its own))
-- **Compensation:** UNKNOWN
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 16-24 h/wk — confidence **LIKELY**; drain estimate: low
-- **Why this fits:** physical production; acting-compat 24/30; workload 20/20; ~16-24 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Fullstack-Web-Development-Peer-Tutor_JR2051
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:53:58Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-15; title present on page; employer present on page
 
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 
@@ -332,34 +164,6 @@ Generated 2026-12-11T04:34:27Z. Development, production planning, physical produ
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Social-Media-Producer_R50034300
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:22:54Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-16; title present on page; employer present on page
 
-### Executive Assistant, Creator Ops, Red Seat Ventures — Fox Corporation
-
-- **Score:** 53.4/100 (RESEARCH ONLY)
-- **Compensation:** $66,560 - $92,996
-- **Location:** USA  NY - New York - 37 W 28th St
-- **Work arrangement:** On-site
-- **Estimated workload:** 42-51 h/wk — confidence **LIKELY**; drain estimate: high
-- **Why this fits:** physical production; acting-compat 14/30; workload 2/20; ~42-51 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** high volume workload; 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 14.3/30 — onsite, ~42-51 h/wk
-- **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/USA--NY---New-York---37-W-28th-St/Executive-Assistant--Creator-Ops--Red-Seat-Ventures_R50034112
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:25:42Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-01; title present on page
-
-### Program Operations Specialist — Research Foundation CUNY
-
-- **Score:** 53.4/100 (RESEARCH ONLY)
-- **Compensation:** $65,000 - $75,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 43-54 h/wk — confidence **LIKELY**; drain estimate: high
-- **Why this fits:** physical production; acting-compat 15/30; workload 1/20; ~43-54 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** emotionally heavy subject matter (carryover risk)
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 14.9/30 — onsite, ~43-54 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Program-Operations-Specialist_JR4215
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:53:17Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-08; title present on page; employer present on page
-
 ### Media Coordinator, Post Production (Freelancer) — Complex
 
 - **Score:** 48.3/100 (RESEARCH ONLY)
@@ -373,34 +177,6 @@ Generated 2026-12-11T04:34:27Z. Development, production planning, physical produ
 - **Acting compatibility:** 14.9/30 — onsite, ~42-49 h/wk
 - **Direct application:** https://jobs.lever.co/Complex/f04dc9cb-3c29-4d28-945e-4976169a4b08/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:29:04Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Global Benefits Specialist — Tailscale
-
-- **Score:** 48.0/100 (RESEARCH ONLY)
-- **Compensation:** $98,000 - $139,000
-- **Location:** Remote (United States)
-- **Work arrangement:** Remote
-- **Estimated workload:** 45-56 h/wk — confidence **UNCERTAIN**; drain estimate: severe
-- **Why this fits:** physical production; acting-compat 20/30; workload 2/20; ~45-56 h/wk (UNCERTAIN); accessibility: strong
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: 2 - 4 years of experience; candidate accessibility: **strong**
-- **Acting compatibility:** 20.0/30 — remote, ~45-56 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/tailscale/jobs/4760259005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:01:40Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Administrative Assistant — Fox Corporation
-
-- **Score:** 46.8/100 (RESEARCH ONLY)
-- **Compensation:** $43,680 - $57,512
-- **Location:** New York, New York, USA
-- **Work arrangement:** On-site
-- **Estimated workload:** 42-49 h/wk — confidence **LIKELY**; drain estimate: high
-- **Why this fits:** physical production; acting-compat 15/30; workload 4/20; ~42-49 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 14.9/30 — onsite, ~42-49 h/wk
-- **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Administrative-Assistant_R50034642
-- **Verified live:** LIKELY_LIVE at 2026-12-11T03:55:21Z — Workday CXS API lists the posting; posting page itself could not be loaded
 
 ### Production Assistant — Dow Jones
 

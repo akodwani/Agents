@@ -216,3 +216,18 @@ class TestCarryoverAndSleep:
         reds, _, _, _ = scan_flags("We do not discriminate on marital status, domestic violence victim status, "
                                    "or arrest record. Applicants who are victims of domestic violence are protected.")
         assert "emotionally heavy subject matter (carryover risk)" not in reds
+
+
+class TestFamilyEvidence:
+    def test_film_family_needs_title_evidence(self):
+        from jobhunt.normalize import classify_family
+        assert classify_family("Executive Assistant to the President", "production schedule")[0] \
+            not in ("physical_production", "entertainment_development")
+        assert classify_family("Professional Development Quality Assurance Associate", "")[0] \
+            != "entertainment_development"
+        assert classify_family("Production Coordinator", "on set")[0] == "physical_production"
+        assert classify_family("Coordinator, Development", "scripted slate")[0] == "entertainment_development"
+
+    def test_test_postings_are_penalised(self):
+        from jobhunt.score import penalties
+        assert penalties("Development Coordinator (TEST)", "", "full_time", None)[0] >= 25

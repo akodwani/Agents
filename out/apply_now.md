@@ -1,8 +1,8 @@
 # Apply now
 
-Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
+Generated 2026-12-11T04:35:14Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
 
-**45** LIVE_CONFIRMED, **2** LIKELY_LIVE and **8** unverified postings below.
+**47** LIVE_CONFIRMED, **2** LIKELY_LIVE and **8** unverified postings below.
 
 
 ## Primary list — verified live
@@ -161,6 +161,20 @@ Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first 
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Editorial-Producer--Big-Money-in-the-Morning_R50034393
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:25:29Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-04; title present on page; employer present on page
 
+### Advisement/Career Specialist — Research Foundation CUNY
+
+- **Score:** 76.0/100 (APPLY NOW)
+- **Compensation:** $60,000
+- **Location:** Brooklyn, New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 33-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 22/30; workload 20/20; ~33-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/Advisement-Career-Specialist_JR5337
+- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:24Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-18; title present on page; employer present on page
+
 ### ESOL Coordinator — Research Foundation CUNY
 
 - **Score:** 76.0/100 (APPLY NOW)
@@ -188,20 +202,6 @@ Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first 
 - **Acting compatibility:** 21.4/30 — onsite, ~34-37 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Grants-Associate_JR5143
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:46:52Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
-
-### Professional Development Quality Assurance Associate — Research Foundation CUNY
-
-- **Score:** 75.1/100 (APPLY NOW)
-- **Compensation:** $51,000 - $56,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 36-43 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** entertainment development; acting-compat 19/30; workload 13/20; ~36-43 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 19.4/30 — onsite, ~36-43 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Professional-Development-Quality-Assurance-Associate_JR852
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:04Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-05; title present on page; employer present on page
 
 ### Program Delivery Coordinator (Contract) — Wikimedia Foundation
 
@@ -273,33 +273,19 @@ Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first 
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Flushing-New-York/Temporary-Program-Coordinator_JR5420
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:54:45Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-03; title present on page; employer present on page
 
-### Executive Assistant to the President — Research Foundation CUNY
+### Professional Development Quality Assurance Associate — Research Foundation CUNY
 
 - **Score:** 73.1/100 (APPLY - GOOD FIT)
-- **Compensation:** $90,402 - $105,469
+- **Compensation:** $51,000 - $56,000
 - **Location:** New York, NY
 - **Work arrangement:** On-site
-- **Estimated workload:** 38-43 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 19/30; workload 13/20; ~38-43 h/wk (LIKELY); accessibility: plausible
+- **Estimated workload:** 34-37 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 21/30; workload 16/20; ~34-37 h/wk (LIKELY); accessibility: plausible
 - **Main concern:** 'fast-paced'
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 19.4/30 — onsite, ~38-43 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/P013857_JR5416
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:45:54Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-23; title present on page; employer present on page
-
-### Advisement/Career Specialist — Research Foundation CUNY
-
-- **Score:** 73.0/100 (APPLY - GOOD FIT)
-- **Compensation:** $60,000
-- **Location:** Brooklyn, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/Advisement-Career-Specialist_JR5337
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:24Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-18; title present on page; employer present on page
+- **Acting compatibility:** 21.4/30 — onsite, ~34-37 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Professional-Development-Quality-Assurance-Associate_JR852
+- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:04Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-05; title present on page; employer present on page
 
 ### Public Relations Writer (Full-Time, Remote) — Fuku
 
@@ -314,6 +300,20 @@ Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first 
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://apply.workable.com/fuku/j/37869F91A8/
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:37:28Z — Workable widget API lists the posting; rendered with headless browser; title present on page; employer present on page; apply mechanism found
+
+### Executive Assistant to the President — Research Foundation CUNY
+
+- **Score:** 71.6/100 (APPLY - GOOD FIT)
+- **Compensation:** $90,402 - $105,469
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 34-37 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 21/30; workload 16/20; ~34-37 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.4/30 — onsite, ~34-37 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/P013857_JR5416
+- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:45:54Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-23; title present on page; employer present on page
 
 ### Events Associate — WITHIN
 
@@ -469,6 +469,20 @@ Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first 
 - **Direct application:** https://jobs.ashbyhq.com/newform/75405761-8328-42cf-a767-d613e20f5a71/application
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:21:45Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-06-20; title present on page; employer present on page
 
+### Program Operations Specialist — Research Foundation CUNY
+
+- **Score:** 67.9/100 (APPLY - GOOD FIT)
+- **Compensation:** $65,000 - $75,000
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 35-40 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 19/30; workload 14/20; ~35-40 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** emotionally heavy subject matter (carryover risk)
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 19.4/30 — onsite, ~35-40 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Program-Operations-Specialist_JR4215
+- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:53:17Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-08; title present on page; employer present on page
+
 ### CUNY EDGE Program Support Coordinator — Research Foundation CUNY
 
 - **Score:** 67.8/100 (APPLY - GOOD FIT)
@@ -496,6 +510,20 @@ Generated 2026-12-11T04:34:27Z. Ranked by fit with the candidate's acting-first 
 - **Acting compatibility:** 19.4/30 — onsite, ~35-40 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Program-Operations-Assistant_JR4894
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:47:02Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-26; title present on page; employer present on page
+
+### Instructional Designer, Learning and Development Project Management Office — Research Foundation CUNY
+
+- **Score:** 67.4/100 (APPLY - GOOD FIT)
+- **Compensation:** $90,000
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 35-40 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 19/30; workload 14/20; ~35-40 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** emotionally heavy subject matter (carryover risk)
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 19.4/30 — onsite, ~35-40 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Instructional-Designer--Learning-and-Development-Project-Management-Office_JR5138
+- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:48:30Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
 
 ### Workforce Specialist, Financial Aid Liaison — Research Foundation CUNY
 
@@ -786,7 +814,7 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Verified live:** UNCERTAIN at 2026-12-11T04:32:19Z — rendered with headless browser; page loaded but posting content not recognised
 
 
-## Part-time options, listed separately (13)
+## Part-time options, listed separately (12)
 
 Good fits on schedule and subject, but at their stated hours they are unlikely to clear the $45K floor on their own (a part-time annual range is read as pro-rated, the conservative assumption). Worth it only paired with other income, or if the employer confirms the pay is not pro-rated.
 
@@ -803,20 +831,6 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Acting compatibility:** 30.0/30 — remote, ~18-27 h/wk
 - **Direct application:** http://boards.greenhouse.io/voxmedia/jobs/8328885?gh_jid=8328885
 - **Verified live:** LIKELY_LIVE at 2026-12-11T03:44:20Z — Greenhouse board API lists the posting; posting page itself could not be loaded
-
-### Executive Assistant, NYT Wirecutter — The New York Times
-
-- **Score:** 76.1/100 (PART-TIME (below income floor on its own))
-- **Compensation:** $70,000 - $85,000
-- **Location:** New York, NY
-- **Work arrangement:** Hybrid
-- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 28/30; workload 18/20; ~20 h/wk (KNOWN); accessibility: strong; positive signals: defined hybrid days
-- **Main concern:** quota/commission-driven
-- **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
-- **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4743754005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:44:11Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### AI Content Creator — Vocal Media
 
@@ -860,6 +874,20 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Direct application:** https://boards.greenhouse.io/baublebar/jobs/8400697?gh_jid=8400697
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:44:28Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Executive Assistant, NYT Wirecutter — The New York Times
+
+- **Score:** 69.6/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $70,000 - $85,000
+- **Location:** New York, NY
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 28/30; workload 18/20; ~20 h/wk (KNOWN); accessibility: strong; positive signals: defined hybrid days
+- **Main concern:** quota/commission-driven
+- **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4743754005
+- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:44:11Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Seasonal Customer Care Associate - Remote (Multiple Shifts Available) — BaubleBar
 
 - **Score:** 65.9/100 (PART-TIME (below income floor on its own))
@@ -901,20 +929,6 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Acting compatibility:** 30.0/30 — remote, ~20-30 h/wk
 - **Direct application:** https://jobs.lever.co/slate/3d68c914-13bf-4472-b137-676521cc1419/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-11T04:23:08Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Fullstack Web Development Peer Tutor — Research Foundation CUNY
-
-- **Score:** 59.5/100 (PART-TIME (below income floor on its own))
-- **Compensation:** UNKNOWN
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 16-24 h/wk — confidence **LIKELY**; drain estimate: low
-- **Why this fits:** physical production; acting-compat 24/30; workload 20/20; ~16-24 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Fullstack-Web-Development-Peer-Tutor_JR2051
-- **Verified live:** LIVE_CONFIRMED at 2026-12-11T03:53:58Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-15; title present on page; employer present on page
 
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 

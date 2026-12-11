@@ -1,6 +1,6 @@
 # Search log
 
-Generated 2026-12-11T04:34:27Z.
+Generated 2026-12-11T04:35:14Z.
 
 ## Run conditions — read this first
 
@@ -627,9 +627,9 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 - LIKELY_LIVE: 13
 - LIVE_CONFIRMED: 160
 - UNCERTAIN: 17
-- tier REJECT: 114
+- tier REJECT: 115
 - tier STRETCH: 47
-- tier APPLY_GOOD_FIT: 41
-- tier RESEARCH_ONLY: 34
+- tier APPLY_GOOD_FIT: 43
+- tier RESEARCH_ONLY: 32
 - tier APPLY_NOW: 14
-- tier PART_TIME: 13
+- tier PART_TIME: 12

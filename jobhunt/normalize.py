@@ -338,6 +338,17 @@ _PRODUCT_DEV = re.compile(r"\bproduct (?:development|developer|design)\b", re.I)
 _SCREEN = re.compile(r"\b(film|television|tv|series|script|screenplay|slate|feature|documentar|unscripted)\b", re.I)
 
 
+_FILM_FAMILIES = {"entertainment_development", "physical_production", "ai_creative_production"}
+_FILM_TITLE = re.compile(
+    r"\b(develop(?:ment)?|produc(?:er|tion|ing)|script|story|film|tv|television|series|"
+    r"casting|post|editor|edit|video|animation|vfx|visual|creative|content|programming|"
+    r"acquisitions?|talent|studio|ai|generative|genai|synthetic|media|shoot|set|unit|"
+    r"slate|showrunner|writers?'? room|documentar|unscripted|scripted)\b", re.I)
+_GENERIC_DEV = re.compile(r"\b(?:professional|learning (?:and|&)|business|workforce|career|"
+                          r"program|organi[sz]ational|software|web|leadership|staff|youth|"
+                          r"fund|resource|economic|community) development\b", re.I)
+
+
 def classify_family(title: str, description: str) -> tuple[str, str, int]:
     fam = family_for_title(title, description)
     # "Product Development Coordinator" at a consumer brand shares words with a
@@ -345,5 +356,14 @@ def classify_family(title: str, description: str) -> tuple[str, str, int]:
     if (fam == "entertainment_development" and _PRODUCT_DEV.search(title or "")
             and not _SCREEN.search(title or "")):
         fam = "freedom_professional"
+    # A film-side family needs evidence in the title itself. Description words
+    # alone ("production", "development") turn up in every kind of posting:
+    # "Executive Assistant to the President" is not production work, and
+    # "Learning and Development" is not story development.
+    if fam in _FILM_FAMILIES and (not _FILM_TITLE.search(title or "")
+                                  or _GENERIC_DEV.search(title or "")):
+        fam = family_for_title(title, "")
+        if fam in _FILM_FAMILIES:
+            fam = "freedom_professional"
     meta = FAMILIES[fam]
     return fam, meta["film_relevance"], meta["interest"]

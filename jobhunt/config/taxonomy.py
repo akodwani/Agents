@@ -212,6 +212,7 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"^finance (?:associate|assistant|analyst|coordinator)\b",
     r"\bperformance creative\b", r"\bpaid (?:ads|media|social|search)\b",
     r"\b(?:creator|customer|client) success\b", r"\bpeer tutor\b", r"\bintern\b",
+    r"\bfinancial planning\b",
 ]
 
 HARD_EXCLUDE_TITLE_PATTERNS = [
@@ -222,6 +223,8 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     # within weeks, however "research"-sounding the title.
     r"\bengineer\b", r"\bscientist\b", r"\bpost-?doc", r"\bdeveloper\b",
     r"\bcontroller\b", r"\battorney\b", r"\bcounsel\b", r"\bparalegal\b",
+    # placeholder postings employers leave live by mistake
+    r"\(test\)|\btest (?:posting|job|requisition)\b|\bdo not apply\b",
     r"\bphysician\b", r"\bnurse\b", r"\bpharmac", r"\btherapist\b",
 ]
 
