@@ -272,3 +272,30 @@ SEED = [
     ("Business Insider", "publisher", "businessinsider.com", "NYC; research/editorial"),
     ("The Atlantic", "publisher", "theatlantic.com", "editorial/research"),
 ]
+
+
+# Peers of the employers producing the best matches (December runs). Names
+# only: whether each has a readable job board is decided by the board probe,
+# never assumed here. Grouped as (peer_of, industry, names).
+PEERS = [
+    ("Research Foundation CUNY", "research_institute", [
+        "MDRC", "Vera Institute of Justice", "Urban Institute", "Center for an Urban Future",
+        "Brennan Center for Justice", "Ford Foundation", "Rockefeller Foundation", "Robin Hood",
+        "Mathematica", "Ithaka S+R", "Social Science Research Council", "Russell Sage Foundation",
+        "Alfred P. Sloan Foundation", "Simons Foundation", "Wallace Foundation",
+        "Carnegie Corporation of New York", "Andrew W. Mellon Foundation", "Public Agenda",
+        "Population Council", "Center for Court Innovation", "Innovations for Poverty Action",
+        "J-PAL", "Child Trends", "Open Society Foundations"]),
+    ("Mantis", "indie_film", [
+        "Janus Films", "Greenwich Entertainment", "Utopia", "Roadside Attractions", "Music Box Films",
+        "Strand Releasing", "Submarine Entertainment", "Film Movement", "Gravitas Ventures",
+        "Abramorama", "Zeitgeist Films", "Cohen Media Group", "Sideshow", "Dogwoof", "Cinema Guild",
+        "Icarus Films", "Grasshopper Film", "Super LTD", "Variance Films"]),
+    ("Fuku / Semafor / Good Inside", "publisher", [
+        "Axios", "The Information", "Defector", "The Marshall Project", "The City", "Chalkbeat",
+        "Grist", "Atlas Obscura", "Literary Hub", "Electric Literature", "Penguin Random House",
+        "HarperCollins", "Macmillan", "Simon & Schuster", "Scholastic", "Common Sense Media"]),
+    ("Wikimedia Foundation", "nonprofit_tech", [
+        "Mozilla Foundation", "Internet Archive", "Creative Commons", "Khan Academy",
+        "Common Crawl", "Electronic Frontier Foundation", "Code for America"]),
+]

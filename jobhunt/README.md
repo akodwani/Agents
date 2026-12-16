@@ -92,6 +92,28 @@ prior with employer type, exempt/non-exempt language, on-set language and
 red/green flag weight — and always labels the result `KNOWN`, `LIKELY` or
 `UNCERTAIN`. An inferred 35-hour week is never recorded as known.
 
+## How the employer list grows
+
+The crawler can only read job boards it knows about, so each run grows that list four ways:
+
+1. **Search round** (start of every run). `python tools/search_plan.py` proposes searches
+   from the database: peers of the employers producing the strongest open matches, and
+   the best titles of job families with few strong matches. Queries already run are
+   skipped. The searches are made with Claude's web search (the program has no search
+   API of its own), and `python tools/import_search_results.py results.json` reduces every
+   link to its job board, skips boards already watched and job aggregators, confirms each
+   new board exists, and adds its employer.
+2. **Peer employers.** `config/employers_seed.py` → `PEERS` lists, by name only, peers of
+   the best-matching employers; `seed` adds them and the board probe decides which can be read.
+3. **Links in postings.** Job-board links inside stored postings (sister brands, partner
+   studios) become employers once their board is confirmed, and an application link on
+   an ATS gives its employer that board.
+4. **Board-probe retries.** An employer whose board couldn't be found is probed again
+   after 14 days (`slugprobe.RETRY_DAYS`), since boards open and move.
+
+A typical run: `seed`, search round, `run -i 8 -n 80` (add `--recrawl` to re-list boards
+checked in the last 3 days), then `enrich`, `rescore`, `verify`, `report`.
+
 ## Politeness and access
 
 Only publicly accessible pages are requested. `fetch.py` honours robots.txt,

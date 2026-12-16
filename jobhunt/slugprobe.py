@@ -189,6 +189,23 @@ PROBERS = [
 NAMED_PROVIDERS = {"greenhouse", "workable"}
 
 
+RETRY_DAYS = 14     # a board that didn't exist may open later: guess again after this
+
+
+def _recent(conn: sqlite3.Connection, query: str) -> bool:
+    """True if this exact probe ran within RETRY_DAYS."""
+    import datetime as dt
+    row = conn.execute("SELECT executed_at FROM searches WHERE channel='slug_probe' AND query=?",
+                       (query,)).fetchone()
+    if not row or not row["executed_at"]:
+        return False
+    try:
+        when = dt.datetime.fromisoformat(row["executed_at"].replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return (dt.datetime.now(dt.timezone.utc) - when).days < RETRY_DAYS
+
+
 def probe_employer(conn: sqlite3.Connection, employer_id: str, name: str,
                    f: Fetcher, iteration: int = 0) -> tuple[str, str] | None:
     """Find (provider, slug) for one employer, or None. Logs every probe."""
@@ -199,7 +216,7 @@ def probe_employer(conn: sqlite3.Connection, employer_id: str, name: str,
     for provider, fn in PROBERS:
         for slug in slugs:
             q = f"{provider}:{slug}"
-            if seen_query(conn, "slug_probe", q):
+            if _recent(conn, q):
                 continue
             try:
                 hit, board_name, count = fn(slug, f)
@@ -224,11 +241,20 @@ def probe_employer(conn: sqlite3.Connection, employer_id: str, name: str,
 def probe_all(conn: sqlite3.Connection, f: Fetcher, limit: int = 400,
               verbose: bool = True, iteration: int = 0) -> dict[str, int]:
     """Probe every employer that has no board yet."""
-    rows = conn.execute(
-        "select employer_id, name from employers "
+    # Never-probed employers first, then misses old enough to retry.
+    candidates = conn.execute(
+        "select employer_id, name, notes from employers "
         "where (ats_provider is null or ats_provider in ('', 'company_site')) "
-        "and coalesce(notes, '') not like 'slug probe:%' "
-        "order by priority desc, name limit ?", (limit,)).fetchall()
+        "order by (coalesce(notes, '') like 'slug probe:%'), priority desc, name").fetchall()
+    rows = []
+    for r in candidates:
+        if (r["notes"] or "").startswith("slug probe:"):
+            slugs = candidate_slugs(r["name"])
+            if not slugs or _recent(conn, f"greenhouse:{slugs[0]}"):
+                continue
+        rows.append(r)
+        if len(rows) >= limit:
+            break
     found = 0
     for row in rows:
         hit = probe_employer(conn, row["employer_id"], row["name"], f, iteration)
@@ -250,7 +276,7 @@ def probe_all(conn: sqlite3.Connection, f: Fetcher, limit: int = 400,
         else:
             # Remember the miss so the next iteration spends its budget elsewhere.
             conn.execute("UPDATE employers SET notes=? WHERE employer_id=?",
-                         ("slug probe: no public board found under "
+                         (f"slug probe: no public board found ({now()[:10]}) under "
                           + ", ".join(candidate_slugs(row["name"])), row["employer_id"]))
         conn.commit()
     return {"probed": len(rows), "boards_found": found}

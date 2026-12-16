@@ -12,7 +12,7 @@ import time
 from dataclasses import dataclass, field
 
 from .ats import BY_NAME, detect_ats, list_jobs as ats_list_jobs
-from .config.employers_seed import SEED
+from .config.employers_seed import PEERS, SEED
 from .config.taxonomy import EMPLOYER_INDUSTRIES, FAMILIES, all_titles, load_learned_titles
 from .db import connect, enqueue, mark, now, record_search, record_source, upsert
 from .discover import find_careers_url, resolve_ats, scrape_careers_page, sitemap_job_urls
@@ -47,6 +47,11 @@ def seed_employers(conn: sqlite3.Connection) -> int:
             "priority": 0.8 if any(k in industry for k in ("film", "production", "ai", "television", "streaming")) else 0.6,
         }, "employer_id")
         added += 1
+    for peer_of, industry, names in PEERS:
+        for name in names:
+            if add_employer(conn, name, industry, why=f"peer of {peer_of}, one of the best-matching employers",
+                            source=f"peer of {peer_of}"):
+                added += 1
     conn.commit()
     return added
 
@@ -218,22 +223,75 @@ def verify_pending(conn: sqlite3.Connection, f: Fetcher, stats: IterationStats,
     conn.commit()
 
 
-def expand_employers_from_jobs(conn: sqlite3.Connection, stats: IterationStats) -> None:
-    """Mine admitted postings for company names and ATS domains worth crawling."""
-    rows = conn.execute("SELECT description, application_url FROM jobs WHERE score >= 55").fetchall()
+_BOARD_LINK = re.compile(
+    r"https?://(?:job-boards|boards)\.greenhouse\.io/[A-Za-z0-9_-]+|"
+    r"https?://jobs\.lever\.co/[A-Za-z0-9_.-]+|"
+    r"https?://jobs\.ashbyhq\.com/[A-Za-z0-9_.%-]+|"
+    r"https?://apply\.workable\.com/[A-Za-z0-9_-]+", re.I)
+
+
+def _board_name(provider: str, slug: str, f: Fetcher | None) -> str | None:
+    """The board's own company name, where the ATS reports one; None if it doesn't exist."""
+    from .slugprobe import _greenhouse, _workable, _lever, _ashby
+    fn = {"greenhouse": _greenhouse, "workable": _workable, "lever": _lever, "ashby": _ashby}.get(provider)
+    if fn is None or f is None:
+        return None
+    try:
+        hit, name, count = fn(slug, f)
+    except Exception:
+        return None
+    if not hit:
+        return None
+    return name or slug.replace("-", " ").replace("_", " ").title()
+
+
+def expand_employers_from_jobs(conn: sqlite3.Connection, stats: IterationStats,
+                               f: Fetcher | None = None) -> None:
+    """Grow the employer list from what the stored postings point at.
+
+    1. A posting whose application link is on an ATS gives its employer that
+       board, if the employer has none yet.
+    2. Job-board links inside posting text (partner studios, sister brands,
+       agencies) become new employers, once the board is confirmed to exist.
+    3. Names like "X Studios" in high-scoring postings become candidates for
+       the board probe."""
+    watched = {(r["ats_provider"], (r["ats_slug"] or "").lower())
+               for r in conn.execute("SELECT ats_provider, ats_slug FROM employers")}
+
+    for r in conn.execute("SELECT company, application_url FROM jobs").fetchall():
+        provider, slug = detect_ats(r["application_url"] or "")
+        if provider and slug and (provider, slug.lower()) not in watched:
+            cur = conn.execute(
+                "UPDATE employers SET ats_provider=?, ats_slug=? WHERE name=? "
+                "AND COALESCE(ats_provider,'') IN ('', 'company_site')",
+                (provider, slug, r["company"]))
+            if cur.rowcount:
+                watched.add((provider, slug.lower()))
+
+    links: set[tuple[str, str]] = set()
+    for r in conn.execute("SELECT description FROM jobs WHERE score >= 45").fetchall():
+        for url in _BOARD_LINK.findall(r["description"] or ""):
+            provider, slug = detect_ats(url)
+            if provider and slug and (provider, slug.lower()) not in watched:
+                links.add((provider, slug))
+    for provider, slug in sorted(links)[:40]:
+        name = _board_name(provider, slug, f)
+        if name and add_employer(conn, name, industry="linked from a posting",
+                                 why="its job board is linked from a stored posting",
+                                 source="board_link_in_posting",
+                                 ats_provider=provider, ats_slug=slug):
+            stats.new_employers.append(name)
+            watched.add((provider, slug.lower()))
+
     company_re = re.compile(r"\b([A-Z][A-Za-z0-9&'.-]+(?:\s+[A-Z][A-Za-z0-9&'.-]+){0,3})\s+"
                             r"(?:Studios|Pictures|Productions|Media|Entertainment|Films|Post|VFX)\b")
-    for r in rows:
+    for r in conn.execute("SELECT description FROM jobs WHERE score >= 55").fetchall():
         for m in company_re.finditer(r["description"] or ""):
             name = m.group(0).strip()
             if 4 < len(name) < 60 and add_employer(
                     conn, name, industry="mentioned in posting",
                     why="named in a high-scoring job description", source="description_mining"):
                 stats.new_employers.append(name)
-        provider, slug = detect_ats(r["application_url"] or "")
-        if provider and slug:
-            conn.execute("UPDATE employers SET ats_provider=?, ats_slug=? "
-                         "WHERE ats_provider IS NULL AND name=?", (provider, slug, ""))
     conn.commit()
 
 
@@ -323,7 +381,7 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
     stats.notes.append(f"posting text fetched for {filled['filled']} of {filled['thin_rows']} title-only rows")
     verify_pending(conn, f, stats)
     stats.new_titles = learn_titles(conn)
-    expand_employers_from_jobs(conn, stats)
+    expand_employers_from_jobs(conn, stats, f)
 
     for host, st in f.host_status.items():
         record_source(conn, host, st)

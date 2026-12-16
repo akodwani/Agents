@@ -263,3 +263,22 @@ class TestDec16Fixes:
         from jobhunt.score import penalties
         assert penalties("Assistant Athletic Trainer", "", "full_time", None)[0] >= 25
         assert penalties("HRIS Analyst", "", "full_time", None)[0] >= 12
+
+
+class TestGrowth:
+    def test_board_links_in_posting_text_are_found(self):
+        from jobhunt.loop import _BOARD_LINK
+        text = ("Apply via our sister brand at https://job-boards.greenhouse.io/examplestudio/jobs/123 "
+                "or https://jobs.lever.co/othermedia and https://example.com/careers")
+        found = _BOARD_LINK.findall(text)
+        assert "https://job-boards.greenhouse.io/examplestudio" in found
+        assert "https://jobs.lever.co/othermedia" in found
+        assert all("example.com" not in u for u in found)
+
+    def test_search_plan_skips_queries_already_run(self):
+        import subprocess, json, sys
+        out = subprocess.run([sys.executable, "tools/search_plan.py", "-n", "40"],
+                             capture_output=True, text=True, check=True).stdout
+        queries = [json.loads(l)["query"].lower() for l in out.splitlines() if l.strip()]
+        assert "ai content creator new york" not in queries      # ran on 2026-12-16
+        assert len(queries) == len(set(queries))
