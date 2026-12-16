@@ -244,3 +244,22 @@ class TestRescoreStable:
                                          salary_text="")))
         assert first["salary_text"] != "UNKNOWN"
         assert again["salary_text"] == first["salary_text"]
+
+
+class TestDec16Fixes:
+    def test_state_limited_remote_is_out_of_scope(self):
+        from jobhunt.normalize import location_scope
+        assert not location_scope("Boston, Massachusetts, United States; Washington, United States (Remote)", "onsite")[0]
+        assert location_scope("Boston, MA; New York, NY", "onsite")[0]
+        assert location_scope("Remote (US)", "remote")[0]
+
+    def test_same_workable_posting_two_url_forms(self):
+        from jobhunt.pipeline import posting_key
+        assert posting_key("https://apply.workable.com/fuku/j/37869F91A8/") == \
+            posting_key("https://apply.workable.com/j/37869F91A8/apply")
+        assert posting_key("https://boards.greenhouse.io/voxmedia/jobs/8282000?gh_jid=8282000") == "8282000"
+
+    def test_licensed_and_hr_systems_roles_penalised(self):
+        from jobhunt.score import penalties
+        assert penalties("Assistant Athletic Trainer", "", "full_time", None)[0] >= 25
+        assert penalties("HRIS Analyst", "", "full_time", None)[0] >= 12

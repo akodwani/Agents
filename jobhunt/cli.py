@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     rep = sub.add_parser("report"); rep.add_argument("--preamble", default="")
     sub.add_parser("stats")
     sub.add_parser("rescore")
+    sub.add_parser("dedupe")
     sub.add_parser("enrich")
     pb = sub.add_parser("probe-boards"); pb.add_argument("-n", "--limit", type=int, default=400)
 
@@ -69,6 +70,9 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "enrich":
         from .enrich import enrich_missing
         print(enrich_missing(conn, Fetcher()))
+    elif a.cmd == "dedupe":
+        from .pipeline import dedupe_all
+        print(f"removed {dedupe_all(conn)} duplicate rows")
     elif a.cmd == "rescore":
         from .pipeline import rescore_all
         print(rescore_all(conn))

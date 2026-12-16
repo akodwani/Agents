@@ -106,7 +106,32 @@ _FOREIGN = re.compile(
     r"puerto rico)\b", re.I)
 
 
+_US_STATE_OR_CITY = re.compile(
+    r"\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|"
+    r"hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|"
+    r"michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|"
+    r"new mexico|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|"
+    r"south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|"
+    r"wisconsin|wyoming|boston|chicago|los angeles|san francisco|seattle|austin|denver|atlanta|miami)\b",
+    re.I)
+
+
 def location_scope(location: str, remote_status: str) -> tuple[bool, str]:
+    """Is this job doable while living in New York City?
+
+    A posting can list several places ("Boston; Washington (Remote)"): it is
+    in scope if any one of them is."""
+    parts = [x.strip() for x in re.split(r"[;|]|\bor\b", location or "") if x.strip()]
+    if len(parts) > 1:
+        verdicts = [_one_location(x, remote_status if i == 0 else "") for i, x in enumerate(parts)]
+        for ok, why in verdicts:
+            if ok:
+                return ok, why
+        return verdicts[0]
+    return _one_location(location, remote_status)
+
+
+def _one_location(location: str, remote_status: str) -> tuple[bool, str]:
     """Is this job doable while living in New York City?
 
     In scope: anything located in NYC (on-site, hybrid or remote), or remote
@@ -126,6 +151,9 @@ def location_scope(location: str, remote_status: str) -> tuple[bool, str]:
     if loc_says_remote:
         if _FOREIGN.search(loc) and not _US_REMOTE.search(loc):
             return False, f"remote, but scoped outside the US ({loc[:60]})"
+        # "Washington, United States (Remote)" is remote within one state.
+        if _US_STATE_OR_CITY.search(loc):
+            return False, f"remote only within another state ({loc[:60]})"
         return True, "US remote" if _US_REMOTE.search(loc) else "remote (scope not stated)"
     return False, f"not in New York City and not remote ({loc[:60]})"
 

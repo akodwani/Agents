@@ -17,5 +17,10 @@
 {"iteration": 16, "started_at": "2026-12-11T04:40:22Z", "postings_seen": 603, "admitted": 14, "verified": 60},
 {"iteration": 17, "started_at": "2026-12-11T04:43:34Z", "postings_seen": 0, "admitted": 0, "verified": 60},
 {"iteration": 18, "started_at": "2026-12-11T04:46:03Z", "postings_seen": 0, "admitted": 0, "verified": 32},
-{"iteration": 19, "started_at": "2026-12-11T04:47:58Z", "postings_seen": 0, "admitted": 0, "verified": 19}
+{"iteration": 19, "started_at": "2026-12-11T04:47:58Z", "postings_seen": 0, "admitted": 0, "verified": 19},
+{"iteration": 20, "started_at": "2026-12-16T16:53:19Z", "postings_seen": 7579, "admitted": 183, "verified": 60},
+{"iteration": 21, "started_at": "2026-12-16T16:59:39Z", "postings_seen": 1795, "admitted": 25, "verified": 60},
+{"iteration": 22, "started_at": "2026-12-16T17:03:23Z", "postings_seen": 0, "admitted": 0, "verified": 60},
+{"iteration": 23, "started_at": "2026-12-16T17:06:21Z", "postings_seen": 0, "admitted": 0, "verified": 60},
+{"iteration": 24, "started_at": "2026-12-16T17:09:34Z", "postings_seen": 0, "admitted": 0, "verified": 39}
 ]

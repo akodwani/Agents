@@ -169,7 +169,31 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
 
 
 # ------------------------------------------------------------------ dedupe --
+_POSTING_ID = [
+    re.compile(r"workable\.com/(?:[^/]+/)?j/([0-9A-Za-z]{6,})", re.I),
+    re.compile(r"greenhouse\.io/(?:[^/]+/)?jobs/(\d+)|[?&]gh_jid=(\d+)", re.I),
+    re.compile(r"(?:lever\.co|ashbyhq\.com)/[^/]+/([0-9a-f-]{36})", re.I),
+]
+
+
+def posting_key(url: str) -> str | None:
+    """The ATS's own id for a posting, whatever form the URL takes."""
+    for rx in _POSTING_ID:
+        m = rx.search(url or "")
+        if m:
+            return next(g for g in m.groups() if g).lower()
+    return None
+
+
 def find_duplicate(conn: sqlite3.Connection, row: dict[str, Any]) -> str | None:
+    key = posting_key(row.get("application_url") or row.get("official_job_url") or "")
+    if key:
+        for other in conn.execute("SELECT job_id, application_url, official_job_url FROM jobs "
+                                  "WHERE job_id<>? AND (application_url LIKE ? OR official_job_url LIKE ?)",
+                                  (row["job_id"], f"%{key}%", f"%{key}%")):
+            if key in (posting_key(other["application_url"] or "") or "",
+                       posting_key(other["official_job_url"] or "") or ""):
+                return other["job_id"]
     cur = conn.execute("SELECT job_id, application_url, official_job_url, description, ats_provider "
                        "FROM jobs WHERE dedupe_key=?", (row["dedupe_key"],))
     for other in cur.fetchall():
@@ -285,3 +309,21 @@ def rescore_all(conn: sqlite3.Connection) -> dict[str, int]:
         tiers[new["tier"]] = tiers.get(new["tier"], 0) + 1
     conn.commit()
     return {"rows": sum(tiers.values()), "changed": changed, **tiers}
+
+
+def dedupe_all(conn: sqlite3.Connection) -> int:
+    """Remove stored rows that are the same ATS posting as an older row."""
+    seen: dict[str, str] = {}
+    removed = 0
+    for r in conn.execute("SELECT job_id, application_url, official_job_url FROM jobs "
+                          "ORDER BY first_seen, job_id").fetchall():
+        key = posting_key(r["application_url"] or "") or posting_key(r["official_job_url"] or "")
+        if not key:
+            continue
+        if key in seen:
+            conn.execute("DELETE FROM jobs WHERE job_id=?", (r["job_id"],))
+            removed += 1
+        else:
+            seen[key] = r["job_id"]
+    conn.commit()
+    return removed
