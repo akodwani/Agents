@@ -131,6 +131,34 @@ def location_scope(location: str, remote_status: str) -> tuple[bool, str]:
     return _one_location(location, remote_status)
 
 
+_NYC_PLACES = {
+    "new york", "new york city", "nyc", "ny", "manhattan", "brooklyn", "queens", "bronx", "the bronx",
+    "staten island", "long island city", "lic", "flushing", "astoria", "jamaica", "harlem", "bayside",
+    "williamsburg", "dumbo", "midtown", "soho", "chelsea", "tribeca", "hudson yards", "bushwick",
+    "greenpoint", "sunset park", "red hook", "college point", "fresh meadows", "forest hills",
+    "jackson heights", "ridgewood", "st. george", "financial district", "downtown brooklyn",
+    "union square", "flatiron", "noho", "nomad", "east harlem", "washington heights", "inwood",
+    "new york, ny", "united states", "usa", "us"}
+
+
+def _nyc_city(loc: str) -> bool | None:
+    """True if the place named first is in New York City; False if it names another
+    town in New York State ("Glen Cove, New York"); None if it can't tell."""
+    parts = [re.sub(r"^(?:hybrid|remote|onsite|on-site|in[- ]office)\s*[:\-–]\s*", "", x.strip().lower())
+             for x in loc.split(",")]
+    parts = [x for x in parts if x and not re.match(r"^\d", x)]   # skip street addresses
+    if not parts:
+        return None
+    first = re.sub(r"\s*\(.*?\)|\s*-\s*multiple.*$", "", parts[0]).strip()
+    first = re.sub(r"^(?:us|usa|united states)\s+", "", first)
+    if first in _NYC_PLACES or first.endswith("new york") or first.startswith("new york"):
+        return True
+    states = {"new york", "ny"}
+    if len(parts) > 1 and parts[1].split(" ")[0] in {"ny", "new"} and parts[1].rstrip(" 0123456789") in states | {"new york"}:
+        return False          # "<another town>, NY"
+    return None
+
+
 def _one_location(location: str, remote_status: str) -> tuple[bool, str]:
     """Is this job doable while living in New York City?
 
@@ -141,6 +169,9 @@ def _one_location(location: str, remote_status: str) -> tuple[bool, str]:
     if not loc or loc.upper() == "UNKNOWN":
         return True, "location not stated"
     if _NYC_LOC.search(loc):
+        city = _nyc_city(loc)
+        if city is False and not re.search(r"\bremote\b|\banywhere\b", loc, re.I):
+            return False, f"in New York State but outside New York City ({loc[:60]})"
         return True, "New York City"
     loc_says_remote = re.search(r"\bremote\b|\banywhere\b|\bdistributed\b", loc, re.I)
     if remote_status == "remote" and not loc_says_remote:

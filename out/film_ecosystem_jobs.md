@@ -1,6 +1,6 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-16T19:06:31Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-16T19:29:36Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
@@ -89,7 +89,7 @@ Generated 2026-12-16T19:06:31Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~40-48 h/wk
 - **Direct application:** https://amcn.wd5.myworkdayjobs.com/en-US/amcnetworks/job/Coordinator--Content-Strategy-and-Acquisitions_R-4886
-- **Verified live:** UNCERTAIN at 2026-12-16T19:02:55Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-16T19:26:08Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Sales Development Associate — Afarmedia
 
@@ -117,7 +117,7 @@ Generated 2026-12-16T19:06:31Z. Development, production planning, physical produ
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 16.9/30 — onsite, ~38-46 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/prolific/jobs/5058448101
-- **Verified live:** UNCERTAIN at 2026-12-16T19:02:18Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-16T19:26:39Z — host refused by network policy; not retried
 
 ### Applied AI Architect, Cyber Specialist — Anthropic
 
@@ -232,7 +232,7 @@ Generated 2026-12-16T19:06:31Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Production-Coordinator--Production-Management_R-23354-2
-- **Verified live:** UNCERTAIN at 2026-12-16T19:02:58Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-16T19:26:12Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 
@@ -274,7 +274,7 @@ Generated 2026-12-16T19:06:31Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.9/30 — onsite, ~42-50 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Associate-Producer--The-Story-with-Martha-MacCallum_R50034643-1
-- **Verified live:** UNCERTAIN at 2026-12-16T19:03:22Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-16T19:26:35Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Production Assistant — Newform
 
@@ -330,7 +330,7 @@ Generated 2026-12-16T19:06:31Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 13.5/30 — onsite, ~45-56 h/wk
 - **Direct application:** https://dowjones.wd1.myworkdayjobs.com/dow_jones_career/job/nyc---1211-ave-of-the-americas/production-assistant_job_req_43002
-- **Verified live:** UNCERTAIN at 2026-12-16T19:05:06Z — blocked with HTTP 429; not retried
+- **Verified live:** UNCERTAIN at 2026-12-16T19:28:13Z — blocked with HTTP 429; not retried
 
 
 ## AI / creative media production (4)

@@ -307,3 +307,21 @@ class TestRun5Fixes:
     def test_very_senior_pay_floor(self):
         from jobhunt.score import penalties
         assert penalties("Specialist", "", "full_time", 180_000)[0] >= 30
+
+
+class TestRun6Fixes:
+    def test_new_york_state_towns_are_not_nyc(self):
+        from jobhunt.normalize import location_scope as L
+        for loc in ("Glen Cove, New York", "Latham, NY", "Bethpage, NY 11714"):
+            assert not L(loc, "onsite")[0], loc
+        for loc in ("1 World Trade Center, New York, NY", "Bayside, New York", "Hybrid: New York, NY",
+                    "New York", "Brooklyn, New York", "New York, New York, United States",
+                    "Long Island City, New York", "New York, NY - Multiple Locations", "New York City",
+                    "US New York, New York, United States"):
+            assert L(loc, "onsite")[0], loc
+
+    def test_finance_anywhere_in_title_but_not_production_finance(self):
+        from jobhunt.score import penalties
+        assert penalties("Associate, Reporting & Finance System Administration", "", "full_time", None)[0] >= 12
+        assert penalties("Production Finance Coordinator", "", "full_time", None)[0] == 0
+        assert penalties("Clinical Research Associate", "", "full_time", None)[0] >= 25

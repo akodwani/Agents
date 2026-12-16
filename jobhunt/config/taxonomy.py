@@ -216,6 +216,8 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bbusiness development\b", r"\bdevelopment representative\b", r"\bgtm\b",
     r"\bgo[- ]to[- ]market\b", r"\brecruiting\b", r"\bcash applications?\b",
     r"\baccounts (?:payable|receivable)\b", r"\bbilling\b", r"\bcompliance\b", r"\btiktok\b",
+    r"^(?!.*production).*\bfinance\b", r"\binvestments?\b", r"\bwealth\b",
+    r"\bamazon (?:us|marketplace|ads|retail)\b", r"\bmarketplace\b",
 ]
 
 HARD_EXCLUDE_TITLE_PATTERNS = [
@@ -230,7 +232,7 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     r"\(test\)|\btest (?:posting|job|requisition)\b|\bdo not apply\b",
     r"\bphysician\b", r"\bnurse\b", r"\bpharmac", r"\btherapist\b",
     r"\bathletic trainer\b", r"\bsocial worker\b", r"\bdietitian\b", r"\bpsychologist\b",
-    r"\bteacher\b", r"\bintervention specialist\b",
+    r"\bteacher\b", r"\bintervention specialist\b", r"\bclinical research associate\b",
     # A language the candidate's profile doesn't list.
     r"\bbilingual\b|\((?:[a-z ]*\b)?(?:portuguese|spanish|french|german|italian|japanese|korean|"
     r"mandarin|chinese|cantonese|arabic|hindi|russian|turkish|polish|dutch|vietnamese)\b|"
