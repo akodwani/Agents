@@ -73,10 +73,25 @@ def plan(n: int) -> list[dict]:
     counts = {r["family"]: r["c"] for r in conn.execute(
         "SELECT family, COUNT(*) c FROM jobs WHERE verification_status IN ('LIVE_CONFIRMED','LIKELY_LIVE') "
         "AND tier IN ('APPLY_NOW','APPLY_GOOD_FIT') GROUP BY family")}
+    # Round-robin across families (thinnest first) so one family can't take the
+    # whole round; on-set production work is never remote, so skip that variant.
+    queues = []
     for fam, meta in sorted(FAMILIES.items(), key=lambda kv: counts.get(kv[0], 0)):
-        for title in meta["titles"][:6]:
-            add(f"{title} New York", f"{fam} has {counts.get(fam, 0)} strong open matches")
-            add(f"{title} remote", f"{fam} has {counts.get(fam, 0)} strong open matches")
+        q = []
+        for title in meta["titles"][:12]:
+            if "remote" in title:
+                variants = [title]
+            elif fam == "physical_production":
+                variants = [f"{title} New York"]
+            else:
+                variants = [f"{title} New York", f"{title} remote"]
+            # Drop searches already run here, so a family keeps its turn.
+            q += [v for v in variants if v.lower() not in done]
+        queues.append((fam, q))
+    while any(q for _, q in queues):
+        for fam, q in queues:
+            if q:
+                add(q.pop(0), f"{fam} has {counts.get(fam, 0)} strong open matches")
 
     # Interleave the two kinds so a short run gets some of each.
     peers = [o for o in out if o["why"].startswith("peers")]
