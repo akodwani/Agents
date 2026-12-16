@@ -15,7 +15,7 @@ from .normalize import (location_scope, classify_family, clean, content_hash, de
                         drain_estimate, employment_type, estimate_hours,
                         norm_company, norm_location, norm_title, parse_experience,
                         parse_salary, remote_employable_from_ny, scan_flags)
-from .score import score_job
+from .score import effective_income, score_job, tier_for
 
 # Source ranking: which URL we would rather send the candidate to.
 URL_RANK = {
@@ -149,9 +149,13 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
 
     # Remote roles that explicitly exclude New York are not usable.
     if row["remote_status"] == "remote" and row.get("_remote_ny_ok") is False:
-        res.total = max(0.0, res.total - 25)
+        res.total = round(max(0.0, res.total - 25), 1)
         res.rationale.append("remote work appears restricted to other states (-25)")
-        res.tier = "REJECT" if res.total < 40 else res.tier
+        # The tier was set from the score before this penalty: set it again.
+        res.tier = tier_for(res.total, row.get("verification_status") or "UNCERTAIN",
+                            row.get("employment_type") or "unknown", row["_hours"],
+                            effective_income(row.get("salary_min"), row.get("salary_max"),
+                                             row["_hours"], row.get("salary_text") or ""))
 
     # Hard gate: the candidate is staying in New York City.
     in_scope, why_loc = location_scope(row.get("location") or "", row.get("remote_status") or "")

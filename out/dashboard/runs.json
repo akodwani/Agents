@@ -22,5 +22,9 @@
 {"iteration": 21, "started_at": "2026-12-16T16:59:39Z", "postings_seen": 1795, "admitted": 25, "verified": 60},
 {"iteration": 22, "started_at": "2026-12-16T17:03:23Z", "postings_seen": 0, "admitted": 0, "verified": 60},
 {"iteration": 23, "started_at": "2026-12-16T17:06:21Z", "postings_seen": 0, "admitted": 0, "verified": 60},
-{"iteration": 24, "started_at": "2026-12-16T17:09:34Z", "postings_seen": 0, "admitted": 0, "verified": 39}
+{"iteration": 24, "started_at": "2026-12-16T17:09:34Z", "postings_seen": 0, "admitted": 0, "verified": 39},
+{"iteration": 25, "started_at": "2026-12-16T18:44:13Z", "postings_seen": 3976, "admitted": 144, "verified": 60},
+{"iteration": 26, "started_at": "2026-12-16T18:55:40Z", "postings_seen": 0, "admitted": 0, "verified": 60},
+{"iteration": 27, "started_at": "2026-12-16T18:57:59Z", "postings_seen": 0, "admitted": 0, "verified": 50},
+{"iteration": 28, "started_at": "2026-12-16T18:59:57Z", "postings_seen": 0, "admitted": 0, "verified": 32}
 ]

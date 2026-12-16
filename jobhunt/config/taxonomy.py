@@ -213,6 +213,9 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bperformance creative\b", r"\bpaid (?:ads|media|social|search)\b",
     r"\b(?:creator|customer|client) success\b", r"\bpeer tutor\b", r"\bintern\b",
     r"\bfinancial planning\b", r"\bhris\b", r"\bpeople (?:data|operations|ops)\b",
+    r"\bbusiness development\b", r"\bdevelopment representative\b", r"\bgtm\b",
+    r"\bgo[- ]to[- ]market\b", r"\brecruiting\b", r"\bcash applications?\b",
+    r"\baccounts (?:payable|receivable)\b", r"\bbilling\b", r"\bcompliance\b", r"\btiktok\b",
 ]
 
 HARD_EXCLUDE_TITLE_PATTERNS = [
@@ -227,7 +230,11 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     r"\(test\)|\btest (?:posting|job|requisition)\b|\bdo not apply\b",
     r"\bphysician\b", r"\bnurse\b", r"\bpharmac", r"\btherapist\b",
     r"\bathletic trainer\b", r"\bsocial worker\b", r"\bdietitian\b", r"\bpsychologist\b",
-    r"\bteacher\b",
+    r"\bteacher\b", r"\bintervention specialist\b",
+    # A language the candidate's profile doesn't list.
+    r"\bbilingual\b|\((?:[a-z ]*\b)?(?:portuguese|spanish|french|german|italian|japanese|korean|"
+    r"mandarin|chinese|cantonese|arabic|hindi|russian|turkish|polish|dutch|vietnamese)\b|"
+    r"^(?:portuguese|spanish|french|german|italian|japanese|korean|mandarin|chinese|arabic|hindi|russian)\b",
 ]
 
 HARD_EXCLUDE_BODY_PATTERNS = [

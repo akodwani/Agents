@@ -1,11 +1,11 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-16T17:19:04Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-16T19:06:31Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
 
-## Entertainment development (6)
+## Entertainment development (11)
 
 ### Creative Producer, Good Housekeeping — Hearst
 
@@ -49,19 +49,33 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Direct application:** https://job-boards.greenhouse.io/mantis/jobs/4670399007
 - **Verified live:** LIVE_CONFIRMED at 2026-12-16T17:00:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
-### Market Development Representative - East — Prolific
+### Associate, Nationwide Portfolio Strategy & Prospect Development — ACLU - National Office
 
-- **Score:** 67.7/100 (APPLY - GOOD FIT)
-- **Compensation:** $90,000 - $120,000
-- **Location:** New York
+- **Score:** 73.0/100 (APPLY - GOOD FIT)
+- **Compensation:** $89,020
+- **Location:** New York, New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** entertainment development; acting-compat 22/30; workload 9/20; ~40-48 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-48 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/aclu/jobs/8782750002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:54:05Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Advocacy Coordinator, After-School Programming — Harlem Children's Zone
+
+- **Score:** 66.3/100 (APPLY - GOOD FIT)
+- **Compensation:** $55,000 - $60,000
+- **Location:** New York, New York, United States
 - **Work arrangement:** On-site
-- **Estimated workload:** 38-46 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** entertainment development; acting-compat 17/30; workload 6/20; ~38-46 h/wk (LIKELY); accessibility: strong
-- **Main concern:** quota/commission-driven
+- **Estimated workload:** 38-47 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** entertainment development; acting-compat 16/30; workload 5/20; ~38-47 h/wk (LIKELY); accessibility: strong
+- **Main concern:** emotionally heavy subject matter (carryover risk); 'fast-paced'
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
-- **Acting compatibility:** 16.9/30 — onsite, ~38-46 h/wk
-- **Direct application:** https://job-boards.eu.greenhouse.io/prolific/jobs/5058448101
-- **Verified live:** UNCERTAIN at 2026-12-16T17:12:48Z — host refused by network policy; not retried
+- **Acting compatibility:** 16.3/30 — onsite, ~38-47 h/wk
+- **Direct application:** https://apply.workable.com/j/341723AE7B/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:56:27Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
 
 ### Coordinator, Content Strategy and Acquisitions — AMC Networks
 
@@ -75,7 +89,49 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~40-48 h/wk
 - **Direct application:** https://amcn.wd5.myworkdayjobs.com/en-US/amcnetworks/job/Coordinator--Content-Strategy-and-Acquisitions_R-4886
-- **Verified live:** UNCERTAIN at 2026-12-16T17:13:24Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-16T19:02:55Z — rendered with headless browser; page loaded but posting content not recognised
+
+### Sales Development Associate — Afarmedia
+
+- **Score:** 58.5/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 40-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** entertainment development; acting-compat 24/30; workload 9/20; ~40-48 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 24.0/30 — remote, ~40-48 h/wk
+- **Direct application:** https://jobs.lever.co/AfarMedia/19474427-ed5d-4356-9be7-66f6af5929ea/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:59:07Z — Lever postings API lists the posting; title present on page; apply mechanism found
+
+### Market Development Representative - East — Prolific
+
+- **Score:** 55.7/100 (STRETCH)
+- **Compensation:** $90,000 - $120,000
+- **Location:** New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-46 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** entertainment development; acting-compat 17/30; workload 6/20; ~38-46 h/wk (LIKELY); accessibility: strong
+- **Main concern:** quota/commission-driven
+- **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 16.9/30 — onsite, ~38-46 h/wk
+- **Direct application:** https://job-boards.eu.greenhouse.io/prolific/jobs/5058448101
+- **Verified live:** UNCERTAIN at 2026-12-16T19:02:18Z — host refused by network policy; not retried
+
+### Applied AI Architect, Cyber Specialist — Anthropic
+
+- **Score:** 49.4/100 (RESEARCH ONLY)
+- **Compensation:** $300,000 - $400,000
+- **Location:** San Francisco, CA | New York City, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 34-39 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** entertainment development; acting-compat 22/30; workload 18/20; ~34-39 h/wk (LIKELY); accessibility: plausible; positive signals: flexible schedule
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~34-39 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/anthropic/jobs/5445806008
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:56:53Z — title present on page; employer present on page; apply mechanism found
 
 ### Manager, Talent Development — Hearst
 
@@ -90,6 +146,20 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-48 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478041009
 - **Verified live:** LIVE_CONFIRMED at 2026-12-16T17:16:11Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Policy Development, Competition — Anthropic
+
+- **Score:** 43.7/100 (RESEARCH ONLY)
+- **Compensation:** $265,000 - $295,000
+- **Location:** New York City, NY; San Francisco, CA; Washington, DC
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 34-39 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** entertainment development; acting-compat 26/30; workload 18/20; ~34-39 h/wk (LIKELY); accessibility: poor; positive signals: flexible schedule
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 10+ years experience; candidate accessibility: **poor**
+- **Acting compatibility:** 26.0/30 — hybrid, ~34-39 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/anthropic/jobs/5508116008
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:59:07Z — title present on page; employer present on page; apply mechanism found
 
 
 ## Physical production / production planning (12)
@@ -120,7 +190,7 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Production-Assistant--Media-Production-Group_R50034633
-- **Verified live:** UNCERTAIN at 2026-12-16T17:13:15Z — blocked with HTTP 429; not retried
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:57:04Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; validThrough 2026-12-17 still in future; datePosted 2026-12-10; title present on page; employer present on page
 
 ### Producer - Thinkingbox — Thinkingbox
 
@@ -162,7 +232,7 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Production-Coordinator--Production-Management_R-23354-2
-- **Verified live:** UNCERTAIN at 2026-12-16T17:13:30Z — blocked with HTTP 429; not retried
+- **Verified live:** UNCERTAIN at 2026-12-16T19:02:58Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 
@@ -204,7 +274,7 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.9/30 — onsite, ~42-50 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Associate-Producer--The-Story-with-Martha-MacCallum_R50034643-1
-- **Verified live:** UNCERTAIN at 2026-12-16T17:13:52Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-16T19:03:22Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Production Assistant — Newform
 
@@ -260,10 +330,10 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 13.5/30 — onsite, ~45-56 h/wk
 - **Direct application:** https://dowjones.wd1.myworkdayjobs.com/dow_jones_career/job/nyc---1211-ave-of-the-americas/production-assistant_job_req_43002
-- **Verified live:** UNCERTAIN at 2026-12-16T17:16:33Z — blocked with HTTP 429; not retried
+- **Verified live:** UNCERTAIN at 2026-12-16T19:05:06Z — blocked with HTTP 429; not retried
 
 
-## AI / creative media production (3)
+## AI / creative media production (4)
 
 ### AI Content Creator — Vocal Media
 
@@ -278,6 +348,20 @@ Generated 2026-12-16T17:19:04Z. Development, production planning, physical produ
 - **Acting compatibility:** 30.0/30 — remote, ~10-12 h/wk
 - **Direct application:** https://jobs.lever.co/get-vocal-pbc/c6a5ee3b-0f67-443f-857e-413c5e787de5/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-16T16:58:32Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### AI Content Creator (Contract) — Sleeper
+
+- **Score:** 62.6/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** Remote, United States
+- **Work arrangement:** Remote
+- **Estimated workload:** 38-45 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** ai creative production; acting-compat 24/30; workload 9/20; ~38-45 h/wk (LIKELY); accessibility: plausible; positive signals: async culture, autonomy
+- **Main concern:** high volume workload
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 24.0/30 — remote, ~38-45 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/sleeper/fd7c8e44-caa4-4dff-b2d9-3a3365aae706/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-16T18:57:12Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-21; title present on page; employer present on page
 
 ### Creative Lead Fellow — WITHIN
 

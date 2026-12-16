@@ -254,11 +254,12 @@ def penalties(title: str, blob: str, employment_type: str,
             p += 25.0
             why.append(f"seniority/management title matched /{pat}/ (-25)")
             break
-    for pat in LOW_PRIORITY_TITLE_PATTERNS:
-        if re.search(pat, t):
-            p += 12.0
-            why.append(f"low-priority field title matched /{pat}/ (-12)")
-            break
+    low = [pat for pat in LOW_PRIORITY_TITLE_PATTERNS if re.search(pat, t)]
+    if low:
+        # Two excluded fields in one title ("GTM FP&A") is further from the brief than one.
+        cost = 12.0 + (8.0 if len(low) > 1 else 0.0)
+        p += cost
+        why.append(f"low-priority field title matched {', '.join('/' + x + '/' for x in low[:2])} (-{cost:.0f})")
     for pat in HARD_EXCLUDE_BODY_PATTERNS:
         if re.search(pat, b):
             p += 30.0
@@ -270,7 +271,10 @@ def penalties(title: str, blob: str, employment_type: str,
     if salary_min is not None and salary_min < 40_000:
         p += 8.0
         why.append(f"salary floor ${salary_min:,} below viability (-8)")
-    if salary_min is not None and salary_min >= 110_000:
+    if salary_min is not None and salary_min >= 150_000:
+        p += 30.0
+        why.append(f"pay floor ${salary_min:,} is a senior band (-30)")
+    elif salary_min is not None and salary_min >= 110_000:
         # A pay floor this high is set for people well past two years in.
         p += 15.0
         why.append(f"pay floor ${salary_min:,} implies a role far above 2 years' experience (-15)")

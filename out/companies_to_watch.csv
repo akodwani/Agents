@@ -1,31 +1,57 @@
 employer,industry,careers_url,ats,why_relevant,last_checked,check_status,current_matching_jobs
 Research Foundation CUNY,university,https://rfcuny.wd108.myworkdayjobs.com/RFCUNY,workday,produced 2 matching posting(s); best score 70; families: freedom_professional,2026-12-16T16:54:31Z,ok,58
 Hearst,publisher,https://job-boards.greenhouse.io/hearst,greenhouse,NYC; editorial/research,2026-12-16T16:53:58Z,ok,35
+Anthropic,found by web search,https://job-boards.greenhouse.io/anthropic,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:05Z,ok,20
+NeoWork,found by web search,https://apply.workable.com/neowork/,workable,its job board turned up in this run's search round,2026-12-16T18:52:58Z,ok,18
+Harlem Children's Zone,found by web search,https://apply.workable.com/harlem-childrens-zone/,workable,its job board turned up in this run's search round,2026-12-16T18:52:57Z,ok,12
+Meridial,found by web search,https://job-boards.greenhouse.io/agency,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:01Z,ok,11
+Weloglobal,found by web search,https://jobs.lever.co/weloglobal,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,9
 Keywords Studios,mentioned in posting,https://apply.workable.com/keywords-intl1/,workable,named in a high-scoring job description,2026-12-16T17:00:30Z,ok,7
+Braven,found by web search,https://apply.workable.com/braven/,workable,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,6
 Fuku,discovered via posting,https://apply.workable.com/fuku/,workable,produced 1 matching posting(s); best score 73; families: freedom_professional,2026-12-16T16:59:55Z,ok,6
 TSMG,discovered via posting,https://jobs.lever.co/tsmg,lever,produced 1 matching posting(s); best score 70; families: freedom_professional,2026-12-16T16:54:39Z,ok,6
 Newform,creative_agency,https://jobs.ashbyhq.com/newform,ashby,Content producer roles,2026-12-16T16:54:42Z,ok,5
 Vox Media,mentioned in posting,https://job-boards.greenhouse.io/voxmedia,greenhouse,named in a high-scoring job description,2026-12-16T16:53:21Z,ok,4
+Aledade,found by web search,https://jobs.lever.co/aledade,lever,its job board turned up in this run's search round,2026-12-16T18:52:54Z,ok,4
 BaubleBar,discovered via posting,https://job-boards.greenhouse.io/baublebar,greenhouse,produced 1 matching posting(s); best score 55; families: physical_production,2026-12-16T16:54:39Z,ok,4
 Handshake,ai data company,https://jobs.ashbyhq.com/handshake,ashby,NYC; AI training/eval roles,2026-12-16T16:53:25Z,ok,3
 Scale AI,ai data company,https://job-boards.greenhouse.io/scaleai,greenhouse,AI evaluation/research roles,2026-12-16T16:53:23Z,ok,3
 Code and Theory,creative agency,https://job-boards.greenhouse.io/codeandtheory,greenhouse,NYC digital/creative,2026-12-16T16:54:00Z,ok,3
 Semafor,publisher,https://job-boards.greenhouse.io/semafor,greenhouse,NYC; research,2026-12-16T16:54:02Z,ok,3
 United Talent Agency,talent agency,https://jobs.ashbyhq.com/united-talent-agency,ashby,NYC office,2026-12-16T16:54:00Z,ok,3
+ACLU - National Office,found by web search,https://job-boards.greenhouse.io/aclu,greenhouse,its job board turned up in this run's search round,2026-12-16T18:51:57Z,ok,3
+Adams Clinical,found by web search,https://job-boards.greenhouse.io/adamsclinical,greenhouse,its job board turned up in this run's search round,2026-12-16T18:51:59Z,ok,3
+Figma,found by web search,https://job-boards.greenhouse.io/figma,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:19Z,ok,3
+Innodata Inc.,found by web search,https://job-boards.greenhouse.io/innodatainc,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:27Z,ok,3
 Instructure,discovered via posting,https://jobs.ashbyhq.com/instructure,ashby,produced 1 matching posting(s); best score 68; families: freedom_professional,2026-12-16T16:54:46Z,ok,3
 Jack Morton Worldwide,creative_agency,https://job-boards.greenhouse.io/jackmortonworldwide,greenhouse,Experiential agency with NYC production roles,2026-12-16T16:54:44Z,ok,3
+Schmidt Entities,found by web search,https://jobs.lever.co/schmidt-entities,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,3
+Sleeper,found by web search,https://jobs.ashbyhq.com/sleeper,ashby,its job board turned up in this run's search round,2026-12-16T18:51:53Z,ok,3
 TubeScience,discovered via posting,https://job-boards.greenhouse.io/tubescience52,greenhouse,produced 1 matching posting(s); best score 63; families: content_media,2026-12-16T16:54:43Z,ok,3
 WITHIN,creative_agency,https://job-boards.greenhouse.io/agencywithin,greenhouse,LIC creative agency; production coordinator and AI creative roles,2026-12-16T16:54:41Z,ok,3
+robusta,found by web search,https://apply.workable.com/robusta/,workable,its job board turned up in this run's search round,2026-12-16T18:52:59Z,ok,3
 ElevenLabs,ai media startup,https://jobs.ashbyhq.com/elevenlabs,ashby,produced 2 matching posting(s); best score 62; families: ai_creative_production,2026-12-16T16:53:27Z,ok,2
 Morning Consult,research organisation,https://jobs.ashbyhq.com/morningconsult,ashby,remote research,2026-12-16T16:54:02Z,ok,2
 Prolific,research platform,https://job-boards.greenhouse.io/prolific,greenhouse,research operations roles,2026-12-16T16:54:04Z,ok,2
 The New York Times,publisher,https://job-boards.greenhouse.io/thenewyorktimes,greenhouse,"produced 5 matching posting(s); best score 69; families: physical_production,research_writing,freedom_professional",2026-12-16T16:54:06Z,ok,2
+Afarmedia,found by web search,https://jobs.lever.co/AfarMedia,lever,its job board turned up in this run's search round,2026-12-16T18:52:54Z,ok,2
+Bdg,found by web search,https://jobs.lever.co/BDG,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,2
 Cohere,discovered via posting,https://jobs.ashbyhq.com/cohere,ashby,produced 1 matching posting(s); best score 71; families: freedom_professional,2026-12-16T16:54:52Z,ok,2
 Complex,publisher,https://jobs.lever.co/Complex,lever,produced 1 matching posting(s); best score 62; families: entertainment_development,2026-12-16T16:54:46Z,ok,2
+Genpeach,found by web search,https://jobs.ashbyhq.com/genpeach,ashby,its job board turned up in this run's search round,2026-12-16T18:51:44Z,ok,2
+Human Rights Watch,found by web search,https://job-boards.greenhouse.io/humanrightswatch,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:26Z,ok,2
+Inspira Education,found by web search,https://job-boards.greenhouse.io/inspiraeducation,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:29Z,ok,2
+Iterative Health,found by web search,https://job-boards.greenhouse.io/iterativehealth,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:31Z,ok,2
+Known,found by web search,https://job-boards.greenhouse.io/known,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:32Z,ok,2
 Nen Creative,discovered via posting,https://jobs.ashbyhq.com/nen-creative,ashby,produced 1 matching posting(s); best score 68; families: freedom_professional,2026-12-16T16:54:48Z,ok,2
 Newsweek,publisher,https://job-boards.greenhouse.io/newsweek,greenhouse,produced 1 matching posting(s); best score 57; families: content_media,2026-12-16T16:54:48Z,ok,2
+Princeton10,found by web search,https://jobs.lever.co/princeton10,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,2
 Sony Music Entertainment,mentioned in posting,https://job-boards.greenhouse.io/sonymusicentertainment,greenhouse,named in a high-scoring job description,2026-12-16T16:54:50Z,ok,2
 Tailscale,discovered via posting,https://job-boards.greenhouse.io/tailscale,greenhouse,produced 1 matching posting(s); best score 75; families: freedom_professional,2026-12-16T16:54:59Z,ok,2
+Team Rubicon,found by web search,https://job-boards.greenhouse.io/teamrubicon,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:41Z,ok,2
+The Motley Fool,found by web search,https://job-boards.greenhouse.io/themotleyfool,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:45Z,ok,2
+Uplane,found by web search,https://jobs.ashbyhq.com/uplane,ashby,its job board turned up in this run's search round,2026-12-16T18:51:55Z,ok,2
+Verneek,found by web search,https://apply.workable.com/verneek/,workable,its job board turned up in this run's search round,2026-12-16T18:52:59Z,ok,2
 Wikimedia Foundation,nonprofit_tech,https://job-boards.greenhouse.io/wikimedia,greenhouse,Remote-first nonprofit; coordinator and research roles,2026-12-16T16:54:46Z,ok,2
 WithCoverage,ai_media,https://job-boards.greenhouse.io/withcoverage,greenhouse,NYC AI-native creative producer roles,2026-12-16T16:54:52Z,ok,2
 A24,film studio,https://job-boards.greenhouse.io/a24,greenhouse,"produced 3 matching posting(s); best score 63; families: freedom_professional,physical_production",2026-12-16T16:53:27Z,ok,1
@@ -42,23 +68,42 @@ EMARKETER,research organisation,https://job-boards.greenhouse.io/emarketer,green
 Ogilvy,creative agency,https://job-boards.greenhouse.io/ogilvy,greenhouse,NYC agency; production/research,2026-12-16T16:54:08Z,ok,1
 The Gersh Agency,talent agency,https://job-boards.greenhouse.io/thegershagency,greenhouse,NYC office,2026-12-16T16:54:19Z,ok,1
 WGSN,trend research,https://jobs.lever.co/wgsn,lever,produced 1 matching posting(s); best score 64; families: research_writing,2026-12-16T16:54:25Z,ok,1
+Advanced Systems Group,found by web search,https://jobs.ashbyhq.com/advanced-systems-group,ashby,its job board turned up in this run's search round,2026-12-16T18:51:35Z,ok,1
+AssemblyAI,found by web search,https://job-boards.greenhouse.io/assemblyai,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:07Z,ok,1
 Assist World,discovered via posting,https://jobs.lever.co/assist-world,lever,produced 1 matching posting(s); best score 67; families: research_writing,2026-12-16T16:54:52Z,ok,1
+Attentive,found by web search,https://job-boards.greenhouse.io/attentive,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:09Z,ok,1
+Creatoriq,found by web search,https://jobs.ashbyhq.com/creatoriq,ashby,its job board turned up in this run's search round,2026-12-16T18:51:39Z,ok,1
+David Zwirner,found by web search,https://job-boards.greenhouse.io/davidzwirnergallery,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:13Z,ok,1
+DonorsChoose,found by web search,https://job-boards.greenhouse.io/donorschoose,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:15Z,ok,1
 Epoch AI,discovered via posting,https://jobs.lever.co/epoch-ai,lever,produced 1 matching posting(s); best score 60; families: freedom_professional,2026-12-16T16:54:54Z,ok,1
+Evvy,found by web search,https://jobs.ashbyhq.com/Evvy,ashby,its job board turned up in this run's search round,2026-12-16T18:51:42Z,ok,1
 First We Feast,digital_media,https://job-boards.greenhouse.io/firstwefeast,greenhouse,NYC video/editorial production,2026-12-16T16:59:41Z,ok,1
+GREY ,found by web search,https://job-boards.greenhouse.io/grey,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:24Z,ok,1
 Good Inside,digital_media,https://job-boards.greenhouse.io/goodinside,greenhouse,NYC content and video production,2026-12-16T16:59:45Z,ok,1
+Khan Academy,nonprofit_tech,https://job-boards.greenhouse.io/khanacademy,greenhouse,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:51:35Z,ok,1
 Later,creator_tech,https://job-boards.greenhouse.io/later,greenhouse,Podcast and content production roles,2026-12-16T16:59:43Z,ok,1
 MATTE Projects,creative_studio,https://job-boards.greenhouse.io/matteprojects,greenhouse,NYC film/content studio,2026-12-16T16:59:39Z,ok,1
 Mantis,indie_film,https://job-boards.greenhouse.io/mantis,greenhouse,"Independent distributor; NYC acquisition, production & development coordinator",2026-12-16T16:59:49Z,ok,1
+Missionwired,found by web search,https://jobs.lever.co/MissionWired,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,1
 Morning Brew,digital_media,https://jobs.lever.co/morningbrew,lever,NYC video and branded content production,2026-12-16T16:59:48Z,ok,1
 Newsela,discovered via posting,https://job-boards.greenhouse.io/newsela,greenhouse,produced 1 matching posting(s); best score 65; families: physical_production,2026-12-16T17:00:01Z,ok,1
 ProPublica,news_publisher,https://job-boards.greenhouse.io/propublica,greenhouse,NYC nonprofit newsroom; research/editorial roles,2026-12-16T16:55:01Z,ok,1
+RTW Investments,found by web search,https://job-boards.greenhouse.io/rtwinvestments,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:38Z,ok,1
+Rain,found by web search,https://jobs.ashbyhq.com/rain,ashby,its job board turned up in this run's search round,2026-12-16T18:51:46Z,ok,1
+Raspberry,found by web search,https://jobs.ashbyhq.com/raspberry,ashby,its job board turned up in this run's search round,2026-12-16T18:51:48Z,ok,1
 Rockstar Games,entertainment technology,https://job-boards.greenhouse.io/rockstargames,greenhouse,produced 1 matching posting(s); best score 62; families: freedom_professional,2026-12-16T16:54:56Z,ok,1
+Runway Ml,found by web search,https://jobs.ashbyhq.com/runway-ml,ashby,its job board turned up in this run's search round,2026-12-16T18:51:51Z,ok,1
 SPMB,discovered via posting,https://jobs.lever.co/spmb,lever,produced 1 matching posting(s); best score 64; families: research_writing,2026-12-16T16:54:56Z,ok,1
 Select Management Group,talent_management,https://job-boards.greenhouse.io/selectmanagementgroup,greenhouse,NYC/LA talent management; talent coordinator roles,2026-12-16T16:59:50Z,ok,1
 Slate,digital_media,https://jobs.lever.co/slate,lever,Podcast and editorial support roles,2026-12-16T16:59:47Z,ok,1
+Social Science Research Council,research_institute,https://job-boards.greenhouse.io/socialscienceresearchcouncil,greenhouse,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:51:33Z,ok,1
 Swank Motion Pictures,indie_film,https://apply.workable.com/swank-motion-pictures/,workable,Film licensing/distribution,2026-12-16T17:00:32Z,ok,1
 Thinkingbox,creative_agency,https://jobs.lever.co/thinkingbox,lever,Creative/experiential production studio,2026-12-16T16:59:45Z,ok,1
+Usmobile,found by web search,https://jobs.lever.co/USMobile,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,1
+Vera Institute of Justice,research_institute,https://job-boards.greenhouse.io/verainstituteofjustice,greenhouse,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:51:32Z,ok,1
 Vocal Media,mentioned in posting,https://jobs.lever.co/get-vocal-pbc,lever,named in a high-scoring job description,2026-12-16T16:55:01Z,ok,1
+WPP,found by web search,https://job-boards.greenhouse.io/wpp,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:54Z,ok,1
+Writer,found by web search,https://jobs.ashbyhq.com/writer,ashby,its job board turned up in this run's search round,2026-12-16T18:51:57Z,ok,1
 iPullRank,digital_media,https://apply.workable.com/ipullrank/,workable,"Remote US content writer, East Coast hours",2026-12-16T16:59:50Z,ok,1
 A+E Global Media,television network,UNRESOLVED,UNKNOWN,NYC HQ; unscripted development,2026-12-16T17:00:34Z,unresolved,0
 AMC Networks,television network,https://amcn.wd5.myworkdayjobs.com/amcnetworks,workday,"produced 4 matching posting(s); best score 63; families: entertainment_development,freedom_professional,content_media",2026-12-16T16:53:39Z,ok,0
@@ -295,71 +340,163 @@ XTR,documentary company,UNRESOLVED,UNKNOWN,doc studio; development,2026-12-16T17
 YouGov,market research,UNRESOLVED,UNKNOWN,NYC; research,2026-12-16T17:06:40Z,unresolved,0
 iHeartMedia,audio media,UNRESOLVED,UNKNOWN,NYC podcast/content,2026-12-16T17:06:23Z,unresolved,0
 AI Social Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+AIP Publishing,found by web search,https://job-boards.greenhouse.io/aippublishing,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:02Z,ok,0
 AMC Global Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 AMC Studios,mentioned in posting,https://amcn.wd5.myworkdayjobs.com/amcnetworks,workday,named in a high-scoring job description,2026-12-16T16:54:40Z,ok,0
 "ASSIST.
  Post",mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 About Sony Music Entertainment,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Abramorama,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Aidigest,found by web search,https://jobs.ashbyhq.com/aidigest,ashby,its job board turned up in this run's search round,2026-12-16T18:51:37Z,ok,0
+Alfred P. Sloan Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Alma Advisory Group,found by web search,https://apply.workable.com/almaadvisorygroup/,workable,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,0
 American Museum of Natural History,cultural_institution,https://job-boards.greenhouse.io/amnh,greenhouse,NYC museum; research/coordinator roles with institutional hours,2026-12-16T17:00:15Z,ok,0
+Anavationllc,found by web search,https://jobs.lever.co/anavationllc,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,0
+Andrew W. Mellon Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 At Sony Music Entertainment,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Atlas Obscura,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Audio Post,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T18:55:55Z,ok,0
 Avoca,discovered via posting,https://jobs.ashbyhq.com/avoca,ashby,produced 1 matching posting(s); best score 62; families: freedom_professional,2026-12-16T16:59:50Z,ok,0
+Axios,publisher,https://job-boards.greenhouse.io/axios,greenhouse,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:44:49Z,board_found,0
 BARK,discovered via posting,https://job-boards.greenhouse.io/bark,greenhouse,produced 1 matching posting(s); best score 61; families: physical_production,2026-12-16T16:59:52Z,ok,0
 Benefits Keywords Studios,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Biohub,found by web search,https://job-boards.greenhouse.io/biohub,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:11Z,ok,0
+Brennan Center for Justice,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
 Broccoli AI,ai_media,https://jobs.ashbyhq.com/broccoli,ashby,Video producer roles,2026-12-16T17:00:28Z,ok,0
 Bustle Digital Group,publisher,https://jobs.lever.co/bustle,lever,produced 1 matching posting(s); best score 60; families: physical_production,2026-12-16T16:59:52Z,ok,0
 CAMP,creative_agency,https://job-boards.greenhouse.io/camp,greenhouse,NYC experiential production coordinator roles,2026-12-16T17:00:09Z,ok,0
+Carnegie Corporation of New York,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Cato Institute,research organisation,https://jobs.lever.co/standtogether,lever,produced 1 matching posting(s); best score 80; families: research_writing,2026-12-16T16:59:54Z,ok,0
+Center for Court Innovation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Center for an Urban Future,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Chalkbeat,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Child Trends,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Cinema Guild,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 City of New York,government,https://jobs.smartrecruiters.com/CityOfNewYork,smartrecruiters,"produced 4 matching posting(s); best score 73; families: research_writing,freedom_professional",2026-12-16T16:59:54Z,ok,0
+Code for America,nonprofit_tech,https://job-boards.greenhouse.io/codeforamerica,greenhouse,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:45:53Z,board_found,0
+Cohen Media Group,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Common Crawl,nonprofit_tech,UNRESOLVED,UNKNOWN,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Common Sense Media,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Conde Nast Entertainment,mentioned in posting,https://condenast.wd5.myworkdayjobs.com/CondeCareers,workday,named in a high-scoring job description,2026-12-16T16:59:54Z,ok,0
+Conversational Real-time Agents Runway Studios,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T18:55:55Z,ok,0
+Creative Commons,nonprofit_tech,UNRESOLVED,UNKNOWN,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Creative Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 DATA PROTECTION POLICY Keywords Studios,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Data & Society Research Institute,research_institute,https://job-boards.greenhouse.io/datasocietyresearchinstitute,greenhouse,NYC research institute; remote research coordinator roles,2026-12-16T17:00:19Z,ok,0
 Deeplocal,discovered via posting,https://job-boards.greenhouse.io/deeplocal,greenhouse,produced 1 matching posting(s); best score 67; families: freedom_professional,2026-12-16T16:59:54Z,ok,0
+Defector,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Digital Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Dogwoof,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Doji,ai_media,https://jobs.ashbyhq.com/doji,ashby,Brooklyn AI creative associate roles,2026-12-16T17:00:24Z,ok,0
 Donorbox,nonprofit_tech,https://job-boards.greenhouse.io/donorbox,greenhouse,Remote US content writer,2026-12-16T17:00:33Z,ok,0
 Dow Jones,publisher,https://dowjones.wd1.myworkdayjobs.com/dow_jones_career,workday,produced 1 matching posting(s); best score 44; families: physical_production,2026-12-16T16:59:54Z,ok,0
+Duolingo,found by web search,https://job-boards.greenhouse.io/duolingo,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:17Z,ok,0
+Electric Literature,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Electronic Frontier Foundation,nonprofit_tech,UNRESOLVED,UNKNOWN,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Ello,found by web search,https://jobs.ashbyhq.com/ello,ashby,its job board turned up in this run's search round,2026-12-16T18:51:41Z,ok,0
+Energy Infrastructure Partners LLC,found by web search,https://apply.workable.com/energy-infrastructure-partners/,workable,its job board turned up in this run's search round,2026-12-16T18:52:56Z,ok,0
 FOX News Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+FSG,found by web search,https://job-boards.greenhouse.io/fsg,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:22Z,ok,0
+Film Movement,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Film at Lincoln Center,film nonprofit,UNRESOLVED,UNKNOWN,produced 2 matching posting(s); best score 71; families: freedom_professional,2026-12-16T17:09:37Z,ok,0
 Filmhub,indie_film,https://jobs.ashbyhq.com/filmhub,ashby,Film & TV distributor,2026-12-16T17:00:31Z,ok,0
+Ford Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Formation Bio,found by web search,https://job-boards.greenhouse.io/formationbio,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:20Z,ok,0
 G-P (Globalization Partners),discovered via posting,https://job-boards.greenhouse.io/globalizationpartners,greenhouse,produced 1 matching posting(s); best score 77; families: research_writing,2026-12-16T16:54:54Z,ok,0
 GiveWell,research organisation,https://job-boards.greenhouse.io/givewell,greenhouse,produced 1 matching posting(s); best score 78; families: research_writing,2026-12-16T16:59:56Z,ok,0
+Grasshopper Film,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Gravitas Ventures,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Greenwich Entertainment,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Grist,publisher,https://job-boards.greenhouse.io/grist,greenhouse,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:47:51Z,board_found,0
+HarperCollins,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Hearst Midwest Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Heritage Werks,archival research,https://apply.workable.com/heritage-werks-inc/,workable,produced 1 matching posting(s); best score 70; families: research_writing,2026-12-16T16:59:56Z,ok,0
+Hugging Face,found by web search,https://apply.workable.com/huggingface/,workable,its job board turned up in this run's search round,2026-12-16T18:52:58Z,ok,0
+Human Intelligence,found by web search,https://apply.workable.com/humanintelligence/,workable,its job board turned up in this run's search round,2026-12-16T18:52:58Z,ok,0
+Icarus Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Imentor,found by web search,https://jobs.lever.co/imentor,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,0
+Innovations for Poverty Action,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Internet Archive,nonprofit_tech,UNRESOLVED,UNKNOWN,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Ithaka S+R,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+J-PAL,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Janus Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 "Job Description 
  AMC Global Media",mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Kickstart Entertainment,entertainment_production,https://apply.workable.com/kickstart-entertainment/,workable,Production coordinator roles,2026-12-16T17:00:28Z,ok,0
 Kit,creator_tech,https://jobs.ashbyhq.com/kit,ashby,New NYC creator studio coordinator roles,2026-12-16T17:00:22Z,ok,0
+Literary Hub,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Luxurypresence,found by web search,https://jobs.lever.co/luxurypresence,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,0
+MDRC,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Macmillan,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Marketing Post,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Mathematica,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Mind Friend,found by web search,https://apply.workable.com/mind-friend/,workable,its job board turned up in this run's search round,2026-12-16T18:52:58Z,ok,0
 Mirage,ai_media,https://jobs.ashbyhq.com/mirage,ashby,NYC AI short-form video company,2026-12-16T17:00:26Z,ok,0
 Mogli Technologies,saas,https://job-boards.greenhouse.io/mogli,greenhouse,Remote knowledge-management roles,2026-12-16T17:00:22Z,ok,0
+Mozilla Foundation,nonprofit_tech,https://job-boards.greenhouse.io/mozillafoundation,greenhouse,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-16T18:48:52Z,board_found,0
 MrBeast,creator_media,https://job-boards.greenhouse.io/mrbeastyoutube,greenhouse,Creator studio; AI-native production roles in NYC,2026-12-16T17:00:11Z,ok,0
 Muck Rack,media research,https://job-boards.greenhouse.io/muckrack,greenhouse,produced 1 matching posting(s); best score 79; families: research_writing,2026-12-16T16:59:58Z,ok,0
+Music Box Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 NPR,public media,https://job-boards.greenhouse.io/nationalpublicradioinc,greenhouse,produced 1 matching posting(s); best score 34; families: freedom_professional,2026-12-16T16:59:59Z,ok,0
+Nextgenfed,found by web search,https://jobs.lever.co/nextgenfed,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,0
 OLIVER Agency,creative_agency,https://job-boards.greenhouse.io/oliverusa,greenhouse,Generative-AI creative studio roles in NYC,2026-12-16T17:00:21Z,ok,0
 One Impression,discovered via posting,https://jobs.lever.co/oneimpression,lever,produced 1 matching posting(s); best score 67; families: ai_creative_production,2026-12-16T17:00:01Z,ok,0
+Open Society Foundations,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Penguin Random House,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Perelman Performing Arts Center,cultural_institution,https://job-boards.greenhouse.io/pacnyc,greenhouse,NYC performing-arts center; arts-adjacent coordinator roles,2026-12-16T17:00:07Z,ok,0
 Pixelogic Media,post_vfx,https://apply.workable.com/pixelogicmedia/,workable,Media localisation and post services,2026-12-16T17:00:33Z,ok,0
+PlanITROI LLC,found by web search,https://job-boards.greenhouse.io/planitroillc,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:34Z,ok,0
+PlayOn! Sports,found by web search,https://job-boards.greenhouse.io/playonsports,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:36Z,ok,0
+Population Council,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Promise Studios,generative video company,https://jobs.ashbyhq.com/promise-studios,ashby,produced 1 matching posting(s); best score 62; families: physical_production,2026-12-16T17:00:01Z,ok,0
 Provident Entertainment,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Public Agenda,research_institute,https://apply.workable.com/public-agenda/,workable,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:49:28Z,board_found,0
 Publicis Groupe,creative agency,https://jobs.smartrecruiters.com/PublicisGroupe,smartrecruiters,produced 2 matching posting(s); best score 61; families: physical_production,2026-12-16T17:00:01Z,ok,0
 RLJE Films,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Remote.com,discovered via posting,https://job-boards.greenhouse.io/remotecom,greenhouse,produced 1 matching posting(s); best score 71; families: freedom_professional,2026-12-16T17:00:03Z,ok,0
 Retail Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Rich Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Roadside Attractions,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Robin Hood,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Rockefeller Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Rosabella,found by web search,https://jobs.ashbyhq.com/Rosabella,ashby,its job board turned up in this run's search round,2026-12-16T18:51:49Z,ok,0
+Russell Sage Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Scholastic,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Scorpion Enterprises,discovered via posting,https://job-boards.greenhouse.io/scorpionenterprisesllc,greenhouse,produced 2 matching posting(s); best score 67; families: physical_production,2026-12-16T17:00:05Z,ok,0
 Scorpion Studios,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+Serhant,found by web search,https://job-boards.greenhouse.io/serhant,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:39Z,ok,0
+Sideshow,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Siegel Family Endowment,foundation_research,https://job-boards.greenhouse.io/siegelfamilyendowment,greenhouse,NYC foundation; research associate roles,2026-12-16T17:00:17Z,ok,0
+Simon & Schuster,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Simons Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Social Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Something Special Studios,creative_studio,https://job-boards.greenhouse.io/somethingspecialstudios,greenhouse,NYC creative studio; studio coordinator roles,2026-12-16T17:00:13Z,ok,0
 Sonar,discovered via posting,https://jobs.lever.co/sonarsource,lever,produced 1 matching posting(s); best score 68; families: ai_creative_production,2026-12-16T16:54:58Z,ok,0
 Staten Island Museum,museum,UNRESOLVED,UNKNOWN,produced 1 matching posting(s); best score 76; families: freedom_professional,2026-12-16T17:09:37Z,ok,0
+Strand Releasing,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Submarine Entertainment,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Super LTD,indie_film,https://apply.workable.com/super/,workable,"peer of Mantis, one of the best-matching employers",2026-12-16T18:50:42Z,board_found,0
 Superside,discovered via posting,https://jobs.lever.co/superside,lever,produced 1 matching posting(s); best score 73; families: freedom_professional,2026-12-16T17:00:05Z,ok,0
+"TPR Education, LLC",found by web search,https://job-boards.greenhouse.io/tpreducationllc,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:47Z,ok,0
 TV News-Creative Services Productions,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Television Post,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
+The City,publisher,https://apply.workable.com/city/,workable,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:50:47Z,board_found,0
+The Good Food Institute,found by web search,https://job-boards.greenhouse.io/thegoodfoodinstitute80,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:43Z,ok,0
+The Information,publisher,https://apply.workable.com/information/,workable,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:50:52Z,board_found,0
+The Marshall Project,publisher,https://job-boards.greenhouse.io/themarshallproject,greenhouse,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-16T18:50:58Z,board_found,0
+The Spectator,found by web search,https://apply.workable.com/the-spectator/,workable,its job board turned up in this run's search round,2026-12-16T18:52:59Z,ok,0
+Thefp,found by web search,https://jobs.lever.co/thefp,lever,its job board turned up in this run's search round,2026-12-16T18:52:55Z,ok,0
 United States. Post,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-16T17:09:37Z,ok,0
 Universal Music Group,music company,https://umusic.wd5.myworkdayjobs.com/UMGUS,workday,produced 1 matching posting(s); best score 62; families: freedom_professional,2026-12-16T17:00:05Z,ok,0
+Upstream USA,found by web search,https://job-boards.greenhouse.io/upstreamusa,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:48Z,ok,0
+Urban Institute,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:52:59Z,ok,0
+Utopia,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Valerie Group,discovered via posting,https://jobs.ashbyhq.com/valerie-group,ashby,produced 1 matching posting(s); best score 66; families: ai_creative_production,2026-12-16T17:00:05Z,ok,0
+Variance Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
 Versant,television network,https://jobs.smartrecruiters.com/Versant3,smartrecruiters,produced 1 matching posting(s); best score 60; families: physical_production,2026-12-16T17:00:05Z,ok,0
 Vevo,music media,https://jobs.lever.co/vevo,lever,produced 1 matching posting(s); best score 70; families: entertainment_development,2026-12-16T17:00:07Z,ok,0
 Wabi,discovered via posting,https://jobs.ashbyhq.com/wabi,ashby,produced 1 matching posting(s); best score 61; families: ai_creative_production,2026-12-16T17:00:07Z,ok,0
+Wallace Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0
+Warp,found by web search,https://job-boards.greenhouse.io/warp,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:50Z,ok,0
+Whalar Group,found by web search,https://job-boards.greenhouse.io/whalarinc,greenhouse,its job board turned up in this run's search round,2026-12-16T18:52:52Z,ok,0
+Zeitgeist Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-16T18:55:55Z,ok,0

@@ -282,3 +282,28 @@ class TestGrowth:
         queries = [json.loads(l)["query"].lower() for l in out.splitlines() if l.strip()]
         assert "ai content creator new york" not in queries      # ran on 2026-12-16
         assert len(queries) == len(set(queries))
+
+
+class TestRun5Fixes:
+    def test_tier_follows_state_restricted_remote_penalty(self):
+        from jobhunt.pipeline import build_row, score_row
+        row = score_row(build_row({
+            "title": "Social Producer", "company": "Example", "location": "Remote",
+            "description": "This role is remote; candidates must be located in California or Texas.",
+            "url": "https://example-ats.test/s/1", "application_url": "https://example-ats.test/s/1",
+            "verification_status": "LIVE_CONFIRMED"}))
+        assert not (row["tier"] == "APPLY_NOW" and row["score"] < 75)
+
+    def test_sales_and_language_titles_penalised(self):
+        from jobhunt.score import penalties
+        for t in ("Business Development Representative", "GTM Associate", "Recruiting Coordinator",
+                  "Cash Applications Specialist"):
+            assert penalties(t, "", "full_time", None)[0] >= 12, t
+        for t in ("Portuguese (Brazil) Content Operations Specialist",
+                  "Content Evaluator – Bilingual (French and English)"):
+            assert penalties(t, "", "full_time", None)[0] >= 25, t
+        assert penalties("Research Associate", "", "full_time", None)[0] == 0
+
+    def test_very_senior_pay_floor(self):
+        from jobhunt.score import penalties
+        assert penalties("Specialist", "", "full_time", 180_000)[0] >= 30
