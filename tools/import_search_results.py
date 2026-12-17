@@ -24,7 +24,7 @@ from jobhunt.slugprobe import _ambiguous                 # noqa: E402
 
 CHECKABLE = {"greenhouse", "lever", "ashby", "workable"}
 # Boards that re-post other companies' jobs: the brief wants the employer's own link.
-AGGREGATORS = {"jobgether", "workana-premium", "workana"}
+AGGREGATORS = {"jobgether", "workana-premium", "workana", "pavago", "remote-raven", "pearltalent"}
 
 
 def main(path: str) -> None:
