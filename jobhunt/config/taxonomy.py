@@ -216,7 +216,12 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bbusiness development\b", r"\bdevelopment representative\b", r"\bgtm\b",
     r"\bgo[- ]to[- ]market\b", r"\brecruiting\b", r"\bcash applications?\b",
     r"\baccounts (?:payable|receivable)\b", r"\bbilling\b", r"\bcompliance\b", r"\btiktok\b",
-    r"^(?!.*production).*\bfinance\b", r"\binvestments?\b", r"\bwealth\b",
+    r"^(?!.*production).*\bfinance\b", r"\binvestments?\b", r"\bwealth\b", r"\bm&a\b", r"\bmergers\b",
+    # Client-service and booking desks: constant client interaction (a brief red flag).
+    r"\bbooking (?:coordinat\w*|assistant|specialist|agent)\b", r"\breservations?\b", r"\bvacation\b",
+    r"\b(?:customer|client) (?:service|care)\b", r"\btravel (?:booking|specialist|coordinator|agent)\b",
+    r"\bscheduling (?:coordinator|assistant)\b", r"\bcustomer travel\b",
+    r"^(?!.*(?:editor|editorial|writer|producer|journalis|film|production|research)).*\btravel\b",
     r"\bamazon (?:us|marketplace|ads|retail)\b", r"\bmarketplace\b",
 ]
 
@@ -233,6 +238,7 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     r"\bphysician\b", r"\bnurse\b", r"\bpharmac", r"\btherapist\b",
     r"\bathletic trainer\b", r"\bsocial worker\b", r"\bdietitian\b", r"\bpsychologist\b",
     r"\bteacher\b", r"\bintervention specialist\b", r"\bclinical research associate\b",
+    r"\bit security\b", r"\bcyber ?security\b", r"\bsecurity (?:specialist|analyst|engineer)\b",
     # A language the candidate's profile doesn't list.
     r"\bbilingual\b|\((?:[a-z ]*\b)?(?:portuguese|spanish|french|german|italian|japanese|korean|"
     r"mandarin|chinese|cantonese|arabic|hindi|russian|turkish|polish|dutch|vietnamese)\b|"

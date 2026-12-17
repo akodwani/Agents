@@ -189,6 +189,30 @@ def _one_location(location: str, remote_status: str) -> tuple[bool, str]:
     return False, f"not in New York City and not remote ({loc[:60]})"
 
 
+_ABOUT = re.compile(r"\b(?i:about (?:us|the company))\s*:?\s*([A-Z][\w&'.-]*(?:\s+[A-Z][\w&'.-]*){0,3})\s+(?:is|are|was)\b")
+_GENERIC_WORDS = {"inc", "llc", "the", "group", "company", "co", "and", "travel", "media", "studio", "studios"}
+
+
+def identity_mismatch(company: str, description: str) -> str | None:
+    """The company a posting's "About us" describes, when it isn't the board's owner.
+
+    A board that posts jobs for a differently named company may be a recruiter,
+    a reseller of leads, or worse; either way the applicant should know who the
+    employer is before applying."""
+    m = _ABOUT.search(description or "")
+    if not m:
+        return None
+    named = m.group(1).strip()
+    a = {t for t in re.findall(r"[a-z0-9]+", (company or "").lower()) if t not in _GENERIC_WORDS and len(t) > 2}
+    b = {t for t in re.findall(r"[a-z0-9]+", named.lower()) if t not in _GENERIC_WORDS and len(t) > 2}
+    if not a or not b or a & b:
+        return None
+    # "About Us: Our team is..." names no company at all.
+    if named.lower().split()[0] in {"our", "we", "this", "it", "you", "at"}:
+        return None
+    return named
+
+
 # ---------------------------------------------------------------- salary ---
 def parse_salary(blob: str) -> tuple[int | None, int | None, str]:
     b = blob or ""

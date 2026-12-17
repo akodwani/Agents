@@ -11,7 +11,7 @@ from typing import Any, Iterable
 from .config.taxonomy import (FAMILIES, LEARNED_PATH, load_learned_titles,
                               save_learned_titles)
 from .db import now, upsert
-from .normalize import (location_scope, classify_family, clean, content_hash, detect_remote,
+from .normalize import (identity_mismatch, location_scope, classify_family, clean, content_hash, detect_remote,
                         drain_estimate, employment_type, estimate_hours,
                         norm_company, norm_location, norm_title, parse_experience,
                         parse_salary, remote_employable_from_ny, scan_flags)
@@ -156,6 +156,24 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
                             row.get("employment_type") or "unknown", row["_hours"],
                             effective_income(row.get("salary_min"), row.get("salary_max"),
                                              row["_hours"], row.get("salary_text") or ""))
+
+    # A title scoped to another region ("Coordinator (LATAM | Remote)").
+    if re.search(r"\b(latam|emea|apac|mx|brazil|india|philippines|uk|europe)\b", row.get("title") or "", re.I) \
+            and not re.search(r"\b(us|usa|united states|new york|nyc)\b", row.get("title") or "", re.I):
+        res.rationale.append("out of scope: the title names a region outside the US")
+        res.tier = "REJECT"
+
+    # The posting describes another company than the board's owner.
+    other = identity_mismatch(row.get("company") or "", row.get("description") or "")
+    if other:
+        flag = (f"posting describes a different company ({other}) than the board's owner: "
+                "verify who the employer is before applying")
+        flags = json.loads(row.get("red_flags") or "[]")
+        if flag not in flags:
+            row["red_flags"] = json.dumps(flags + [flag])
+        res.rationale.append(flag)
+        if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
+            res.tier = "RESEARCH_ONLY"
 
     # Hard gate: the candidate is staying in New York City.
     in_scope, why_loc = location_scope(row.get("location") or "", row.get("remote_status") or "")

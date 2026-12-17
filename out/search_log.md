@@ -1,10 +1,10 @@
 # Search log
 
-Generated 2026-12-16T19:29:36Z.
+Generated 2026-12-17T07:55:45Z.
 
 ## Run conditions — read this first
 
-**Runs of 2026-12-11 and 2026-12-16** (iterations 6–32). This run had direct access to the public ATS job-board
+**Runs of 2026-12-11, 2026-12-16 and 2026-12-17** (iterations 6–39). This run had direct access to the public ATS job-board
 APIs (Greenhouse, Lever, Ashby, Workable, Recruitee, Jobvite, iCIMS) plus eight Workday tenants and
 Paylocity, after the network allowlist was extended for this purpose. Employer homepages and
 careers sites on their own domains were still **not** reachable, so:
@@ -690,10 +690,167 @@ employer's own board API still lists it *and* its page loads without closure lan
 10. Blocked or inaccessible sources needing an alternate route: apply.workable.com, api.smartrecruiters.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, rfcuny.wd108.myworkdayjobs.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com.
 
 
+### Iteration 33 (2026-12-17T07:13:43Z → 2026-12-17T07:20:19Z)
+
+- candidates seen: 10764
+- verified: 60
+- admitted: 273
+- rejected: 369
+- why this iteration expanded: first sweep of this run over all watched employers; board probe: 0 boards found among 0 employers without one; posting text fetched for 55 of 63 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 516 employers in the database have never been crawled.
+3. Companies not yet crawled: 516 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 15 of 316 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.1 vs freedom-professional 58.1; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 163 admitted.
+9. Links failing verification: 80 DEAD, 155 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, condenast.wd5.myworkdayjobs.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com.
+
+
+### Iteration 34 (2026-12-17T07:20:19Z → 2026-12-17T07:25:01Z)
+
+- candidates seen: 2823
+- verified: 60
+- admitted: 89
+- rejected: 242
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 416 employers in the database have never been crawled.
+3. Companies not yet crawled: 416 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 15 of 317 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.1 vs freedom-professional 58.1; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 165 admitted.
+9. Links failing verification: 79 DEAD, 163 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com.
+
+
+### Iteration 35 (2026-12-17T07:25:01Z → 2026-12-17T07:29:33Z)
+
+- candidates seen: 1922
+- verified: 60
+- admitted: 43
+- rejected: 114
+- new titles discovered: it security specialist, safety operations, social audience producer
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 316 employers in the database have never been crawled.
+3. Companies not yet crawled: 316 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: it security specialist, safety operations, social audience producer.
+5. Analytics/corporate over-production check: 16 of 335 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 59.8 vs freedom-professional 57.9; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 171 admitted.
+9. Links failing verification: 80 DEAD, 143 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: apply.workable.com, api.smartrecruiters.com, condenast.wd5.myworkdayjobs.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com.
+
+
+### Iteration 36 (2026-12-17T07:29:33Z → 2026-12-17T07:32:27Z)
+
+- candidates seen: 1503
+- verified: 60
+- admitted: 64
+- rejected: 91
+- new titles discovered: booking coordination specialist entry level, booking coordinator no experience needed, client coordination specialist travel destinations, content marketing editor, entry level customer travel coordinator online, fully client service vacation coordinator, general application production, growth specialist, hotel reservation specialist, join our editorial talent community, luxury travel specialist, maintenance storeroom coordinator mon fri days, marketing technology specialist, master data management analyst, online entry level scheduling coordinator, online event travel coordinator entry level, scheduling coordinator work from home training provided, science research curriculum integration specialist, staff writer culture lifestyle, travel booking specialist hotels resorts, vacation planning specialist
+- new employers discovered: Versus Media
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 217 employers in the database have never been crawled.
+3. Companies not yet crawled: 217 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: booking coordination specialist entry level, booking coordinator no experience needed, client coordination specialist travel destinations, content marketing editor, entry level customer travel coordinator online, fully client service vacation coordinator, general application production, growth specialist, hotel reservation specialist, join our editorial talent community, luxury travel specialist, maintenance storeroom coordinator mon fri days, marketing technology specialist, master data management analyst, online entry level scheduling coordinator, online event travel coordinator entry level, scheduling coordinator work from home training provided, science research curriculum integration specialist, staff writer culture lifestyle, travel booking specialist hotels resorts, vacation planning specialist.
+5. Analytics/corporate over-production check: 17 of 378 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.0 vs freedom-professional 58.7; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 198 admitted.
+9. Links failing verification: 80 DEAD, 151 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com.
+
+
+### Iteration 37 (2026-12-17T07:32:27Z → 2026-12-17T07:35:11Z)
+
+- candidates seen: 0
+- verified: 60
+- admitted: 0
+- rejected: 0
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 1 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 117 employers in the database have never been crawled.
+3. Companies not yet crawled: 117 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 17 of 378 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.0 vs freedom-professional 58.7; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 198 admitted.
+9. Links failing verification: 80 DEAD, 113 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: apply.workable.com, api.smartrecruiters.com, condenast.wd5.myworkdayjobs.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com.
+
+
+### Iteration 38 (2026-12-17T07:35:11Z → 2026-12-17T07:37:25Z)
+
+- candidates seen: 0
+- verified: 60
+- admitted: 0
+- rejected: 0
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 17 employers in the database have never been crawled.
+3. Companies not yet crawled: 17 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 17 of 378 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.0 vs freedom-professional 58.7; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 198 admitted.
+9. Links failing verification: 80 DEAD, 76 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com.
+
+
+### Iteration 39 (2026-12-17T07:37:25Z → 2026-12-17T07:39:56Z)
+
+- candidates seen: 0
+- verified: 60
+- admitted: 0
+- rejected: 1
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 0 employers in the database have never been crawled.
+3. Companies not yet crawled: 0 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 17 of 378 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.0 vs freedom-professional 58.7; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 198 admitted.
+9. Links failing verification: 81 DEAD, 46 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, condenast.wd5.myworkdayjobs.com, www.entertainmentcareers.net, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com.
+
+
 
 ## Searches executed
 
-Total distinct queries (excluding board probes, summarised below): **86**
+Total distinct queries (excluding board probes, summarised below): **102**
 
 | # | iter | channel | query | results | new |
 |---|------|---------|-------|---------|-----|
@@ -783,12 +940,28 @@ Total distinct queries (excluding board probes, summarised below): **86**
 | 84 | 29 | websearch | production assistant New York | 10 | 0 |
 | 85 | 29 | websearch | content associate New York | 10 | 0 |
 | 86 | 29 | websearch | development coordinator New York | 10 | 0 |
+| 87 | 33 | websearch | generative media associate remote | 10 | 0 |
+| 88 | 33 | websearch | production office coordinator New York | 10 | 0 |
+| 89 | 33 | websearch | content associate remote | 10 | 0 |
+| 90 | 33 | websearch | development coordinator remote | 10 | 0 |
+| 91 | 33 | websearch | research assistant New York | 10 | 0 |
+| 92 | 33 | websearch | project coordinator New York | 10 | 0 |
+| 93 | 33 | websearch | creative ai specialist New York | 10 | 0 |
+| 94 | 33 | websearch | studio production coordinator New York | 10 | 0 |
+| 95 | 33 | websearch | editorial coordinator New York | 10 | 0 |
+| 96 | 33 | websearch | development associate New York | 10 | 0 |
+| 97 | 33 | websearch | research assistant remote | 10 | 0 |
+| 98 | 33 | websearch | project coordinator remote | 10 | 0 |
+| 99 | 33 | websearch | creative ai specialist remote | 10 | 0 |
+| 100 | 33 | websearch | production management assistant New York | 10 | 0 |
+| 101 | 33 | websearch | editorial coordinator remote | 10 | 0 |
+| 102 | 33 | websearch | development associate remote | 10 | 0 |
 
 ## ATS board probes
 
 Employers whose own websites could not be reached were looked up directly on the public ATS board APIs, using slugs built from the full company name. A board was accepted only if the ATS reported a matching company name, or (for ATSs that report no name) the slug was an exact rendering of the whole company name and the board had openings. One-word names are flagged as unconfirmed.
 
-- probes sent: **2095**; boards that exist: **60**
+- probes sent: **2103**; boards that exist: **60**
 - boards accepted as belonging to the employer: **52**
 
 | employer | ATS | slug | identity |
@@ -861,230 +1034,229 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 
 | domain | status | detail | last checked |
 |--------|--------|--------|--------------|
-| 3arts.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| a3artistsagency.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| aetv.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| alkemy-x.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| all3media.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| amazon.jobs | blocked_network |  | 2026-12-16T17:11:48Z |
-| amcn.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| anonymouscontent.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| anthologyfilmarchives.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| apple.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| apply.workable.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| arcadeedit.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| area17.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| arkmedia.net | blocked_network |  | 2026-12-16T17:11:48Z |
-| artclass.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| artistsfirst.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| artjail.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| audacy.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| augenblickstudios.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| bam.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| banijay.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| bbdo.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| bettymaecasting.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| bigbeachfilms.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| bigspaceship.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| biscuitfilmworks.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| blacklist.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| bleeckerstreetmedia.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| bricartsmedia.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| buchwald.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| buck.co | blocked_network |  | 2026-12-16T17:11:48Z |
-| businessinsider.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| caa.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| captions.ai | blocked_network |  | 2026-12-16T17:11:48Z |
-| cartuna.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| centaurlabs.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| chelseapictures.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| chimneygroup.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| cineticmedia.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| company3.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| concordiastudio.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| condenast.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| cosmostreet.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| criterion.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| dctvny.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| deepdub.ai | blocked_network |  | 2026-12-16T17:11:48Z |
-| disguise.one | blocked_network |  | 2026-12-16T17:11:48Z |
-| disney.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| doomsdayentertainment.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| dowjones.wd1.myworkdayjobs.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| droga5.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| eyelinestudios.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| fieldofvision.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| filmforum.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| finalcut.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| firelightmedia.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| flawlessai.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| forrester.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| fox.wd1.myworkdayjobs.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| frame.io | blocked_network |  | 2026-12-16T17:11:48Z |
-| framestore.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| fremantle.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| fubo.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| ghettofilm.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| goldcrestpost.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| grandview.la | blocked_network |  | 2026-12-16T17:11:48Z |
-| gut.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| gwcnyc.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| harborpicturecompany.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| hellomonday.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| higgsfield.ai | blocked_network |  | 2026-12-16T17:11:48Z |
-| hornetinc.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| hugeinc.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| hungryman.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| iconoclast.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| ifcfilms.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| iheartmedia.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| imagine-entertainment.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| impactpartnersfilm.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| impossiblecasting.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| innovativeartists.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| invisible.co | blocked_network |  | 2026-12-16T17:11:48Z |
-| ipsos.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| itvamerica.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| jigsawprods.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| job-boards.eu.greenhouse.io | blocked_network |  | 2026-12-16T19:24:37Z |
-| kantar.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| killerfilms.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| kinolorber.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| krea.ai | blocked_network |  | 2026-12-16T17:11:48Z |
-| leftrighttv.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| leonardo.ai | blocked_network |  | 2026-12-16T17:11:48Z |
-| lightiron.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| lionsgate.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| liontv.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| luxmc.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| mackcut.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| magpictures.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| matadorcontent.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| mediamonks.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| metaphysic.ai | blocked_network |  | 2026-12-16T17:11:48Z |
-| metrograph.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| mjz.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| moma.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| moonvalley.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| mottopictures.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| movingimage.us | blocked_network |  | 2026-12-16T17:11:48Z |
-| mpcvfx.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| mssngpeces.com | blocked_network |  | 2026-12-16T17:11:48Z |
+| 3arts.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| a3artistsagency.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| aetv.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| alkemy-x.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| all3media.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| amazon.jobs | blocked_network |  | 2026-12-17T07:39:56Z |
+| amcn.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| anonymouscontent.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| anthologyfilmarchives.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| apple.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| arcadeedit.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| area17.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| arkmedia.net | blocked_network |  | 2026-12-17T07:39:56Z |
+| artclass.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| artistsfirst.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| artjail.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| audacy.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| augenblickstudios.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| bam.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| banijay.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| bbdo.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| bettymaecasting.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| bigbeachfilms.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| bigspaceship.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| biscuitfilmworks.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| blacklist.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| bleeckerstreetmedia.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| bricartsmedia.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| buchwald.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| buck.co | blocked_network |  | 2026-12-17T07:39:56Z |
+| businessinsider.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| caa.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| captions.ai | blocked_network |  | 2026-12-17T07:39:56Z |
+| cartuna.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| centaurlabs.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| chelseapictures.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| chimneygroup.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| cineticmedia.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| company3.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| concordiastudio.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| condenast.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| condenast.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| cosmostreet.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| criterion.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| dctvny.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| deepdub.ai | blocked_network |  | 2026-12-17T07:39:56Z |
+| disguise.one | blocked_network |  | 2026-12-17T07:39:56Z |
+| disney.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| doomsdayentertainment.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| dowjones.wd1.myworkdayjobs.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| droga5.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| eyelinestudios.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| fieldofvision.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| filmforum.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| finalcut.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| firelightmedia.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| flawlessai.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| forrester.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| frame.io | blocked_network |  | 2026-12-17T07:39:56Z |
+| framestore.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| fremantle.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| fubo.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| ghettofilm.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| goldcrestpost.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| grandview.la | blocked_network |  | 2026-12-17T07:39:56Z |
+| gut.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| gwcnyc.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| harborpicturecompany.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| hellomonday.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| higgsfield.ai | blocked_network |  | 2026-12-17T07:39:56Z |
+| hornetinc.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| hugeinc.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| hungryman.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| iconoclast.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| ifcfilms.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| iheartmedia.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| imagine-entertainment.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| impactpartnersfilm.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| impossiblecasting.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| innovativeartists.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| invisible.co | blocked_network |  | 2026-12-17T07:39:56Z |
+| ipsos.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| itvamerica.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| jigsawprods.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| job-boards.eu.greenhouse.io | blocked_network |  | 2026-12-17T07:39:56Z |
+| kantar.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| killerfilms.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| kinolorber.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| krea.ai | blocked_network |  | 2026-12-17T07:39:56Z |
+| leftrighttv.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| leonardo.ai | blocked_network |  | 2026-12-17T07:39:56Z |
+| lightiron.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| lionsgate.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| liontv.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| luxmc.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| mackcut.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| magpictures.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| matadorcontent.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| mediamonks.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| metaphysic.ai | blocked_network |  | 2026-12-17T07:39:56Z |
+| metrograph.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| mjz.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| moma.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| moonvalley.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| mottopictures.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| movingimage.us | blocked_network |  | 2026-12-17T07:39:56Z |
+| mpcvfx.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| mssngpeces.com | blocked_network |  | 2026-12-17T07:39:56Z |
 | neonrated.com | blocked_network |  | 2026-12-11T04:12:53Z |
-| nepgroup.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| netflix.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| niceshoes.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| nielsen.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| nutopia.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| nyc.gov | blocked_network |  | 2026-12-16T17:11:48Z |
-| nypl.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| nypublicradio.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| nytimes.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| objectandanimal.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| optimistinc.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| oscilloscope.net | blocked_network |  | 2026-12-16T17:11:48Z |
-| papercup.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| paramount.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| parkpictures.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| part2pictures.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| pewresearch.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| phosphenefx.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| planbent.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| pmc.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| poly.cam | blocked_network |  | 2026-12-16T17:11:48Z |
-| postworks.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| prettybird.co | blocked_network |  | 2026-12-16T17:11:48Z |
-| preymaker.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| protozoa.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| psyop.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| puck.news | blocked_network |  | 2026-12-16T17:11:48Z |
-| radicalmedia.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| rand.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| rangemp.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| respeecher.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| rfcuny.wd108.myworkdayjobs.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| rga.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| riffrafffilms.tv | blocked_network |  | 2026-12-16T17:11:48Z |
-| roku.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| rooftopfilms.com | blocked_network |  | 2026-12-16T17:11:48Z |
+| nepgroup.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| netflix.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| niceshoes.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| nielsen.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| nutopia.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| nyc.gov | blocked_network |  | 2026-12-17T07:39:56Z |
+| nypl.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| nypublicradio.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| nytimes.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| objectandanimal.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| optimistinc.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| oscilloscope.net | blocked_network |  | 2026-12-17T07:39:56Z |
+| papercup.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| paramount.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| parkpictures.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| part2pictures.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| pewresearch.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| phosphenefx.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| planbent.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| pmc.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| poly.cam | blocked_network |  | 2026-12-17T07:39:56Z |
+| postworks.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| prettybird.co | blocked_network |  | 2026-12-17T07:39:56Z |
+| preymaker.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| protozoa.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| psyop.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| puck.news | blocked_network |  | 2026-12-17T07:39:56Z |
+| radicalmedia.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| rand.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| rangemp.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| respeecher.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| rga.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| riffrafffilms.tv | blocked_network |  | 2026-12-17T07:39:56Z |
+| roku.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| rooftopfilms.com | blocked_network |  | 2026-12-17T07:39:56Z |
 | runwayml.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='runwayml.com', port=443): Max retries exceeded with url: / (Caused by Pro | 2026-09-06T13:43:03Z |
-| shadevfx.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| sharpentertainment.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| showofforce.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| silverspoonanimation.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| siriusxm.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| smugglersite.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| sonypictures.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| sparksandhoney.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| spline.design | blocked_network |  | 2026-12-16T17:11:48Z |
-| stationfilm.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| storysyndicate.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| sugar23.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| sundance.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| superprime.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| talosfilms.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| telseyandco.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| theatlantic.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| thefuturelaboratory.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| thegotham.org | blocked_network |  | 2026-12-16T17:11:48Z |
+| shadevfx.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| sharpentertainment.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| showofforce.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| silverspoonanimation.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| siriusxm.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| smugglersite.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| sonypictures.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| sparksandhoney.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| spline.design | blocked_network |  | 2026-12-17T07:39:56Z |
+| stationfilm.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| storysyndicate.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| sugar23.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| sundance.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| superprime.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| talosfilms.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| telseyandco.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| theatlantic.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| thefuturelaboratory.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| thegotham.org | blocked_network |  | 2026-12-17T07:39:56Z |
 | themill.com | blocked_network |  | 2026-12-11T04:12:53Z |
-| themolecule.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| titmouse.net | blocked_network |  | 2026-12-16T17:11:48Z |
-| toolofna.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| topic.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| tribecafilm.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| trulyoriginal.com | blocked_network |  | 2026-12-16T17:11:48Z |
+| themolecule.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| titmouse.net | blocked_network |  | 2026-12-17T07:39:56Z |
+| toolofna.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| topic.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| tribecafilm.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| trulyoriginal.com | blocked_network |  | 2026-12-17T07:39:56Z |
 | tubitv.com | blocked_network |  | 2026-12-11T04:12:53Z |
-| umusic.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| uniondocs.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| unioneditorial.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| untitledent.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| vimeo.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| voxmedia.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| walltowall.co.uk | blocked_network |  | 2026-12-16T17:11:48Z |
-| wbd.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| wk.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| wmeagency.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| wnet.org | blocked_network |  | 2026-12-16T17:11:48Z |
-| wonderdynamics.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| work.co | blocked_network |  | 2026-12-16T17:11:48Z |
+| umusic.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| uniondocs.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| unioneditorial.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| untitledent.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| vimeo.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| voxmedia.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| walltowall.co.uk | blocked_network |  | 2026-12-17T07:39:56Z |
+| wbd.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| wk.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| wmeagency.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| wnet.org | blocked_network |  | 2026-12-17T07:39:56Z |
+| wonderdynamics.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| work.co | blocked_network |  | 2026-12-17T07:39:56Z |
 | www.a24films.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.a24films.com', port=443): Max retries exceeded with url: / (Caused by | 2026-09-06T13:43:03Z |
-| www.codeandtheory.com | blocked_network |  | 2026-12-16T19:24:37Z |
+| www.codeandtheory.com | blocked_network |  | 2026-12-17T07:39:56Z |
 | www.entertainmentcareers.net | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.entertainmentcareers.net', port=443): Max retries exceeded with url:  | 2026-09-06T13:43:02Z |
-| www.idealist.org | blocked_network |  | 2026-12-16T19:24:37Z |
+| www.idealist.org | blocked_network |  | 2026-12-17T07:39:56Z |
 | www.linkedin.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: / (Caused by | 2026-09-06T13:43:06Z |
 | www.nytimes.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.nytimes.com', port=443): Max retries exceeded with url: / (Caused by  | 2026-09-06T13:43:04Z |
-| www.ogilvy.com | blocked_network |  | 2026-12-16T19:24:37Z |
-| xtr.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| yougov.com | blocked_network |  | 2026-12-16T17:11:48Z |
-| api.smartrecruiters.com | blocked_robots |  | 2026-12-16T17:11:48Z |
-| api.ashbyhq.com | http_404 |  | 2026-12-16T19:24:37Z |
-| condenast.wd5.myworkdayjobs.com | http_422 |  | 2026-12-16T19:24:37Z |
-| vhr-pbs.wd115.myworkdayjobs.com | http_422 |  | 2026-12-16T19:24:37Z |
-| api.lever.co | ok |  | 2026-12-16T19:24:37Z |
-| boards-api.greenhouse.io | ok |  | 2026-12-16T19:24:37Z |
-| boards.greenhouse.io | ok |  | 2026-12-16T19:01:20Z |
-| job-boards.greenhouse.io | ok |  | 2026-12-16T19:24:37Z |
-| jobs.ashbyhq.com | ok |  | 2026-12-16T19:24:37Z |
-| jobs.lever.co | ok |  | 2026-12-16T19:24:37Z |
+| www.ogilvy.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| xtr.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| yougov.com | blocked_network |  | 2026-12-17T07:39:56Z |
+| api.smartrecruiters.com | blocked_robots |  | 2026-12-17T07:39:56Z |
+| jobs.lever.co | http_404 |  | 2026-12-17T07:39:56Z |
+| vhr-pbs.wd115.myworkdayjobs.com | http_422 |  | 2026-12-17T07:39:56Z |
+| api.ashbyhq.com | ok |  | 2026-12-17T07:39:56Z |
+| api.lever.co | ok |  | 2026-12-17T07:39:56Z |
+| apply.workable.com | ok |  | 2026-12-17T07:39:56Z |
+| boards-api.greenhouse.io | ok |  | 2026-12-17T07:39:56Z |
+| boards.greenhouse.io | ok |  | 2026-12-17T07:39:56Z |
+| fox.wd1.myworkdayjobs.com | ok |  | 2026-12-17T07:39:56Z |
+| job-boards.greenhouse.io | ok |  | 2026-12-17T07:39:56Z |
+| jobs.ashbyhq.com | ok |  | 2026-12-17T07:39:56Z |
+| rfcuny.wd108.myworkdayjobs.com | ok |  | 2026-12-17T07:39:56Z |
 
 ## Employer coverage
 
-- employers in database: **566**
-- employers whose current openings were actually reached: **371**
-- status `board_found`: 9
-- status `ok`: 362
+- employers in database: **617**
+- employers whose current openings were actually reached: **422**
+- status `ok`: 422
 - status `unresolved`: 195
 
 ## Job funnel
 
-- DEAD: 80
-- LIKELY_LIVE: 6
-- LIVE_CONFIRMED: 469
-- UNCERTAIN: 44
-- tier REJECT: 286
-- tier RESEARCH_ONLY: 98
-- tier STRETCH: 92
-- tier APPLY_GOOD_FIT: 77
+- DEAD: 88
+- LIKELY_LIVE: 4
+- LIVE_CONFIRMED: 561
+- UNCERTAIN: 57
+- tier REJECT: 336
+- tier STRETCH: 122
+- tier RESEARCH_ONLY: 116
+- tier APPLY_GOOD_FIT: 83
+- tier APPLY_NOW: 29
 - tier PART_TIME: 24
-- tier APPLY_NOW: 22

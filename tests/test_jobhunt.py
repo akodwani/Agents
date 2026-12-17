@@ -325,3 +325,45 @@ class TestRun6Fixes:
         assert penalties("Associate, Reporting & Finance System Administration", "", "full_time", None)[0] >= 12
         assert penalties("Production Finance Coordinator", "", "full_time", None)[0] == 0
         assert penalties("Clinical Research Associate", "", "full_time", None)[0] >= 25
+
+
+class TestRun7Fixes:
+    def test_posting_for_another_company_is_flagged(self):
+        from jobhunt.normalize import identity_mismatch
+        assert identity_mismatch("Aisle And Abroad",
+                                 "About Us: Destination Knot is a client-focused coordination company") == "Destination Knot"
+        assert identity_mismatch("Hearst", "About Us: Hearst Television is a broadcaster") is None
+        assert identity_mismatch("Fuku", "About us: Our team is small and remote") is None
+        assert identity_mismatch("Vox Media", "We make great media.") is None
+
+    def test_flagged_posting_is_held_at_research_only(self):
+        from jobhunt.pipeline import build_row, score_row
+        row = score_row(build_row({
+            "title": "Booking Coordinator", "company": "Aisle And Abroad", "location": "Remote (US)",
+            "description": "About Us: Destination Knot is a client-focused coordination company. 35 hours per week. $45,000 - $70,000",
+            "url": "https://example-ats.test/a/1", "application_url": "https://example-ats.test/a/1",
+            "verification_status": "LIVE_CONFIRMED"}))
+        assert row["tier"] in ("RESEARCH_ONLY", "REJECT")
+        assert "different company" in row["red_flags"]
+
+    def test_region_in_title_and_technical_titles(self):
+        from jobhunt.pipeline import build_row, score_row
+        from jobhunt.score import penalties
+        row = score_row(build_row({"title": "Creative Operations Coordinator (LATAM | Remote)", "company": "X",
+                                   "location": "International Remote", "description": "Remote role.",
+                                   "url": "https://example-ats.test/l/1", "application_url": "https://example-ats.test/l/1"}))
+        assert row["tier"] == "REJECT"
+        assert penalties("IT Security Specialist", "", "full_time", None)[0] >= 25
+        assert penalties("Corporate M&A Associate", "", "full_time", None)[0] >= 12
+
+    def test_booking_desks_low_priority_but_booking_producer_is_not(self):
+        from jobhunt.score import penalties
+        assert penalties("Remote | Booking Coordination Specialist | Entry Level", "", "full_time", None)[0] >= 12
+        assert penalties("Hotel Reservation Specialist | Remote", "", "full_time", None)[0] >= 12
+        assert penalties("Booking Producer, Semafor Video", "", "full_time", None)[0] == 0
+
+    def test_travel_desk_low_priority_but_travel_editorial_is_not(self):
+        from jobhunt.score import penalties
+        assert penalties("Remote Client Coordination Specialist – Travel Destinations", "", "full_time", None)[0] >= 12
+        assert penalties("Editorial Assistant, Conde Nast Traveler", "", "full_time", None)[0] == 0
+        assert penalties("Travel Editor", "", "full_time", None)[0] == 0
