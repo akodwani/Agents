@@ -479,3 +479,9 @@ class TestThreeSiteFixes:
         fam, _, _ = classify_family("Production Coordinator",
                                     "Support editorial and campaign shoots for our ready-to-wear collections, casting coordination and samples.")
         assert fam == "creative_bridge"
+
+    def test_freelance_title_and_hourly_slash(self):
+        from jobhunt.normalize import employment_type, parse_salary, classify_family
+        assert employment_type("x potential for full-time work in the future", title="Freelance Sign Language Talents") == "contract"
+        assert parse_salary("base pay ranges up to $17.00 - $23.00/ per hour.")[0] == 35360
+        assert classify_family("Studio & Community Associate (Part-Time)", "guest experience, check-ins")[0] == "steady_support"

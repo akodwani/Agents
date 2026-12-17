@@ -396,7 +396,7 @@ def drain_estimate(hours: HoursEstimate, red_w: float, family: str) -> str:
     return "severe"
 
 
-def employment_type(blob: str, given: str = "") -> str:
+def employment_type(blob: str, given: str = "", title: str = "") -> str:
     g = (given or "").lower()
     if "part" in g:
         return "part_time"
@@ -414,7 +414,9 @@ def employment_type(blob: str, given: str = "") -> str:
         return "full_time"
     # A "Full-time" label in the posting header outranks a later mention of
     # freelancers or contractors the role will manage.
-    ft = re.search(r"\bfull[- ]time\b", b[:1500])
+    if re.search(r"\b(?:freelance|contract|temp|temporary)\b", (title or "").lower()):
+        return "contract"   # the title itself says so
+    ft = re.search(r"(?<!potential for )(?<!become )\bfull[- ]time\b(?! (?:work |role |position )?in the future)", b[:1500])
     if re.search(r"\binternship\b|\bintern\b(?!al)", b):
         return "internship"
     if ft:

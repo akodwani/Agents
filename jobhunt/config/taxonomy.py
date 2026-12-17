@@ -145,6 +145,8 @@ FAMILIES: dict[str, dict] = {
         "interest": 10,
         "film_relevance": "none",
         "titles": [
+            "studio & community associate", "studio and community associate", "studio associate", "community associate",
+            "guest experience associate", "front of house associate",
             "enrollment coordinator", "enrollment specialist", "enrollment assistant",
             "admissions assistant", "admissions coordinator", "membership services coordinator",
             "membership associate", "member services associate", "library assistant", "library associate",
@@ -309,6 +311,9 @@ CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
 ]
 
 HARD_EXCLUDE_BODY_PATTERNS = [
+    # Work that needs a native sign-language signer.
+    r"native (?:speakers?|signers?) of (?:the following )?sign languages?",
+    r"sign language talents? \(.{0,30}native",
     r"unpaid internship", r"this is an unpaid", r"must be currently enrolled",
     r"currently enrolled (?:as|in) a (?:full[- ]time )?(?:student|degree)",
     r"rising (?:junior|senior)", r"for academic credit",
@@ -380,7 +385,7 @@ SALARY_RE = re.compile(
     r"\$\s*(\d{2,3})(?:,(\d{3}))?(?:\s*[kK])?\s*(?:-|–|to)\s*\$?\s*(\d{2,3})(?:,(\d{3}))?(?:\s*[kK])?",
 )
 SALARY_SINGLE_RE = re.compile(r"\$\s*(\d{2,3}),(\d{3})")
-HOURLY_RE = re.compile(r"\$\s*(\d{1,3}(?:\.\d{1,2})?)\s*(?:-|–|to|and)?\s*\$?\s*(\d{1,3}(?:\.\d{1,2})?)?\s*(?:per hour|/\s*h(?:ou)?r|an hour|hourly)", re.I)
+HOURLY_RE = re.compile(r"\$\s*(\d{1,3}(?:\.\d{1,2})?)\s*(?:-|–|to|and)?\s*\$?\s*(\d{1,3}(?:\.\d{1,2})?)?\s*(?:/\s*)?(?:per hour|/\s*h(?:ou)?r|an hour|hourly)", re.I)
 
 CLOSED_PATTERNS = [
     r"no longer accepting applications",

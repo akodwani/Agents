@@ -64,7 +64,7 @@ def build_row(raw: dict[str, Any]) -> dict[str, Any]:
     blob = " ".join(filter(None, [title, desc, resp, quals, clean(raw.get("salary_text"))]))
 
     family, film_rel, _ = classify_family(title, blob)
-    et = employment_type(blob, raw.get("employment_type_raw", ""))
+    et = employment_type(blob, raw.get("employment_type_raw", ""), title)
     remote = raw.get("remote_status") or (
         "remote" if raw.get("remote_hint") == "remote" else detect_remote(location, blob))
 
