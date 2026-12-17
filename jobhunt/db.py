@@ -134,6 +134,12 @@ def connect(path: Path | str = DB_PATH) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    # Columns added after the first release: add them to older databases.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(employers)")}
+    for col, decl in (("empty_crawls", "INTEGER DEFAULT 0"), ("last_crawled", "TEXT")):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE employers ADD COLUMN {col} {decl}")
+    conn.commit()
     return conn
 
 

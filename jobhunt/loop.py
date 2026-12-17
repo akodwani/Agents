@@ -194,6 +194,13 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
             stats.duplicates += 1
 
     conn.execute("UPDATE employers SET matching_jobs=? WHERE employer_id=?", (matching, eid))
+    # A board that has never produced a job worth showing is crawled less often
+    # (see DORMANT_AFTER): count consecutive crawls that left it with none.
+    if provider and slug:
+        useful = conn.execute("SELECT 1 FROM jobs WHERE company=? AND tier<>'REJECT' "
+                              "AND verification_status<>'DEAD' LIMIT 1", (emp["name"],)).fetchone()
+        conn.execute("UPDATE employers SET empty_crawls=?, last_crawled=? WHERE employer_id=?",
+                     (0 if useful else (emp["empty_crawls"] or 0) + 1, now(), eid))
     conn.commit()
 
 
@@ -342,6 +349,13 @@ def self_critique(conn: sqlite3.Connection, stats: IterationStats) -> str:
     ])
 
 
+# A board with no job worth showing after this many crawls in a row is "dormant":
+# crawled once every DORMANT_DAYS instead of every run, so runs stay fast as the
+# employer list grows. One useful job resets the count.
+DORMANT_AFTER = 3
+DORMANT_DAYS = 30
+
+
 def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
                   employer_budget: int = 40, reason: str = "") -> IterationStats:
     stats = IterationStats(iteration=iteration, expansion_reason=reason)
@@ -357,10 +371,12 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
                        f"among {probed['probed']} employers without one")
 
     todo = conn.execute(
-        "SELECT * FROM employers WHERE last_checked IS NULL OR last_checked < ? "
+        "SELECT * FROM employers WHERE (last_checked IS NULL OR last_checked < ?) "
+        "AND NOT (COALESCE(empty_crawls, 0) >= ? AND COALESCE(last_crawled, '') > ?) "
         "ORDER BY (COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
         "priority DESC, matching_jobs DESC LIMIT ?",
-        (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 86400)), employer_budget)
+        (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 86400)), DORMANT_AFTER,
+         time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - DORMANT_DAYS * 86400)), employer_budget)
     ).fetchall()
 
     for emp in todo:

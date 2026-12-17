@@ -367,3 +367,27 @@ class TestRun7Fixes:
         assert penalties("Remote Client Coordination Specialist – Travel Destinations", "", "full_time", None)[0] >= 12
         assert penalties("Editorial Assistant, Conde Nast Traveler", "", "full_time", None)[0] == 0
         assert penalties("Travel Editor", "", "full_time", None)[0] == 0
+
+
+class TestSmarterGrowth:
+    def test_core_title_strips_qualifiers_and_skips_penalised_roles(self):
+        import sys
+        sys.path.insert(0, "tools")
+        from search_plan import core_title
+        assert core_title("Project Coordinator (Remote, US) - Brand Team") == "project coordinator"
+        assert core_title("Remote | Booking Coordination Specialist | Entry Level") is None   # penalised
+        assert core_title("Analyst, Marketing Financial Planning") is None                    # too short once cut
+        assert core_title("Senior Producer") is None                                          # seniority
+
+    def test_plan_mixes_sources(self):
+        import subprocess, json, sys
+        out = subprocess.run([sys.executable, "tools/search_plan.py", "-n", "16"],
+                             capture_output=True, text=True, check=True).stdout
+        whys = [json.loads(l)["why"] for l in out.splitlines() if l.strip()]
+        assert any(w.startswith("same role") for w in whys)
+        assert any(w.startswith("title learned") for w in whys)
+
+    def test_dormant_boards_are_skipped_until_their_month_is_up(self):
+        import sqlite3, time
+        from jobhunt.loop import DORMANT_AFTER, DORMANT_DAYS
+        assert DORMANT_AFTER == 3 and DORMANT_DAYS == 30

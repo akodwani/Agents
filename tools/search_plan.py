@@ -15,6 +15,7 @@ Usage: python tools/search_plan.py [-n 14]
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from jobhunt.config.taxonomy import FAMILIES      # noqa: E402
+from jobhunt.score import penalties               # noqa: E402
 
 ATS_DOMAINS = ["job-boards.greenhouse.io", "boards.greenhouse.io", "jobs.lever.co",
                "jobs.ashbyhq.com", "apply.workable.com"]
@@ -93,11 +95,55 @@ def plan(n: int) -> list[dict]:
             if q:
                 add(q.pop(0), f"{fam} has {counts.get(fam, 0)} strong open matches")
 
-    # Interleave the two kinds so a short run gets some of each.
-    peers = [o for o in out if o["why"].startswith("peers")]
-    gaps = [o for o in out if not o["why"].startswith("peers")]
-    mixed = [x for pair in zip(peers, gaps) for x in pair] + peers[len(gaps):] + gaps[len(peers):]
-    return mixed[:n]
+    # 3. The roles of the current strong matches, to find other employers hiring them.
+    strong_rows = conn.execute(
+        "SELECT title, company, remote_status FROM jobs WHERE verification_status='LIVE_CONFIRMED' "
+        "AND tier IN ('APPLY_NOW','APPLY_GOOD_FIT') ORDER BY score DESC").fetchall()
+    for r in strong_rows:
+        core = core_title(r["title"])
+        if core:
+            add(f"{core} New York", f"same role as a strong match at {r['company']}")
+            if r["remote_status"] == "remote":
+                add(f"{core} remote", f"same role as a strong match at {r['company']}")
+
+    # 4. Titles learned from good matches, where they still pass today's rules.
+    for t in json.load(open(ROOT / "data" / "learned_titles.json")):
+        core = core_title(t)
+        if core and len(core.split()) <= 4:      # longer ones are one employer's wording
+            add(f"{core} New York", "title learned from earlier good matches")
+
+    # Take turns between the four sources so every round gets some of each.
+    kinds = {"peers": [], "same role": [], "learned": [], "families": []}
+    for o in out:
+        k = ("peers" if o["why"].startswith("peers") else "same role" if o["why"].startswith("same role")
+             else "learned" if o["why"].startswith("title learned") else "families")
+        kinds[k].append(o)
+    mixed = []
+    while any(kinds.values()) and len(mixed) < n:
+        for k in ("same role", "families", "learned", "peers"):
+            if kinds[k] and len(mixed) < n:
+                mixed.append(kinds[k].pop(0))
+    return mixed
+
+
+_NOISE = re.compile(r"\b(remote|hybrid|on-?site|nyc|new york|us|usa|united states|temporary|temp|contract|"
+                    r"full[- ]time|part[- ]time|entry[- ]level|online|flexible|hours|i{1,3}|\d+)\b", re.I)
+
+
+def core_title(title: str) -> str | None:
+    """The role in a posting title, without location, contract or team qualifiers.
+
+    "Project Coordinator (Remote, US) - Brand Team" -> "project coordinator".
+    Returns None for titles today's scoring rules penalise, so the plan never
+    searches for more of what the candidate shouldn't do."""
+    t = re.split(r"\s[-–—|]\s|[(|,:]", title or "")[0]
+    t = re.sub(r"\s+", " ", _NOISE.sub(" ", t)).strip(" -–").lower()
+    words = t.split()
+    if not 2 <= len(words) <= 5:
+        return None
+    if penalties(t, "", "full_time", None)[0] > 0:
+        return None
+    return t
 
 
 if __name__ == "__main__":
