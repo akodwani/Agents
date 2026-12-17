@@ -41,5 +41,16 @@
 {"iteration": 40, "started_at": "2026-12-17T08:05:13Z", "postings_seen": 3650, "admitted": 90, "verified": 60},
 {"iteration": 41, "started_at": "2026-12-17T08:09:08Z", "postings_seen": 0, "admitted": 0, "verified": 60},
 {"iteration": 42, "started_at": "2026-12-17T08:12:16Z", "postings_seen": 0, "admitted": 0, "verified": 48},
-{"iteration": 43, "started_at": "2026-12-17T08:14:03Z", "postings_seen": 0, "admitted": 0, "verified": 41}
+{"iteration": 43, "started_at": "2026-12-17T08:14:03Z", "postings_seen": 0, "admitted": 0, "verified": 41},
+{"iteration": 44, "started_at": "2026-12-17T08:50:55Z", "postings_seen": 2424, "admitted": 83, "verified": 60},
+{"iteration": 45, "started_at": "2026-12-17T09:02:31Z", "postings_seen": 0, "admitted": 0, "verified": 60},
+{"iteration": 46, "started_at": "2026-12-17T09:04:58Z", "postings_seen": 0, "admitted": 0, "verified": 40},
+{"iteration": 47, "started_at": "2026-12-17T09:06:20Z", "postings_seen": 0, "admitted": 0, "verified": 38},
+{"iteration": 48, "started_at": "2026-12-17T09:08:16Z", "postings_seen": 14216, "admitted": 434, "verified": 60},
+{"iteration": 49, "started_at": "2026-12-17T09:11:09Z", "postings_seen": 4819, "admitted": 158, "verified": 60},
+{"iteration": 50, "started_at": "2026-12-17T09:13:03Z", "postings_seen": 2204, "admitted": 36, "verified": 60},
+{"iteration": 51, "started_at": "2026-12-17T09:15:11Z", "postings_seen": 2127, "admitted": 16, "verified": 60},
+{"iteration": 52, "started_at": "2026-12-17T09:16:46Z", "postings_seen": 0, "admitted": 0, "verified": 60},
+{"iteration": 53, "started_at": "2026-12-17T09:18:13Z", "postings_seen": 0, "admitted": 0, "verified": 60},
+{"iteration": 54, "started_at": "2026-12-17T09:19:44Z", "postings_seen": 0, "admitted": 0, "verified": 60}
 ]

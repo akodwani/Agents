@@ -434,8 +434,25 @@ _GENERIC_DEV = re.compile(r"\b(?:professional|learning (?:and|&)|business|workfo
                           r"fund|resource|economic|community) development\b", re.I)
 
 
+_BRIDGE_TITLE = re.compile(
+    r"\b(casting|talent|booker|booking|model(?:s|ing)?|showroom|sample|studio|shoot|styl\w*|wardrobe|"
+    r"fitting|photo|fashion|lookbook|set|creative production|production)\b", re.I)
+_RECRUITING_CONTEXT = re.compile(r"\b(candidates?|interviews?|recruit\w*|hiring|onsites?|offer letters?)\b", re.I)
+
+
 def classify_family(title: str, description: str) -> tuple[str, str, int]:
     fam = family_for_title(title, description)
+    # "Talent Coordinator" at a tech company schedules interviews: that is the
+    # steady interview-scheduling work the candidate asked for, not casting.
+    if re.search(r"\btalent\b", title or "", re.I) and _RECRUITING_CONTEXT.search(description or "") \
+            and not re.search(r"\b(casting|model|actor|audition|agency|agent)\b", (title or "") + " " + (description or "")[:1500], re.I):
+        fam = "steady_support"
+    # Creative-bridge work needs creative words in the title itself; the
+    # description's "talent", "model" or "campaign" is not enough.
+    elif fam == "creative_bridge" and not _BRIDGE_TITLE.search(title or ""):
+        fam = family_for_title(title, "")
+        if fam == "creative_bridge":
+            fam = "freedom_professional"
     # "Product Development Coordinator" at a consumer brand shares words with a
     # development coordinator at a studio, but not the job.
     if (fam == "entertainment_development" and _PRODUCT_DEV.search(title or "")

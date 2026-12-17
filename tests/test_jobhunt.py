@@ -447,3 +447,14 @@ class TestTwoTrackBrief:
                                    "verification_status": "LIVE_CONFIRMED",
                                    "extra_red_flags": ["employer caution: mass-posted look-alike roles"]}))
         assert row["tier"] == "RESEARCH_ONLY"
+
+    def test_recruiting_talent_coordinator_is_steady_not_creative(self):
+        from jobhunt.normalize import classify_family
+        assert classify_family("Talent Coordinator", "Schedule candidate interviews and onsites for our hiring teams.")[0] == "steady_support"
+        assert classify_family("Talent Coordinator", "Coordinate model castings and agency bookings for shoots.")[0] == "creative_bridge"
+        assert classify_family("Industry Specialist", "talent and campaign shoot experience a plus")[0] != "creative_bridge"
+
+    def test_resume_drops_are_not_jobs(self):
+        from jobhunt.score import penalties
+        assert penalties("Join Our Talent Pipeline!", "", "full_time", None)[0] >= 25
+        assert penalties("Corporate Talent Community", "", "full_time", None)[0] >= 25

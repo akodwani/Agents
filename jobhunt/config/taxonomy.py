@@ -281,6 +281,9 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     r"\bathletic trainer\b", r"\bsocial worker\b", r"\bdietitian\b", r"\bpsychologist\b",
     r"\bteacher\b", r"\bintervention specialist\b", r"\bclinical research associate\b",
     r"\bit security\b", r"\bcyber ?security\b", r"\bsecurity (?:specialist|analyst|engineer)\b",
+    # Evergreen resume collections, not openings.
+    r"\btalent (?:pipeline|community|network|pool)\b", r"\bjoin our\b", r"\bgeneral application\b",
+    r"\bresume drop\b", r"\bfuture opportunities\b",
     # A language the candidate's profile doesn't list.
     r"\bbilingual\b|\((?:[a-z ]*\b)?(?:portuguese|spanish|french|german|italian|japanese|korean|"
     r"mandarin|chinese|cantonese|arabic|hindi|russian|turkish|polish|dutch|vietnamese)\b|"
