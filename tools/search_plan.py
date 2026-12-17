@@ -52,7 +52,8 @@ PEER_QUERIES = {
 LOCATION_HINT = {"remote": "remote United States", "nyc": "New York"}
 
 
-def plan(n: int) -> list[dict]:
+def plan(n: int, focus: set[str] | None = None) -> list[dict]:
+    """focus: job families to search for this round (e.g. {"creative_bridge"}); None = all."""
     conn = sqlite3.connect(ROOT / "data" / "jobs.db"); conn.row_factory = sqlite3.Row
     done = {r["query"].lower() for r in conn.execute("SELECT query FROM searches WHERE channel='websearch'")}
     out: list[dict] = []
@@ -79,11 +80,13 @@ def plan(n: int) -> list[dict]:
     # whole round; on-set production work is never remote, so skip that variant.
     queues = []
     for fam, meta in sorted(FAMILIES.items(), key=lambda kv: counts.get(kv[0], 0)):
+        if focus and fam not in focus:
+            continue
         q = []
         for title in meta["titles"][:12]:
             if "remote" in title:
                 variants = [title]
-            elif fam == "physical_production":
+            elif fam in ("physical_production", "creative_bridge", "steady_support"):   # in-person work
                 variants = [f"{title} New York"]
             else:
                 variants = [f"{title} New York", f"{title} remote"]
@@ -97,9 +100,11 @@ def plan(n: int) -> list[dict]:
 
     # 3. The roles of the current strong matches, to find other employers hiring them.
     strong_rows = conn.execute(
-        "SELECT title, company, remote_status FROM jobs WHERE verification_status='LIVE_CONFIRMED' "
+        "SELECT title, company, remote_status, family FROM jobs WHERE verification_status='LIVE_CONFIRMED' "
         "AND tier IN ('APPLY_NOW','APPLY_GOOD_FIT') ORDER BY score DESC").fetchall()
     for r in strong_rows:
+        if focus and r["family"] not in focus:
+            continue
         core = core_title(r["title"])
         if core:
             add(f"{core} New York", f"same role as a strong match at {r['company']}")
@@ -107,7 +112,7 @@ def plan(n: int) -> list[dict]:
                 add(f"{core} remote", f"same role as a strong match at {r['company']}")
 
     # 4. Titles learned from good matches, where they still pass today's rules.
-    for t in json.load(open(ROOT / "data" / "learned_titles.json")):
+    for t in ([] if focus else json.load(open(ROOT / "data" / "learned_titles.json"))):
         core = core_title(t)
         if core and len(core.split()) <= 4:      # longer ones are one employer's wording
             add(f"{core} New York", "title learned from earlier good matches")
@@ -143,11 +148,17 @@ def core_title(title: str) -> str | None:
         return None
     if penalties(t, "", "full_time", None)[0] > 0:
         return None
+    # Analyst titles are the close neighbours of the work the candidate is leaving.
+    if re.search(r"\banalyst\b|\bops\b|\boperations analyst\b", t):
+        return None
     return t
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=14)
-    for item in plan(ap.parse_args().n):
+    ap.add_argument("--focus", default="", help="comma-separated job families to search this round")
+    args = ap.parse_args()
+    focus = {x.strip() for x in args.focus.split(",") if x.strip()} or None
+    for item in plan(args.n, focus):
         print(json.dumps(item))

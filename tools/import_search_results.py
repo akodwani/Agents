@@ -25,6 +25,8 @@ from jobhunt.slugprobe import _ambiguous                 # noqa: E402
 CHECKABLE = {"greenhouse", "lever", "ashby", "workable"}
 # Boards that re-post other companies' jobs: the brief wants the employer's own link.
 AGGREGATORS = {"jobgether", "workana-premium", "workana", "pavago", "remote-raven", "pearltalent"}
+# Boards tied to an employer under caution (see employers.notes "CAUTION:").
+CAUTION_SKIP = {"destinationknot"}
 
 
 def main(path: str) -> None:
@@ -43,7 +45,7 @@ def main(path: str) -> None:
         if key in watched:
             known += 1
             continue
-        if slug.lower() in AGGREGATORS:
+        if slug.lower() in AGGREGATORS or slug.lower() in CAUTION_SKIP:
             continue
         if provider not in CHECKABLE:
             unverifiable += 1        # e.g. SmartRecruiters (robots-disallowed API), Workday (429)
