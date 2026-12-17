@@ -182,6 +182,9 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
         if "AMBIGUOUS" in (emp["notes"] or "") and \
                 emp["name"].lower() not in (stub.get("description") or "").lower():
             stub["extra_red_flags"] = ["employer identity unconfirmed: board matched by a single-word company name - check this is the right company"]
+        if "CAUTION:" in (emp["notes"] or ""):
+            reason = (emp["notes"] or "").split("CAUTION:", 1)[1].strip()
+            stub["extra_red_flags"] = (stub.get("extra_red_flags") or []) + [f"employer caution: {reason}"]
         row = score_row(build_row(stub))
         if row["score"] < 45:
             stats.rejected += 1

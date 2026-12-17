@@ -17,7 +17,7 @@ TIER_LABEL = {
     "PART_TIME": "PART-TIME (below income floor on its own)",
 }
 
-FILM_FAMILIES = {"entertainment_development", "physical_production", "ai_creative_production"}
+FILM_FAMILIES = {"entertainment_development", "physical_production", "ai_creative_production", "creative_bridge"}
 
 
 def _arrangement(row) -> str:
@@ -146,8 +146,9 @@ def apply_now_md(conn: sqlite3.Connection, path: Path | None = None, limit: int 
         body.append(f"\n## Part-time options, listed separately ({len(part)})\n")
         body.append("Good fits on schedule and subject, but at their stated hours they are unlikely "
                     "to clear the $45K floor on their own (a part-time annual range is read as "
-                    "pro-rated, the conservative assumption). Worth it only paired with other "
-                    "income, or if the employer confirms the pay is not pro-rated.\n")
+                    "pro-rated, the conservative assumption). Two dependable part-time roles "
+                    "that fit together can make one day job; or the employer may confirm the "
+                    "pay is not pro-rated.\n")
         body += [_job_block(r) for r in part]
     path.write_text("\n".join(body))
     return path
@@ -156,12 +157,13 @@ def apply_now_md(conn: sqlite3.Connection, path: Path | None = None, limit: int 
 def film_ecosystem_md(conn: sqlite3.Connection, path: Path | None = None) -> Path:
     path = path or OUT / "film_ecosystem_jobs.md"
     q = ("SELECT * FROM jobs WHERE family IN ('entertainment_development','physical_production',"
-         "'ai_creative_production') AND tier<>'REJECT' ORDER BY score DESC")
+         "'ai_creative_production','creative_bridge') AND tier<>'REJECT' ORDER BY score DESC")
     rows = conn.execute(q).fetchall()
     groups = {
         "Entertainment development": "entertainment_development",
         "Physical production / production planning": "physical_production",
         "AI / creative media production": "ai_creative_production",
+        "Fashion, casting & studio support": "creative_bridge",
     }
     body = [f"# Film-ecosystem jobs\n\nGenerated {now()}. Development, production planning, "
             "physical production, creative production, entertainment research and AI creative media.\n",

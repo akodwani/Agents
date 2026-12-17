@@ -291,6 +291,8 @@ FAMILY_HOUR_PRIOR = {
     "research_writing": (38, 42),
     "content_media": (40, 45),
     "freedom_professional": (37, 42),
+    "creative_bridge": (40, 46),      # office days plus occasional long shoot days
+    "steady_support": (35, 38),       # shift-based, scheduled in advance
 }
 
 LOW_DRAIN_EMPLOYER_HINTS = re.compile(

@@ -299,3 +299,29 @@ PEERS = [
         "Mozilla Foundation", "Internet Archive", "Creative Commons", "Khan Academy",
         "Common Crawl", "Electronic Frontier Foundation", "Code for America"]),
 ]
+
+
+# Added for the candidate's two-track brief (2026-12-17). Names only, as above.
+PEERS += [
+    ("fashion studios (creative bridge)", "fashion", [
+        "Alice + Olivia", "Tory Burch", "Kate Spade", "Coach", "Tapestry", "Rag & Bone", "Theory",
+        "Vince", "Ralph Lauren", "Reformation", "Everlane", "Glossier", "Rent the Runway", "Kith",
+        "Aime Leon Dore", "Staud", "Veronica Beard", "Ulla Johnson", "Proenza Schouler", "Marc Jacobs",
+        "Michael Kors", "Calvin Klein", "PVH", "Warby Parker", "Khaite", "Collina Strada", "Brandon Maxwell",
+        "Gabriela Hearst", "Altuzarra", "LoveShackFancy", "Cuyana", "Madewell", "J.Crew"]),
+    ("casting and modeling (creative bridge)", "talent_management", [
+        "McCorkle Casting", "Telsey + Company", "Tara Rubin Casting", "Calleri Casting",
+        "Jim Carnahan Casting", "IMG Models", "Wilhelmina", "Ford Models", "Elite Model Management",
+        "The Society Management", "DNA Model Management", "Next Management", "Women Management",
+        "Muse Management", "One Management", "Silent Models"]),
+    ("photo studios (creative bridge)", "creative_studio", [
+        "Pier 59 Studios", "Milk Studios", "Root Studios", "Splashlight", "Industria Studios",
+        "Smashbox Studios", "Big Sky Studios"]),
+    ("steady support (time & energy)", "steady_support", [
+        "Bellwether Staffing", "Bloomberg Philanthropies", "New York Public Library", "Brooklyn Public Library",
+        "Queens Public Library", "The New School", "Pratt Institute", "Fashion Institute of Technology",
+        "Parsons", "Columbia University", "New York University", "Prometric", "Pearson VUE", "Kaplan",
+        "Greystar", "Related Companies", "Equinox", "Soho House", "Industrious", "Convene", "Swifto",
+        "Wag", "Museum of Modern Art", "Whitney Museum", "Brooklyn Museum", "Lincoln Center",
+        "Carnegie Hall", "92NY"]),
+]

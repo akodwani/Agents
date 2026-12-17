@@ -27,6 +27,8 @@ FAMILY = {
     "research_writing": "Research & writing",
     "content_media": "Content & media",
     "freedom_professional": "Flexible professional",
+    "creative_bridge": "Fashion, casting & studio",
+    "steady_support": "Steady support",
 }
 TIER = {"APPLY_NOW": "Apply now", "APPLY_GOOD_FIT": "Good fit", "STRETCH": "Stretch",
         "PART_TIME": "Part-time", "RESEARCH_ONLY": "Research only", "REJECT": "Rejected"}

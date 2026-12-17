@@ -49,8 +49,8 @@ FAMILIES: dict[str, dict] = {
             "production office coordinator", "studio production coordinator",
             "production management assistant", "physical production assistant",
             "physical production coordinator", "production operations coordinator",
-            "production planning coordinator", "production finance assistant",
-            "production finance coordinator", "film budget coordinator",
+            "production planning coordinator",
+            "film budget coordinator",
             "production accountant assistant", "post production coordinator",
             "post-production coordinator", "creative production coordinator",
             "associate producer", "junior producer", "production researcher",
@@ -117,6 +117,47 @@ FAMILIES: dict[str, dict] = {
         "keywords": [
             "content calendar", "video assets", "editorial workflow", "cms",
             "asset management", "publishing", "creative brief",
+        ],
+    },
+    # Creative bridge: support for producers, casting teams and fashion studios.
+    "creative_bridge": {
+        "tier": "A",
+        "interest": 15,
+        "film_relevance": "high",
+        "titles": [
+            "casting assistant", "casting associate", "casting coordinator", "casting and media assistant",
+            "talent coordinator", "talent assistant", "booking assistant", "model booking assistant",
+            "agency assistant", "showroom coordinator", "showroom assistant", "sample coordinator",
+            "sample trafficker", "sample room coordinator", "photo studio coordinator", "studio coordinator",
+            "studio operations coordinator", "shoot coordinator", "photo production coordinator",
+            "fashion production coordinator", "creative operations coordinator", "styling assistant",
+            "wardrobe assistant", "fit model", "fitting coordinator", "ecommerce production coordinator",
+            "photo studio assistant", "set assistant",
+        ],
+        "keywords": [
+            "fashion", "shoot", "samples", "casting", "audition", "model", "showroom", "styling",
+            "wardrobe", "lookbook", "campaign shoot", "photo studio", "on set", "talent",
+        ],
+    },
+    # Time & energy: straightforward duties with a clear end to the day.
+    "steady_support": {
+        "tier": "C",
+        "interest": 10,
+        "film_relevance": "none",
+        "titles": [
+            "enrollment coordinator", "enrollment specialist", "enrollment assistant",
+            "admissions assistant", "admissions coordinator", "membership services coordinator",
+            "membership associate", "member services associate", "library assistant", "library associate",
+            "circulation assistant", "exam proctor", "test proctor", "testing center coordinator",
+            "test administrator", "interview scheduler", "recruiting coordinator", "scheduling coordinator",
+            "scheduling assistant", "leasing agent", "leasing consultant", "leasing associate",
+            "receptionist", "front desk coordinator", "front desk associate", "front of house associate",
+            "visitor services associate", "guest services associate", "dog walker", "pet care associate",
+            "office coordinator",
+        ],
+        "keywords": [
+            "enrollment", "admissions", "membership", "library", "proctor", "exam", "leasing",
+            "showings", "reception", "front desk", "visitor", "guest services", "dog",
         ],
     },
     "freedom_professional": {
@@ -207,14 +248,13 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bsocial media (?:coordinator|specialist|associate)\b",
     # Generic clerical work: steady, but the brief asks for work interesting
     # enough not to be mind-numbing, and none of these appear on its lists.
-    r"\boffice assistant\b", r"\badministrative\b", r"\breceptionist\b",
-    r"\bfront desk\b", r"\blegal (?:department )?assistant\b", r"\bdata entry\b",
+    r"\blegal (?:department )?assistant\b", r"\bdata entry\b",
     r"^finance (?:associate|assistant|analyst|coordinator)\b",
     r"\bperformance creative\b", r"\bpaid (?:ads|media|social|search)\b",
     r"\b(?:creator|customer|client) success\b", r"\bpeer tutor\b", r"\bintern\b",
     r"\bfinancial planning\b", r"\bhris\b", r"\bpeople (?:data|operations|ops)\b",
     r"\bbusiness development\b", r"\bdevelopment representative\b", r"\bgtm\b",
-    r"\bgo[- ]to[- ]market\b", r"\brecruiting\b", r"\bcash applications?\b",
+    r"\bgo[- ]to[- ]market\b", r"\bcash applications?\b",
     r"\baccounts (?:payable|receivable)\b", r"\bbilling\b", r"\bcompliance\b", r"\btiktok\b",
     r"^(?!.*production).*\bfinance\b", r"\binvestments?\b", r"\bwealth\b", r"\bm&a\b", r"\bmergers\b",
     r"\bcro\b", r"\bconversion rate\b", r"\btax\b", r"\bprocure", r"\baccount coordinator\b",
@@ -222,7 +262,7 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     # Client-service and booking desks: constant client interaction (a brief red flag).
     r"\bbooking (?:coordinat\w*|assistant|specialist|agent)\b", r"\breservations?\b", r"\bvacation\b",
     r"\b(?:customer|client) (?:service|care)\b", r"\btravel (?:booking|specialist|coordinator|agent)\b",
-    r"\bscheduling (?:coordinator|assistant)\b", r"\bcustomer travel\b",
+    r"\bcustomer travel\b",
     r"^(?!.*(?:editor|editorial|writer|producer|journalis|film|production|research)).*\btravel\b",
     r"\bamazon (?:us|marketplace|ads|retail)\b", r"\bmarketplace\b",
 ]
@@ -247,11 +287,30 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     r"^(?:portuguese|spanish|french|german|italian|japanese|korean|mandarin|chinese|arabic|hindi|russian)\b",
 ]
 
+# The candidate's explicit no's (2026-12-17): work centred on accounting,
+# reconciliation, billing or financial analysis, and the close neighbours of the
+# current job; quota-driven sales; professional video editing as a core duty.
+# Each costs 30, enough to rule the job out.
+CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
+    r"\baccount(?:ing|ant)\b", r"\bbookkeep", r"\breconcil", r"\bbilling\b",
+    r"\baccounts (?:payable|receivable)\b", r"\bcash applications?\b",
+    r"\bfinancial (?:analyst|analysis|planning|reporting)\b", r"\bfp&a\b",
+    r"\bfinance\b", r"\bbudget (?:coordinator|analyst|assistant)\b", r"\btax\b", r"\bpayroll\b", r"\bcontroller\b",
+    r"\brevenue (?:operations|ops|analyst)\b", r"\brevops\b", r"\bad (?:operations|ops|sales|traffic)\b",
+    r"\bspec adherence\b", r"\bbanking\b", r"\bcredit analyst\b", r"\bunderwrit", r"\binvestments?\b",
+    r"\bbusiness intelligence\b", r"\breporting analyst\b", r"\bdata analyst\b",
+    r"\bsales\b", r"\baccount executive\b", r"\b(?:business|sales) development representative\b",
+    r"\bsdr\b", r"\bbdr\b", r"\bquota\b",
+    r"\bvideo editor\b", r"\bvideo editing\b", r"\bpost[- ]production editor\b",
+    r"\beditor\s*/\s*(?:producer|animator)\b",
+]
+
 HARD_EXCLUDE_BODY_PATTERNS = [
     r"unpaid internship", r"this is an unpaid", r"must be currently enrolled",
     r"currently enrolled (?:as|in) a (?:full[- ]time )?(?:student|degree)",
     r"rising (?:junior|senior)", r"for academic credit",
     r"commission[- ]only", r"100% commission", r"1099 only", r"independent contractor only",
+    r"\b(?:aggressive|monthly|weekly|daily) (?:sales )?(?:quotas?|targets)\b", r"\bquota[- ]carrying\b",
 ]
 
 # --------------------------------------------------------------------------
@@ -272,7 +331,7 @@ RED_FLAGS: dict[str, tuple[float, str]] = {
     r"\bovertime\b(?!\s*(?:is|are)?\s*(?:not|rarely))": (3.0, "overtime expected"),
     r"\bon[- ]call\b": (4.0, "on-call expectations"),
     r"\b(?:50|55|60|70)\+?\s*(?:hours|hrs)\b": (6.0, "50+ hour weeks referenced"),
-    r"\b24/7\b|\baround the clock\b": (5.0, "24/7 availability"),
+    r"\b24/7\b|\baround the clock\b|\balways[- ](?:on|available)\b|\bavailable at all times\b": (5.0, "24/7 availability"),
     r"\btravel\b[^.]{0,40}\b(?:25|30|40|50)\s*%": (3.0, "travel 25%+"),
     r"\bhigh[- ]volume\b": (2.0, "high volume workload"),
     r"\bquota\b|\bcommission\b": (4.0, "quota/commission-driven"),

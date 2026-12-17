@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, asdict
 
 from .config.candidate import CANDIDATE as C
-from .config.taxonomy import (
+from .config.taxonomy import (CANDIDATE_EXCLUDED_TITLE_PATTERNS, 
     FAMILIES, HARD_EXCLUDE_BODY_PATTERNS, HARD_EXCLUDE_TITLE_PATTERNS,
     LOW_PRIORITY_TITLE_PATTERNS,
 )
@@ -77,7 +77,9 @@ def score_acting(remote_status: str, hours: HoursEstimate, red_flags: list[str],
                      "long shoot days", "50+ hour weeks referenced",
                      "overnight or pre-dawn shift"}
     for f in red_flags:
-        if f in unpredictable:
+        if f == "long shoot days" and family == "creative_bridge":
+            ah -= 1.0          # the candidate accepts occasional long days on set
+        elif f in unpredictable:
             ah -= 3.0
         elif f in {"overtime expected", "crunch periods", "personal-assistant duties"}:
             ah -= 2.0
@@ -253,6 +255,11 @@ def penalties(title: str, blob: str, employment_type: str,
         if re.search(pat, t):
             p += 25.0
             why.append(f"seniority/management title matched /{pat}/ (-25)")
+            break
+    for pat in CANDIDATE_EXCLUDED_TITLE_PATTERNS:
+        if re.search(pat, t):
+            p += 30.0
+            why.append(f"work the candidate has ruled out matched /{pat}/ (-30)")
             break
     low = [pat for pat in LOW_PRIORITY_TITLE_PATTERNS if re.search(pat, t)]
     if low:

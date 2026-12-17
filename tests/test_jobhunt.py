@@ -296,8 +296,7 @@ class TestRun5Fixes:
 
     def test_sales_and_language_titles_penalised(self):
         from jobhunt.score import penalties
-        for t in ("Business Development Representative", "GTM Associate", "Recruiting Coordinator",
-                  "Cash Applications Specialist"):
+        for t in ("Business Development Representative", "GTM Associate", "Cash Applications Specialist"):
             assert penalties(t, "", "full_time", None)[0] >= 12, t
         for t in ("Portuguese (Brazil) Content Operations Specialist",
                   "Content Evaluator – Bilingual (French and English)"):
@@ -323,7 +322,7 @@ class TestRun6Fixes:
     def test_finance_anywhere_in_title_but_not_production_finance(self):
         from jobhunt.score import penalties
         assert penalties("Associate, Reporting & Finance System Administration", "", "full_time", None)[0] >= 12
-        assert penalties("Production Finance Coordinator", "", "full_time", None)[0] == 0
+        assert penalties("Production Finance Coordinator", "", "full_time", None)[0] >= 30   # ruled out 2026-12-17
         assert penalties("Clinical Research Associate", "", "full_time", None)[0] >= 25
 
 
@@ -407,3 +406,44 @@ class TestRun8Fixes:
                   "Business Systems Analyst, Procure-to-Pay", "Network Installation Specialist - Journeyman"):
             assert penalties(t, "", "full_time", None)[0] >= 12, t
         assert penalties("Content Writer", "", "full_time", None)[0] == 0
+
+
+
+class TestTwoTrackBrief:
+    """The candidate's own brief of 2026-12-17."""
+
+    def test_time_and_energy_roles_are_wanted(self):
+        from jobhunt.score import penalties
+        for t in ("Receptionist", "Recruiting Coordinator", "Scheduling Coordinator", "Front Desk Coordinator",
+                  "Administrative Coordinator", "Enrollment Coordinator", "Library Assistant", "Leasing Agent"):
+            assert penalties(t, "", "full_time", None)[0] == 0, t
+
+    def test_ruled_out_work_is_excluded(self):
+        from jobhunt.score import penalties
+        for t in ("Associate Video Editor", "Analyst, Spec Adherence", "Accounts Payable Specialist",
+                  "Billing Coordinator", "Financial Analyst", "Sales Associate", "Revenue Operations Analyst"):
+            assert penalties(t, "", "full_time", None)[0] >= 30, t
+        assert penalties("Assistant Editor, Talk of the Town", "", "full_time", None)[0] == 0
+
+    def test_new_families(self):
+        from jobhunt.normalize import classify_family
+        assert classify_family("Casting Assistant", "")[0] == "creative_bridge"
+        assert classify_family("Showroom Coordinator", "fashion samples")[0] == "creative_bridge"
+        assert classify_family("Exam Proctor", "")[0] == "steady_support"
+
+    def test_long_set_days_cost_less_for_creative_bridge(self):
+        from jobhunt.score import score_acting
+        from jobhunt.normalize import HoursEstimate
+        h = HoursEstimate(40, 46, "LIKELY", [])
+        bridge, _ = score_acting("onsite", h, ["long shoot days"], [], "creative_bridge", "full_time")
+        tv, _ = score_acting("onsite", h, ["long shoot days"], [], "physical_production", "full_time")
+        assert bridge > tv
+
+    def test_employer_caution_holds_jobs_at_research_only(self):
+        from jobhunt.pipeline import build_row, score_row
+        row = score_row(build_row({"title": "Scheduling Coordinator", "company": "Example", "location": "Remote (US)",
+                                   "description": "35 hours per week. $55,000 - $60,000",
+                                   "url": "https://example-ats.test/c/1", "application_url": "https://example-ats.test/c/1",
+                                   "verification_status": "LIVE_CONFIRMED",
+                                   "extra_red_flags": ["employer caution: mass-posted look-alike roles"]}))
+        assert row["tier"] == "RESEARCH_ONLY"

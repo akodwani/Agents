@@ -175,6 +175,13 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
         if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
             res.tier = "RESEARCH_ONLY"
 
+    # An employer under a recorded caution (see employers.notes "CAUTION:"):
+    # shown, but held at Research only until the candidate verifies it.
+    if any(str(f).startswith("employer caution") for f in json.loads(row.get("red_flags") or "[]")):
+        res.rationale.append("employer under caution: verify before applying")
+        if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
+            res.tier = "RESEARCH_ONLY"
+
     # Hard gate: the candidate is staying in New York City.
     in_scope, why_loc = location_scope(row.get("location") or "", row.get("remote_status") or "")
     if not in_scope:
@@ -321,7 +328,7 @@ def rescore_all(conn: sqlite3.Connection) -> dict[str, int]:
         raw.update({
             "url": r["official_job_url"], "employment_type_raw": r["employment_type"],
             "salary_text": "" if (r["salary_text"] or "") == "UNKNOWN" else r["salary_text"],
-            "extra_red_flags": [x for x in reds if x.startswith("employer identity unconfirmed")],
+            "extra_red_flags": [x for x in reds if x.startswith(("employer identity unconfirmed", "employer caution"))],
         })
         new = score_row(build_row(raw))
         if new["score"] != r["score"] or new["tier"] != r["tier"]:

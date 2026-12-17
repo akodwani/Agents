@@ -18,10 +18,10 @@ class CandidateProfile:
     # Compensation
     salary_floor: int = 45_000          # hard-ish floor
     salary_target_low: int = 50_000     # strongly preferred band
-    salary_target_high: int = 65_000
+    salary_target_high: int = 70_000
 
     # Schedule
-    ideal_hours_low: int = 30
+    ideal_hours_low: int = 25
     ideal_hours_high: int = 35
     acceptable_hours_max: int = 40
     hard_penalty_hours: int = 50        # aggressively penalise at/above this
@@ -35,7 +35,22 @@ class CandidateProfile:
     max_years_required_stretch: int = 4
 
     # Background the scorer can credit
+    # From the candidate's own summary (2026-12-17). No resume has been provided.
+    current_employer: str = "DIRECTV (advertising revenue/expense operations)"
+    interests: tuple[str, ...] = (
+        "acting", "filmmaking", "directing", "fashion", "modeling", "casting",
+    )
+    # Two tracks the candidate wants, both valid:
+    #   creative bridge - support producers, casting teams or fashion studios
+    #                     (samples, auditions, approvals, set readiness); an
+    #                     occasional long day on set is acceptable
+    #   time & energy   - straightforward duties with a clear end to the day
+    #                     (enrollment, library desk, proctoring, interview
+    #                     scheduling, showings, reception, dog walking)
+    open_to_two_part_time_roles: bool = True
     strengths: tuple[str, ...] = (
+        "organizing recurring work", "excel automation", "ai workflow automation",
+        "document workflows", "handoffs between teams", "scheduling",
         "research", "excel", "financial analysis", "budgeting", "forecasting",
         "reporting", "presentation", "project coordination", "sql", "python",
         "data", "advertising operations", "revenue operations", "banking",
