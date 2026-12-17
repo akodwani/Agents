@@ -1,13 +1,14 @@
 # Search log
 
-Generated 2026-12-17T09:30:16Z.
+Generated 2026-12-17T09:53:51Z.
 
 ## Run conditions — read this first
 
 **Runs of 2026-12-11, 2026-12-16 and 2026-12-17** (iterations 6–54); retuned to the candidate's two-track brief on 2026-12-17. This run had direct access to the public ATS job-board
 APIs (Greenhouse, Lever, Ashby, Workable, Recruitee, Jobvite, iCIMS) plus eight Workday tenants and
 Paylocity, after the network allowlist was extended for this purpose. Employer homepages and
-careers sites on their own domains were still **not** reachable, so:
+careers sites on their own domains were still **not** reachable, except three the candidate named and approved
+on 2026-12-17 (Alice + Olivia's Trakstar board, McCorkle Casting and Bellwether Staffing), so elsewhere:
 
 - Boards were found by probing the ATS APIs directly with slugs of each employer's full name
   (accepted only on a company-name match), plus 16 web searches restricted to ATS hosts.
@@ -1639,11 +1640,11 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 
 - DEAD: 88
 - LIKELY_LIVE: 6
-- LIVE_CONFIRMED: 788
+- LIVE_CONFIRMED: 793
 - UNCERTAIN: 61
 - tier REJECT: 456
-- tier RESEARCH_ONLY: 174
-- tier STRETCH: 123
+- tier RESEARCH_ONLY: 176
+- tier STRETCH: 124
 - tier APPLY_GOOD_FIT: 113
 - tier PART_TIME: 40
-- tier APPLY_NOW: 37
+- tier APPLY_NOW: 39

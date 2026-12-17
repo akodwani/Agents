@@ -1,8 +1,22 @@
 # Freedom jobs
 
-Generated 2026-12-17T09:30:16Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
+Generated 2026-12-17T09:53:51Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
 
 > A $60K remote 30-35h research job outranks a $55K film job at 55h. That is the intended behaviour of the model, not a bug.
+
+### Membership Services Coordinator (NYC) — Bellwether Staffing
+
+- **Score:** 86.0/100 (APPLY NOW)
+- **Compensation:** $47,840 - $54,080
+- **Location:** NYC
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 35 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** steady support; acting-compat 26/30; workload 20/20; ~35 h/wk (KNOWN); accessibility: strong; positive signals: defined hybrid days
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1-3+ years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 26.0/30 — hybrid, ~35 h/wk
+- **Direct application:** https://www.bellwetherstaffing.com/View/Membership-Services-Coordinator-NYC
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:53:22Z — title present on page; employer present on page; apply mechanism found
 
 ### Creative Producer — Hovercraft
 
@@ -438,6 +452,20 @@ Generated 2026-12-17T09:30:16Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Editorial-Producer--Big-Money-in-the-Morning_R50034393
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:40:55Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-04; title present on page; employer present on page
 
+### Post Production Coordinator — Hearst
+
+- **Score:** 76.7/100 (APPLY NOW)
+- **Compensation:** $62,400 - $78,000
+- **Location:** New York, NY, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-46 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 22/30; workload 9/20; ~40-46 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1+ year of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:41:09Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Executive and Strategy Coordinator — Staten Island Museum
 
 - **Score:** 76.5/100 (APPLY - GOOD FIT)
@@ -689,6 +717,20 @@ Generated 2026-12-17T09:30:16Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://jobs.lever.co/bisnow/9c589984-c6d9-4391-90ab-84c1b0f02c41/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:10:50Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Casting & Media Assistant — McCorkle Casting
+
+- **Score:** 73.7/100 (APPLY - GOOD FIT)
+- **Compensation:** $52,000
+- **Location:** New York, NY
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-46 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 22/30; workload 9/20; ~40-46 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
+- **Direct application:** https://www.mccorklecasting.com/working-with-us
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:53:21Z — title present on page; employer present on page; apply mechanism found
 
 ### Research Administrator — Research Foundation CUNY
 
@@ -955,6 +997,20 @@ Generated 2026-12-17T09:30:16Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Social-Media-Producer_R50034300
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:17:41Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-16; title present on page; employer present on page
+
+### Photo Production Assistant — Rebag
+
+- **Score:** 71.2/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** Brooklyn, New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/rebag/jobs/8908837002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:14:44Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Appointment Setter | Booking Hotels | Remote — Aisle And Abroad
 
@@ -4203,6 +4259,20 @@ Generated 2026-12-17T09:30:16Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://jobs.lever.co/challengecharterschools/6f84a1f2-8fed-4718-a9b0-694f08b00094/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:27:16Z — Lever postings API lists the posting; title present on page; apply mechanism found
+
+### Accessory Production Manager — Alice + Olivia
+
+- **Score:** 46.2/100 (RESEARCH ONLY)
+- **Compensation:** $100,000 - $110,000
+- **Location:** New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-46 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 22/30; workload 9/20; ~40-46 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
+- **Direct application:** https://aliceandolivia.hire.trakstar.com/jobs/fk0z4ze/
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:53:21Z — title present on page; employer present on page; apply mechanism found
 
 ### Assistant Video Editor — Vox Media
 

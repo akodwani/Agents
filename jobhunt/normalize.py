@@ -328,7 +328,7 @@ def estimate_hours(title: str, company: str, blob: str, family: str,
     b = (blob or "").lower()
     basis: list[str] = []
 
-    m = re.search(r"\b(\d{2})(?:\s*(?:-|–|to)\s*(\d{2}))?\s*(?:hours|hrs)\s*(?:per|a|/)\s*week\b", b)
+    m = re.search(r"\b(\d{2})(?:\s*(?:-|–|to)\s*(\d{2}))?\s*(?:hours|hrs)\s*(?:(?:per|a|/|each)\s*week\b|weekly\b)", b)
     if m:
         lo = int(m.group(1))
         hi = int(m.group(2)) if m.group(2) else lo
@@ -409,8 +409,16 @@ def employment_type(blob: str, given: str = "") -> str:
     b = (blob or "").lower()
     if re.search(r"\bpart[- ]time\b", b):
         return "part_time"
+    # Temp-to-perm ends as a staff job; judge it as one.
+    if re.search(r"\btemp(?:orary)?[- ]to[- ](?:perm|permanent|hire)\b", b):
+        return "full_time"
+    # A "Full-time" label in the posting header outranks a later mention of
+    # freelancers or contractors the role will manage.
+    ft = re.search(r"\bfull[- ]time\b", b[:1500])
     if re.search(r"\binternship\b|\bintern\b(?!al)", b):
         return "internship"
+    if ft:
+        return "full_time"
     if re.search(r"\bfreelance\b|\b1099\b|\bcontract(?:[- ](?:role|position|style|based|basis))?\b|"
                  r"\bcontractor\b|\btemporary\b|\btemp\b|\bday ?player\b|\bper[- ]diem\b", b):
         return "contract"
@@ -437,6 +445,8 @@ _GENERIC_DEV = re.compile(r"\b(?:professional|learning (?:and|&)|business|workfo
 _BRIDGE_TITLE = re.compile(
     r"\b(casting|talent|booker|booking|model(?:s|ing)?|showroom|sample|studio|shoot|styl\w*|wardrobe|"
     r"fitting|photo|fashion|lookbook|set|creative production|production)\b", re.I)
+_FASHION_CONTEXT = re.compile(r"\b(fashion|apparel|ready[- ]to[- ]wear|lookbooks?|e-?commerce shoots?|campaign shoots?|"
+                             r"showroom|accessories|footwear|womenswear|menswear|collections?)\b", re.I)
 _RECRUITING_CONTEXT = re.compile(r"\b(candidates?|interviews?|recruit\w*|hiring|onsites?|offer letters?)\b", re.I)
 
 
@@ -453,6 +463,11 @@ def classify_family(title: str, description: str) -> tuple[str, str, int]:
         fam = family_for_title(title, "")
         if fam == "creative_bridge":
             fam = "freedom_professional"
+    # A production coordinator at a fashion brand runs shoots, casting and
+    # samples: that is the creative bridge, not a film crew job.
+    if fam == "physical_production" and _FASHION_CONTEXT.search((description or "")[:4000]) \
+            and not _SCREEN.search((title or "") + " " + (description or "")[:1500]):
+        fam = "creative_bridge"
     # "Product Development Coordinator" at a consumer brand shares words with a
     # development coordinator at a studio, but not the job.
     if (fam == "entertainment_development" and _PRODUCT_DEV.search(title or "")

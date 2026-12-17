@@ -458,3 +458,24 @@ class TestTwoTrackBrief:
         from jobhunt.score import penalties
         assert penalties("Join Our Talent Pipeline!", "", "full_time", None)[0] >= 25
         assert penalties("Corporate Talent Community", "", "full_time", None)[0] >= 25
+
+
+class TestThreeSiteFixes:
+    def test_hours_weekly_phrase(self):
+        from jobhunt.normalize import estimate_hours
+        h = estimate_hours("Membership Services Coordinator", "X", "Standard business hours (35 hours weekly).", "steady_support")
+        assert (h.low, h.high, h.confidence) == (35, 35, "KNOWN")
+
+    def test_temp_to_perm_is_staff(self):
+        from jobhunt.normalize import employment_type
+        assert employment_type("Member Services Coordinator | Temp to Perm | NYC") == "full_time"
+
+    def test_header_full_time_beats_later_freelance(self):
+        from jobhunt.normalize import employment_type
+        assert employment_type("Production Coordinator New York | Full-time. You will book freelance crew.") == "full_time"
+
+    def test_fashion_production_coordinator_is_bridge(self):
+        from jobhunt.normalize import classify_family
+        fam, _, _ = classify_family("Production Coordinator",
+                                    "Support editorial and campaign shoots for our ready-to-wear collections, casting coordination and samples.")
+        assert fam == "creative_bridge"

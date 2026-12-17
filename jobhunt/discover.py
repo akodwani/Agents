@@ -97,7 +97,68 @@ def resolve_ats(careers_url: str, f: Fetcher) -> tuple[str | None, str | None, s
     return None, None, None
 
 
-JOB_URL_RE = re.compile(r"/(?:job|jobs|career|careers|position|posting|opening|vacanc)[s]?/[^/]+", re.I)
+JOB_URL_RE = re.compile(r"/(?:job|jobs|career|careers|position|posting|opening|vacanc|view)[s]?/[^/]+", re.I)
+
+_ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|producer|intern|editor|writer|"
+                        r"analyst|receptionist|director|designer|planner|stylist|agent|representative|lead)\b", re.I)
+
+
+def fill_detail(stub: dict, f: Fetcher) -> dict | None:
+    """Open a company-site posting and read what a board API would have given:
+    title, location, text (and salary/dates where the page has JobPosting data)."""
+    from .extract import job_posting_ld, parse_job_posting_ld
+    r = f.get(stub["url"])
+    if not r.ok:
+        return None
+    ld = job_posting_ld(r.text)
+    if ld:
+        d = parse_job_posting_ld(ld)
+        out = {**stub, **{k: v for k, v in d.items() if v}}
+    else:
+        text = html_to_text(r.text, limit=12000)
+        heads = [html_to_text(h, limit=200).strip() for h in re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", r.text, re.I | re.S)]
+        title = next((h for h in heads if _ROLE_WORD.search(h) and len(h) < 90), "")
+        if not title:
+            m = re.search(r"<title[^>]*>(.*?)</title>", r.text, re.I | re.S)
+            title = re.split(r"\s[|\-–]\s", html_to_text(m.group(1), limit=200))[0].strip() if m else ""
+        out = {**stub, "title": title, "description": text}
+    out["needs_detail"] = False
+    out["description"] = out.get("description") or html_to_text(r.text, limit=12000)
+    text = out["description"]
+    # A title without a role word ("Working with us") is the page, not the job:
+    # look for the role named in the text ("...a full-time Casting & Media Assistant").
+    if not _ROLE_WORD.search(out.get("title") or ""):
+        m = re.search(r"((?:[A-Z][\w+/.-]*\s+(?:&\s+)?){1,4}(?:Assistant|Associate|Coordinator|Specialist|Manager|"
+                      r"Producer|Intern|Editor|Writer|Analyst|Receptionist|Designer|Planner|Stylist|Agent|Representative))\b", text)
+        if m:
+            out["title"] = m.group(1).strip()
+    # Location: an explicit "Location:" line, else a city-state at the end of the URL.
+    if not out.get("location"):
+        m = re.search(r"\bLocation\s*:\s*([^|\n$]{2,60}?)(?:\s{2,}|\||\$|\n|$)", text)
+        if m:
+            out["location"] = m.group(1).strip(" ,.-")
+        else:
+            m = re.search(r"-([A-Z][a-z]+(?:-[A-Z][a-z]+)*)-([A-Z]{2})/?$", out["url"])
+            if m:
+                out["location"] = f"{m.group(1).replace('-', ' ')}, {m.group(2)}"
+            elif re.search(r"-Remote(?:-|/|$)", out["url"]):
+                out["location"] = "Remote"
+    out["title"] = re.sub(r"\s+", " ", out.get("title") or "").strip()
+    # "Production Coordinator at ALICE + OLIVIA": drop the employer suffix.
+    m = re.search(r"\s+at\s+(.{2,60})$", out["title"])
+    if m and _norm(m.group(1)) and _norm(m.group(1)) == _norm(out.get("company") or ""):
+        out["title"] = out["title"][:m.start()].strip()
+    # Still no location: the first "City, ST" or "City, United States" in the
+    # page header ("Production Coordinator New York , United States").
+    if not out.get("location"):
+        m = re.search(r"\b((?:[A-Z][a-z]+ ){0,2}[A-Z][a-z]+)\s*,\s*(United States|USA|[A-Z]{2})\b", text[:4000])
+        if m:
+            out["location"] = f"{m.group(1)}, {m.group(2)}"
+    return out if out["title"] else None
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
 def sitemap_job_urls(website: str, f: Fetcher, limit: int = 400) -> list[str]:
@@ -139,4 +200,8 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
         seen.add(href)
         out.append({"url": href, "application_url": href, "title": "",
                     "location": "", "ats_provider": "company_site", "needs_detail": True})
+    if not out:
+        # A careers page with no posting links may be the posting itself.
+        out.append({"url": r.url, "application_url": r.url, "title": "", "location": "",
+                    "ats_provider": "company_site", "needs_detail": True})
     return out[:200]

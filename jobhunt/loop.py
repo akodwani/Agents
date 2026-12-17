@@ -175,6 +175,17 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
         "total_jobs_seen": len(stubs),
     }, "employer_id")
 
+    # Company-site links carry no title or text yet: open each posting first.
+    if any(s.get("needs_detail") for s in stubs):
+        from .discover import fill_detail
+        filled = []
+        for s_ in stubs[:60]:
+            s_.setdefault("company", emp["name"])
+            d = fill_detail(s_, f) if s_.get("needs_detail") else s_
+            if d:
+                d.setdefault("company", emp["name"])
+                filled.append(d)
+        stubs = filled
     kept = [s for s in stubs if prefilter(s)]
     stats.candidates += len(stubs)
 

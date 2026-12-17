@@ -1,6 +1,6 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-17T09:30:16Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-17T09:53:51Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
@@ -148,35 +148,7 @@ Generated 2026-12-17T09:30:16Z. Development, production planning, physical produ
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:51:06Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 
-## Physical production / production planning (12)
-
-### Post Production Coordinator — Hearst
-
-- **Score:** 74.7/100 (APPLY - GOOD FIT)
-- **Compensation:** $62,400 - $78,000
-- **Location:** New York, NY, United States
-- **Work arrangement:** Hybrid
-- **Estimated workload:** 41-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
-- **Why this fits:** physical production; acting-compat 22/30; workload 9/20; ~41-48 h/wk (UNCERTAIN); accessibility: strong
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: 1+ year of experience; candidate accessibility: **strong**
-- **Acting compatibility:** 21.5/30 — hybrid, ~41-48 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:41:09Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Photo Production Assistant — Rebag
-
-- **Score:** 69.2/100 (APPLY - GOOD FIT)
-- **Compensation:** UNKNOWN
-- **Location:** Brooklyn, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 38-44 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 20/30; workload 14/20; ~38-44 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 20.0/30 — onsite, ~38-44 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/rebag/jobs/8908837002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:14:44Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+## Physical production / production planning (9)
 
 ### Production Assistant, Media Production Group — Fox Corporation
 
@@ -205,20 +177,6 @@ Generated 2026-12-17T09:30:16Z. Development, production planning, physical produ
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://jobs.lever.co/thinkingbox/9585ba48-1057-451f-be09-323231c3d887/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:22:48Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Ad Solutions Producer — The New York Times
-
-- **Score:** 60.9/100 (STRETCH)
-- **Compensation:** $70,000 - $80,000
-- **Location:** New York, NY
-- **Work arrangement:** Hybrid
-- **Estimated workload:** 43-52 h/wk — confidence **LIKELY**; drain estimate: high
-- **Why this fits:** physical production; acting-compat 19/30; workload 1/20; ~43-52 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** quota/commission-driven
-- **Experience fit:** required: 3+ years of experience; candidate accessibility: **plausible**
-- **Acting compatibility:** 18.9/30 — hybrid, ~43-52 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4747650005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:01Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Production Coordinator, Production Management — Conde Nast
 
@@ -378,7 +336,49 @@ Generated 2026-12-17T09:30:16Z. Development, production planning, physical produ
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:27:40Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 
-## Fashion, casting & studio support (8)
+## Fashion, casting & studio support (14)
+
+### Post Production Coordinator — Hearst
+
+- **Score:** 76.7/100 (APPLY NOW)
+- **Compensation:** $62,400 - $78,000
+- **Location:** New York, NY, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-46 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 22/30; workload 9/20; ~40-46 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1+ year of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:41:09Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Casting & Media Assistant — McCorkle Casting
+
+- **Score:** 73.7/100 (APPLY - GOOD FIT)
+- **Compensation:** $52,000
+- **Location:** New York, NY
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-46 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 22/30; workload 9/20; ~40-46 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
+- **Direct application:** https://www.mccorklecasting.com/working-with-us
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:53:21Z — title present on page; employer present on page; apply mechanism found
+
+### Photo Production Assistant — Rebag
+
+- **Score:** 71.2/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** Brooklyn, New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/rebag/jobs/8908837002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:14:44Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Entry Level | Booking & Reservations Assistant | Remote — Aisle And Abroad
 
@@ -422,6 +422,20 @@ Generated 2026-12-17T09:30:16Z. Development, production planning, physical produ
 - **Direct application:** https://jobs.lever.co/BDG/57ef5422-46b9-4ca7-86f0-c28a30b04c86/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:18:09Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Production Coordinator — Alice + Olivia
+
+- **Score:** 63.1/100 (STRETCH)
+- **Compensation:** $55,000 - $67,000
+- **Location:** New York, United States
+- **Work arrangement:** On-site
+- **Estimated workload:** 42-49 h/wk — confidence **LIKELY**; drain estimate: high
+- **Why this fits:** creative bridge; acting-compat 14/30; workload 2/20; ~42-49 h/wk (LIKELY); accessibility: strong
+- **Main concern:** high volume workload; 'fast-paced'
+- **Experience fit:** required: 1–3 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 14.3/30 — onsite, ~42-49 h/wk
+- **Direct application:** https://aliceandolivia.hire.trakstar.com/jobs/fk0za19/
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:53:21Z — title present on page; employer present on page; apply mechanism found
+
 ### Seasonal Stylist (Retail) (Part-time) — Mejuri
 
 - **Score:** 62.5/100 (PART-TIME (below income floor on its own))
@@ -435,6 +449,20 @@ Generated 2026-12-17T09:30:16Z. Development, production planning, physical produ
 - **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/mejuri/jobs/4717555006
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:19:40Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Ad Solutions Producer — The New York Times
+
+- **Score:** 62.2/100 (STRETCH)
+- **Compensation:** $70,000 - $80,000
+- **Location:** New York, NY
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 42-50 h/wk — confidence **LIKELY**; drain estimate: high
+- **Why this fits:** creative bridge; acting-compat 19/30; workload 1/20; ~42-50 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** quota/commission-driven
+- **Experience fit:** required: 3+ years of experience; candidate accessibility: **plausible**
+- **Acting compatibility:** 18.9/30 — hybrid, ~42-50 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4747650005
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:01Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Freelance Sign Language Talents for TV/Film Production - Descriptive Video Work — Keywords Studios
 
@@ -491,3 +519,17 @@ Generated 2026-12-17T09:30:16Z. Development, production planning, physical produ
 - **Acting compatibility:** 14.3/30 — onsite, ~42-52 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/thegershagency/jobs/5508483008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:26:03Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Accessory Production Manager — Alice + Olivia
+
+- **Score:** 46.2/100 (RESEARCH ONLY)
+- **Compensation:** $100,000 - $110,000
+- **Location:** New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-46 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** creative bridge; acting-compat 22/30; workload 9/20; ~40-46 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
+- **Direct application:** https://aliceandolivia.hire.trakstar.com/jobs/fk0z4ze/
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:53:21Z — title present on page; employer present on page; apply mechanism found

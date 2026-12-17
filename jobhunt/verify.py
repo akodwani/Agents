@@ -26,7 +26,9 @@ from .normalize import norm_company, norm_title
 APPLY_RE = re.compile(
     r"(apply now|apply for this job|submit (?:your )?application|apply online|"
     r"start your application|<form[^>]+apply|id=[\"']apply|class=[\"'][^\"']*apply|"
-    r"application form|apply to this job|/apply\b)", re.I)
+    r"application form|apply to this job|/apply\b|"
+    # Small employers often take applications by email: "To apply, send a resume to ..."
+    r"to apply[^.]{0,120}(?:e-?mail|send|submit)|(?:e-?mail|send) (?:your |a )?(?:resume|cv)\b)", re.I)
 
 CLOSED_RE = re.compile("|".join(CLOSED_PATTERNS), re.I)
 
