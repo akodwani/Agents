@@ -391,3 +391,19 @@ class TestSmarterGrowth:
         import sqlite3, time
         from jobhunt.loop import DORMANT_AFTER, DORMANT_DAYS
         assert DORMANT_AFTER == 3 and DORMANT_DAYS == 30
+
+
+class TestRun8Fixes:
+    def test_night_shift_in_title_is_flagged(self):
+        from jobhunt.pipeline import build_row, score_row
+        row = score_row(build_row({"title": "Compliance Analyst (Night Shift- Pacific Time)", "company": "X",
+                                   "location": "Remote - United States", "description": "Review filings.",
+                                   "url": "https://example-ats.test/n/1", "application_url": "https://example-ats.test/n/1"}))
+        assert "overnight or pre-dawn shift" in row["red_flags"]
+
+    def test_more_excluded_fields(self):
+        from jobhunt.score import penalties
+        for t in ("CRO Specialist", "Associate, Tax", "Account Coordinator, Paid Search",
+                  "Business Systems Analyst, Procure-to-Pay", "Network Installation Specialist - Journeyman"):
+            assert penalties(t, "", "full_time", None)[0] >= 12, t
+        assert penalties("Content Writer", "", "full_time", None)[0] == 0

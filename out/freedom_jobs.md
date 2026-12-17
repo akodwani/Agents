@@ -1,6 +1,6 @@
 # Freedom jobs
 
-Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
+Generated 2026-12-17T08:20:07Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
 
 > A $60K remote 30-35h research job outranks a $55K film job at 55h. That is the intended behaviour of the model, not a bug.
 
@@ -256,6 +256,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/constellationsoftwareinc/jobs/4726115006
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:30:47Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Content Editor — Higgsfieldai
+
+- **Score:** 78.4/100 (APPLY NOW)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 36-39 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 26/30; workload 18/20; ~36-39 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/higgsfieldai/b9720c4e-23a6-4a59-bb1e-745986cf4ac2/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:05Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-03; title present on page
+
 ### Executive Assistant — Offchainlabs
 
 - **Score:** 78.0/100 (APPLY NOW)
@@ -269,6 +283,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 28.5/30 — remote, ~33-36 h/wk
 - **Direct application:** https://jobs.lever.co/offchainlabs/be7f00c0-55a5-4cc7-a924-273ce33ab490/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:30:49Z — Lever postings API lists the posting; title present on page; apply mechanism found
+
+### Content Writer — Vise
+
+- **Score:** 77.1/100 (APPLY NOW)
+- **Compensation:** $70,000 - $95,000
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 36-38 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 22/30; workload 18/20; ~36-38 h/wk (LIKELY); accessibility: plausible; positive signals: generous PTO, autonomy
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~36-38 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/vise/868ceb2f-d899-4d01-9946-0a668b2bfe89/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:15Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-05; title present on page; employer present on page
 
 ### Industry Specialist — Research Foundation CUNY
 
@@ -324,7 +352,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~35 h/wk
 - **Direct application:** https://www.idealist.org/en/nonprofit-job/3adb538577b04e0a9a7b8a4ccee32777-executive-and-strategy-coordinator-staten-island-museum-staten-island
-- **Verified live:** UNCERTAIN at 2026-12-17T07:41:02Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:10Z — host refused by network policy; not retried
 
 ### Creative — Missionwired
 
@@ -409,6 +437,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/ESOL-Coordinator_JR3168
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:19:05Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-02; title present on page; employer present on page
+
+### Software Support Analyst I — Mark43
+
+- **Score:** 76.0/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 26/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 2 years of professional experience; candidate accessibility: **strong**
+- **Acting compatibility:** 26.5/30 — remote, ~38-42 h/wk
+- **Direct application:** https://mark43.com/list-job/8303515?gh_jid=8303515
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:10Z — host refused by network policy; not retried
 
 ### Operations Analyst, Enterprise — Cape
 
@@ -522,6 +564,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/inspiraeducation/jobs/5503614008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:22:51Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Associate, Dasher & Logistics — Rotational Leadership Program — DoorDash USA
+
+- **Score:** 73.9/100 (APPLY - GOOD FIT)
+- **Compensation:** $74,800 - $110,000
+- **Location:** San Francisco, CA; New York, NY
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40 h/wk — confidence **KNOWN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 23/30; workload 14/20; ~40 h/wk (KNOWN); accessibility: strong; positive signals: fully remote
+- **Main concern:** startup intensity language
+- **Experience fit:** required: 1-2+ years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 23.4/30 — hybrid, ~40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/doordashusa/jobs/8356727
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Content Marketing Editor — Bisnow
 
 - **Score:** 73.7/100 (APPLY - GOOD FIT)
@@ -562,7 +618,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://vhr-pbs.wd115.myworkdayjobs.com/en-US/PBSCareers/job/Platform-and-Content-Operations-Associate_JR1000311
-- **Verified live:** UNCERTAIN at 2026-12-17T07:41:13Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:10Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Temporary Program Coordinator — Research Foundation CUNY
 
@@ -870,7 +926,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~35 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/en-US/RFCUNY/job/Program-Coordinator_JR151
-- **Verified live:** UNCERTAIN at 2026-12-17T07:41:56Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:15Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Evaluators for AI training (English language) — TSMG
 
@@ -898,7 +954,21 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~35 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/en-US/RFCUNY/job/Policy-Associate_JR962
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:01Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:20Z — rendered with headless browser; page loaded but posting content not recognised
+
+### Operations Analyst - US Government — Palantir
+
+- **Score:** 70.0/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 33-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 22/30; workload 20/20; ~33-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
+- **Direct application:** https://jobs.lever.co/palantir/b14585f4-9a68-49e8-97af-3f03f2a6c357/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:39Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Executive Assistant, NYT Wirecutter — The New York Times
 
@@ -927,6 +997,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/bombas/jobs/8322128
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:23:29Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Associate, Strategic Analytics — New York City Economic Development Corporation
+
+- **Score:** 69.3/100 (APPLY - GOOD FIT)
+- **Compensation:** $80,000 - $82,000
+- **Location:** New York, New York, United States
+- **Work arrangement:** On-site
+- **Estimated workload:** 36-40 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 20/30; workload 18/20; ~36-40 h/wk (LIKELY); accessibility: strong; positive signals: work-life balance stated
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1–2 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 20.0/30 — onsite, ~36-40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/nycedc/jobs/4711735006
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Business Systems Analyst — Figma
 
@@ -1038,7 +1122,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.2/30 — onsite, ~34-38 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/Recruitment-Specialist_JR3525
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:23Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:24Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Forward Deployed Creative — Newform
 
@@ -1108,7 +1192,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: 3+ years of professional experience; candidate accessibility: **plausible**
 - **Acting compatibility:** 25.9/30 — remote, ~38-43 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4755075101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:32Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:27Z — host refused by network policy; not retried
 
 ### 21GRAMS- Medical Copywriter — Real Chemistry
 
@@ -1138,6 +1222,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/arco/jobs/4459759009
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:28:02Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### CRO Specialist — Comfrt
+
+- **Score:** 67.1/100 (APPLY - GOOD FIT)
+- **Compensation:** $80,000 - $100,000
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 35-38 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 28/30; workload 18/20; ~35-38 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote, autonomy
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 28.5/30 — remote, ~35-38 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/comfrt/jobs/4474183009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:03Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Workforce Specialist, Financial Aid Liaison — Research Foundation CUNY
 
 - **Score:** 67.0/100 (APPLY - GOOD FIT)
@@ -1164,7 +1262,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4856900101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:37Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:27Z — host refused by network policy; not retried
 
 ### Business and Management Specialist – Freelance AI Trainer Project — Meridial
 
@@ -1178,7 +1276,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: entry-level; candidate accessibility: **strong**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4784908101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:37Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:27Z — host refused by network policy; not retried
 
 ### Practice Transformation Specialist, Launch and Practice Performance PY0 — Aledade
 
@@ -1208,6 +1306,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/wearedream/53e53be2-0d30-40df-b3b1-7514965c083a/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:28:03Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
+### Rotational Analyst, 2027 Leadership Development Program, New York — Ion
+
+- **Score:** 66.6/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 34-37 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 21/30; workload 16/20; ~34-37 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.4/30 — onsite, ~34-37 h/wk
+- **Direct application:** https://jobs.lever.co/ion/0c3afe1b-2d76-40d3-bb66-3269dee1cecd/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:08:02Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Associate, Reporting & Finance System Administration (External Agency Staff) — The National Football League
 
 - **Score:** 66.5/100 (APPLY - GOOD FIT)
@@ -1236,6 +1348,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/americaninstitutesforresearch/jobs/5511399008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:32:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Account Development Representative - Canada — Samsara
+
+- **Score:** 65.7/100 (APPLY - GOOD FIT)
+- **Compensation:** $65,450 - $84,700
+- **Location:** Canada; Remote - Canada; Remote - Quebec; Remote - Toronto
+- **Work arrangement:** Remote
+- **Estimated workload:** 36-39 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 26/30; workload 18/20; ~36-39 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
+- **Direct application:** https://www.samsara.com/company/careers/roles/8332753?gh_jid=8332753
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:27Z — host refused by network policy; not retried
+
 ### Human Resources Associate — Research Foundation CUNY
 
 - **Score:** 65.5/100 (APPLY - GOOD FIT)
@@ -1248,7 +1374,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Human-Resources-Associate_JR5320
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:55Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:27Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### NPAD Assistant, State Campaigns — ACLU - National Office
 
@@ -1306,6 +1432,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/wearedream/49cc259e-9c83-4c09-8712-9c49da576402/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:28:36Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
+### Account Coordinator, Paid Search — DEPT®
+
+- **Score:** 65.2/100 (APPLY - GOOD FIT)
+- **Compensation:** $47,000 - $60,000
+- **Location:** US - Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 34-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 28/30; workload 20/20; ~34-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 28.5/30 — remote, ~34-36 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/dept/jobs/8384571
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:26Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Performance Marketing Associate, Social — Hearst
 
 - **Score:** 65.1/100 (APPLY - GOOD FIT)
@@ -1332,7 +1472,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Editorial-Assistant--The-New-Yorker_R-23702-2
-- **Verified live:** UNCERTAIN at 2026-12-17T07:42:59Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:31Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Assistant Editor, Talk of the Town, The New Yorker — Conde Nast
 
@@ -1346,7 +1486,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/1-World-Trade-Center-New-York-NY/Assistant-Editor--Talk-of-the-Town--The-New-Yorker_R-20550-2
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:04Z — blocked with HTTP 429; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:36Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Editorial Assistant, Conde Nast Traveler — Conde Nast
 
@@ -1360,7 +1500,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Editorial-Assistant--CNT_R-18199-1
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:05Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:39Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Editorial Assistant — The New York Times
 
@@ -1374,7 +1514,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://nytimes.wd5.myworkdayjobs.com/en-US/NYT/job/New-York-NY/Editorial-Assistant_REQ-008063-1
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:11Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:43Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Science Research Curriculum Integration Specialist — Riverdale
 
@@ -1418,6 +1558,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.ashbyhq.com/instructure/07ea42c7-fb7b-46b0-a5de-2e77614b0f5e/application
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:29:02Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-15; title present on page; employer present on page
 
+### RMS Systems Specialist — Mark43
+
+- **Score:** 64.4/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 40-46 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 23/30; workload 6/20; ~40-46 h/wk (LIKELY); accessibility: strong
+- **Main concern:** emotionally heavy subject matter (carryover risk)
+- **Experience fit:** required: 2–5 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 23.4/30 — remote, ~40-46 h/wk
+- **Direct application:** https://mark43.com/list-job/6435054?gh_jid=6435054
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:52Z — host refused by network policy; not retried
+
 ### 2027 Ogilvy Creative Summer Internship — Ogilvy
 
 - **Score:** 64.2/100 (STRETCH)
@@ -1430,7 +1584,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~35-40 h/wk
 - **Direct application:** https://www.ogilvy.com/careers/4757353005?gh_jid=4757353005
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:20Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:52Z — host refused by network policy; not retried
 
 ### IT Support Associate — CAIS
 
@@ -1542,7 +1696,21 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4658027101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:20Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:52Z — host refused by network policy; not retried
+
+### Network Specialist - Launch Team — Skydio
+
+- **Score:** 63.7/100 (STRETCH)
+- **Compensation:** $100,000 - $145,000
+- **Location:** US Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 38-45 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 23/30; workload 7/20; ~38-45 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** travel 25%+
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.4/30 — remote, ~38-45 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/skydio/8ba69d85-b786-4399-a5c0-ee0969054315/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:08:50Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-23; title present on page; employer present on page
 
 ### Global Benefits Specialist — Tailscale
 
@@ -1600,6 +1768,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/getwingapp/f5b4e145-b729-4b12-a9e0-5bc02fc1828e/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:32:15Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
+### Business Systems Analyst, Procure-to-Pay — DoorDash USA
+
+- **Score:** 63.1/100 (STRETCH)
+- **Compensation:** $100,600 - $148,000
+- **Location:** United States - Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 40 h/wk — confidence **KNOWN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 26/30; workload 13/20; ~40 h/wk (KNOWN); accessibility: plausible
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: 3+ years of experience; candidate accessibility: **plausible**
+- **Acting compatibility:** 25.9/30 — remote, ~40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/doordashusa/jobs/8267987
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Freelance Sign Language Talents for TV/Film Production - Descriptive Video Work — Keywords Studios
 
 - **Score:** 62.9/100 (STRETCH)
@@ -1654,7 +1836,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://amcn.wd5.myworkdayjobs.com/en-US/amcnetworks/job/New-York-NY/Coordinator---Promotions---Ops_R-4927-1
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:20Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:52Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### AI Content Creator (Contract) — Sleeper
 
@@ -1724,7 +1906,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://umusic.wd5.myworkdayjobs.com/en-US/UMGUS/job/Coordinator--Streaming-and-Revenue-Strategy_UMG-25240
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:38Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:03Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### 3D Modeling & Python Specialist - Freelance AI Trainer Project — Meridial
 
@@ -1738,7 +1920,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 25.9/30 — remote, ~38-44 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4857878101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:43Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:09Z — host refused by network policy; not retried
 
 ### Afrikaans Trilingual Language Specialist - Freelance AI Trainer Project — Meridial
 
@@ -1752,7 +1934,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4678403101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:43Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:09Z — host refused by network policy; not retried
 
 ### Non-Linguistic Quality Control Specialists (US Timezone) — Weloglobal
 
@@ -1781,6 +1963,48 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://jobs.lever.co/wpromote/0dc7fabc-4587-4fc9-b743-a3949f2f649b/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:34:21Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Site Reliability Operations Analyst - Commercial — Palantir
+
+- **Score:** 62.0/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
+- **Direct application:** https://jobs.lever.co/palantir/5174e95b-2e0a-46f8-8db7-e2c837a0ac94/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:10:56Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Site Reliability Operations Analyst - Legal — Palantir
+
+- **Score:** 62.0/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
+- **Direct application:** https://jobs.lever.co/palantir/773bb739-f011-4202-88d7-362a562df0d3/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:11:03Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Technical Writer — Palantir
+
+- **Score:** 62.0/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
+- **Direct application:** https://jobs.lever.co/palantir/95a76f41-97a4-4696-ade3-9c5a47a569c7/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:11:03Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Executive Producer, America Actually — Vox Media
 
@@ -2062,6 +2286,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/aisle_and_abroad/6eaecfe7-6a73-4912-b6af-4e6b5305482f/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:31:10Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Strategic Finance Associate — Maven Clinic
+
+- **Score:** 59.1/100 (STRETCH)
+- **Compensation:** $94,000 - $110,000
+- **Location:** New York, New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 38-43 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 23/30; workload 13/20; ~38-43 h/wk (LIKELY); accessibility: strong
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: 2-3 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 23.4/30 — hybrid, ~38-43 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/mavenclinic/jobs/8945207002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:11:21Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Administrative Program Assistant — Research Foundation CUNY
 
 - **Score:** 59.0/100 (STRETCH)
@@ -2089,6 +2327,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 24.0/30 — hybrid, ~37-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/accordion/jobs/7868641
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:37:16Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Associate, Tax — Pathstone
+
+- **Score:** 59.0/100 (STRETCH)
+- **Compensation:** $55,000 - $65,000
+- **Location:** Atlanta, GA; Boston, MA; Newtown Square, PA; New York, NY; Potomac, MD; Englewood, NJ; Alexandria, VA
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 24.0/30 — hybrid, ~37-42 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/pathstone/jobs/4683595006
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:29Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Freelance Complex News Content Creator — Complex
 
@@ -2160,6 +2412,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/realchemistry/jobs/5501574008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:38:40Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Content Marketer — Uniswap
+
+- **Score:** 58.0/100 (STRETCH)
+- **Compensation:** $114,000 - $154,000
+- **Location:** New York
+- **Work arrangement:** Remote
+- **Estimated workload:** 40-45 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** content media; acting-compat 24/30; workload 9/20; ~40-45 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1-3 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 24.0/30 — remote, ~40-45 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/uniswap/0863fab0-4868-4c2f-a59c-bdaf3686e0b6/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:11:38Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-27; title present on page; employer present on page
+
 ### Sales Assistant — AMC Networks Films
 
 - **Score:** 57.9/100 (STRETCH)
@@ -2172,7 +2438,21 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **strong**
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://amcn.wd5.myworkdayjobs.com/amcnetworks/job/New-York-NY/Sales-Assistant_R-5008
-- **Verified live:** UNCERTAIN at 2026-12-17T07:44:33Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:23Z — rendered with headless browser; page loaded but posting content not recognised
+
+### Executive Assistant — DoorDash USA
+
+- **Score:** 57.9/100 (STRETCH)
+- **Compensation:** $98,600 - $145,000
+- **Location:** United States - Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 40 h/wk — confidence **KNOWN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 25/30; workload 9/20; ~40 h/wk (KNOWN); accessibility: poor
+- **Main concern:** 'thrive under pressure'; heavy calendar management; 'fast-paced'
+- **Experience fit:** required: 5+ years of experience; candidate accessibility: **poor**
+- **Acting compatibility:** 24.7/30 — remote, ~40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/doordashusa/jobs/8484396
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:11:55Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Sales Associate — Angi
 
@@ -2285,6 +2565,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 23.4/30 — hybrid, ~38-44 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/realchemistry/jobs/5509917008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:39:25Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Career Development Advisor, Banking, Markets & Financial Services — SEO (Sponsors for Educational Opportunity)
+
+- **Score:** 56.8/100 (STRETCH)
+- **Compensation:** $70,500 - $83,000
+- **Location:** New York, New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 36-42 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 15/20; ~36-42 h/wk (LIKELY); accessibility: plausible; positive signals: defined hybrid days
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 3 years of experience; candidate accessibility: **plausible**
+- **Acting compatibility:** 24.0/30 — hybrid, ~36-42 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/sponsorsforeducationalopportunity/jobs/8347399002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:12:07Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Support Specialist, Contract — Handshake
 
@@ -2426,6 +2720,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/aisle_and_abroad/7ce0f89b-05b2-47bf-aa08-065044a494f9/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:30:53Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Founding Associate, Growth and Global GTM — Aerovect
+
+- **Score:** 56.0/100 (STRETCH)
+- **Compensation:** $140,000 - $180,000
+- **Location:** New York City
+- **Work arrangement:** Remote
+- **Estimated workload:** 33-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 28/30; workload 20/20; ~33-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 28.5/30 — remote, ~33-36 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/AeroVect/0d0030a7-3f48-4ba9-8e1b-07361a27afb2/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:13:54Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-13; title present on page; employer present on page
+
 ### 21GRAMS- Associate Delivery Manager — Real Chemistry
 
 - **Score:** 55.8/100 (STRETCH)
@@ -2552,6 +2860,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/bisnow/cf2c8993-c82f-49c8-9197-e6450e1a1e16/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:45:27Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Sales Floor Associate — Rebag
+
+- **Score:** 55.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** UNKNOWN
+- **Location:** Soho, New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 20-30 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 20/20; ~20-30 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/rebag/jobs/8920013002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:14:03Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Business Development Representative — AssemblyAI
 
 - **Score:** 54.9/100 (RESEARCH ONLY)
@@ -2607,20 +2929,6 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 24.0/30 — hybrid, ~37-40 h/wk
 - **Direct application:** https://apply.workable.com/j/E515A86459/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:45:49Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
-
-### Creative and CRO Strategy Manager — Found
-
-- **Score:** 54.5/100 (RESEARCH ONLY)
-- **Compensation:** UNKNOWN
-- **Location:** Remote
-- **Work arrangement:** Remote
-- **Estimated workload:** 32-34 h/wk — confidence **LIKELY**; drain estimate: low
-- **Why this fits:** research writing; acting-compat 30/30; workload 20/20; ~32-34 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 30.0/30 — remote, ~32-34 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/found/jobs/4761062005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:45:49Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### CUNY Edge Senior Associate for Learning and Professional Development — Research Foundation CUNY
 
@@ -2720,6 +3028,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/cais/jobs/8950025002
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:46:27Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Digital Asset Treasury Analyst, Finance — Galaxy
+
+- **Score:** 53.3/100 (RESEARCH ONLY)
+- **Compensation:** $100,000 - $130,000
+- **Location:** New York, NY
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-45 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** content media; acting-compat 22/30; workload 9/20; ~40-45 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-45 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/galaxydigitalservices/jobs/6282535004
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:17:55Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### PostDoc Researcher — Research Foundation CUNY
 
 - **Score:** 53.0/100 (RESEARCH ONLY)
@@ -2790,6 +3112,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/cais/jobs/8946919002
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:47:13Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Strategic Partnerships Associate — Flourish
+
+- **Score:** 52.5/100 (RESEARCH ONLY)
+- **Compensation:** $120,000
+- **Location:** New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: stretch
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 4+ years of relevant experience; candidate accessibility: **stretch**
+- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/flourish/jobs/6279023004
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:00Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Sold Social Producer — Afarmedia
 
 - **Score:** 52.4/100 (RESEARCH ONLY)
@@ -2804,6 +3140,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/AfarMedia/d6bccb76-b59d-49e4-88dc-8cdf2ef33c84/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:47:16Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
+### Technology Operations Lead — Vise
+
+- **Score:** 52.4/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 36-38 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 22/30; workload 18/20; ~36-38 h/wk (LIKELY); accessibility: strong; positive signals: generous PTO, autonomy
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 2-4 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 22.0/30 — onsite, ~36-38 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/vise/9f832f5d-4cb6-417b-87e5-83497adf3c9f/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:02Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-16; title present on page; employer present on page
+
 ### AWS Serverless & IaC AI Task Auditor - Freelance AI Trainer Project — Meridial
 
 - **Score:** 52.0/100 (RESEARCH ONLY)
@@ -2816,7 +3166,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4969253101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:47:17Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:18:07Z — host refused by network policy; not retried
 
 ### Dutch Audio Specialist - Freelance AI Trainer Project — Meridial
 
@@ -2830,7 +3180,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/agency/jobs/4896019101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:47:17Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:18:07Z — host refused by network policy; not retried
 
 ### Product Management, Research — Anthropic
 
@@ -2972,6 +3322,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/firstwefeast/jobs/4526127009
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:47:48Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Global Medical Records & Billing Specialist — Crisp Recruit
+
+- **Score:** 50.9/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 38-43 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 26/30; workload 12/20; ~38-43 h/wk (LIKELY); accessibility: strong; positive signals: fully remote
+- **Main concern:** emotionally heavy subject matter (carryover risk)
+- **Experience fit:** required: 2–3 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 25.9/30 — remote, ~38-43 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/crisprecruit/jobs/5314998007
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:15Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Creative Lead Fellow — WITHIN
 
 - **Score:** 50.8/100 (RESEARCH ONLY)
@@ -2985,6 +3349,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 20.9/30 — hybrid, ~40-48 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/agencywithin/jobs/5158833007
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:47:52Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Associate Director, Programmatic — DEPT®
+
+- **Score:** 50.5/100 (RESEARCH ONLY)
+- **Compensation:** $96,000 - $125,000
+- **Location:** US - Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 26/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/dept/jobs/8488532
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:15Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### TikTok Content Creator & On-Camera Host - Education (Contract) — Study.com C
 
@@ -3026,7 +3404,7 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://www.codeandtheory.com/careers/8939320002?gh_jid=8939320002
-- **Verified live:** UNCERTAIN at 2026-12-17T07:48:10Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:18:20Z — host refused by network policy; not retried
 
 ### Business Development Associate — WGSN
 
@@ -3098,6 +3476,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/bisnow/66062ff9-01ac-4f15-b2ac-8b2b98ac9373/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:48:18Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Compliance Analyst — Palantir
+
+- **Score:** 50.0/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 20/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
+- **Direct application:** https://jobs.lever.co/palantir/c6f9eaaf-b397-476f-8b7d-c511cfb7e5c6/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:24Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Administrative Coordinator — Research Foundation CUNY
 
 - **Score:** 49.9/100 (RESEARCH ONLY)
@@ -3111,20 +3503,6 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 23.5/30 — onsite, ~17-26 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Bronx-New-York/Administrative-Coordinator_JR5141
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:48:19Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
-
-### Senior Procurement Specialist (Contract) — Wikimedia Foundation
-
-- **Score:** 49.9/100 (RESEARCH ONLY)
-- **Compensation:** $79,560
-- **Location:** Remote
-- **Work arrangement:** Remote
-- **Estimated workload:** 32-36 h/wk — confidence **LIKELY**; drain estimate: low
-- **Why this fits:** freedom professional; acting-compat 28/30; workload 20/20; ~32-36 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote
-- **Main concern:** 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 27.9/30 — remote, ~32-36 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/wikimedia/jobs/8158992
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:48:22Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Associate Creative Director, Performance — Sequencing
 
@@ -3153,6 +3531,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/cais/jobs/8809524002
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:48:31Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Senior Associate, New Verticals - Retail Shopping Experience Strategy & Operations — DoorDash USA
+
+- **Score:** 49.5/100 (RESEARCH ONLY)
+- **Compensation:** $87,000 - $128,000
+- **Location:** New York, NY; San Francisco, CA; Seattle, WA; Los Angeles, CA; Washington, D.C.; Chicago, IL; Tempe, AZ
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40 h/wk — confidence **KNOWN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 14/20; ~40 h/wk (KNOWN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 2-4+ years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 24.0/30 — hybrid, ~40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/doordashusa/jobs/8161490
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:36Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Payroll & Administrative Services Coordinator — Research Foundation CUNY
 
@@ -3278,7 +3670,21 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Experience fit:** required: 6+ years of experience; candidate accessibility: **poor**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://www.codeandtheory.com/careers/8560171002?gh_jid=8560171002
-- **Verified live:** UNCERTAIN at 2026-12-17T07:49:18Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:18:39Z — host refused by network policy; not retried
+
+### Manager, Inventory Operations — Comfrt
+
+- **Score:** 47.8/100 (RESEARCH ONLY)
+- **Compensation:** $95,000 - $115,000
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 36-40 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 26/30; workload 17/20; ~36-40 h/wk (LIKELY); accessibility: stretch; positive signals: fully remote
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: 4-6 years of progressive experience; candidate accessibility: **stretch**
+- **Acting compatibility:** 25.9/30 — remote, ~36-40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/comfrt/jobs/4547125009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Fullstack Web Development Lead Teaching Assistant — Research Foundation CUNY
 
@@ -3406,6 +3812,34 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/aisle_and_abroad/f62d998a-6dec-4f8d-ba08-11f578164a8d/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:31:41Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Network Installation Specialist - Journeyman — Agile Defense
+
+- **Score:** 47.0/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 37-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 26/30; workload 14/20; ~37-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
+- **Direct application:** https://jobs.lever.co/agile-defense/439243a2-68e7-4b36-90c9-649ef7512550/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:08:02Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Assistant Vice President, Financial Reporting Manager​ — New York City Economic Development Corporation
+
+- **Score:** 46.8/100 (RESEARCH ONLY)
+- **Compensation:** $107,000 - $109,000
+- **Location:** New York, New York, United States
+- **Work arrangement:** On-site
+- **Estimated workload:** 37-40 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 20/30; workload 15/20; ~37-40 h/wk (LIKELY); accessibility: plausible; positive signals: work-life balance stated
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~37-40 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/nycedc/jobs/4728872006
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:49Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Asset-Based Finance, Asset Management, Analyst — TPG Careers Page
 
 - **Score:** 46.5/100 (RESEARCH ONLY)
@@ -3419,6 +3853,34 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/tpgcareers/jobs/7804828003
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:49:59Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Compliance Associate — Savvy
+
+- **Score:** 46.5/100 (RESEARCH ONLY)
+- **Compensation:** $187,000 - $225,000
+- **Location:** NYC Office
+- **Work arrangement:** Remote
+- **Estimated workload:** 19 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 30/30; workload 20/20; ~19 h/wk (KNOWN); accessibility: plausible; positive signals: generous PTO
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~19 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/savvy/f0773f37-3290-4027-809c-95c4ccd57385/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:52Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-16; title present on page; employer present on page
+
+### Head of Fund Operations – Credit Fund — Xsolla
+
+- **Score:** 46.5/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** Remote USA
+- **Work arrangement:** Remote
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 26/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 26.5/30 — remote, ~38-42 h/wk
+- **Direct application:** https://jobs.lever.co/xsolla/a643b0fc-9c9b-4950-8a65-4ca2f3f2dbd2/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:56Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Business Development Representative — Anthropic
 
@@ -3560,6 +4022,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/matteprojects/jobs/6178512004
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:50:24Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Director of Operations — Crisp Recruit
+
+- **Score:** 45.6/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 38-43 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 26/30; workload 13/20; ~38-43 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 25.9/30 — remote, ~38-43 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/crisprecruit/jobs/5235710007
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Senior Specialist, Direct Partnerships — Known
 
 - **Score:** 45.5/100 (RESEARCH ONLY)
@@ -3644,6 +4120,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://jobs.lever.co/weloglobal/2577a657-1ef1-4e4d-ad5f-673286c35371/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:50:49Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
+### Full Stack Software Engineer - Application Development — Palantir
+
+- **Score:** 45.0/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 33-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 22/30; workload 20/20; ~33-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
+- **Direct application:** https://jobs.lever.co/palantir/2da4be12-bc7a-4950-87db-e9d68d955ff7/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:19:05Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Financial Systems Analyst and Systems Administrator — ACLU - National Office
 
 - **Score:** 44.7/100 (RESEARCH ONLY)
@@ -3714,6 +4204,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Direct application:** https://job-boards.greenhouse.io/anthropic/jobs/5485582008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:51:17Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Cyber Watch Analyst 3, Night Shift - Weekends — Agile Defense
+
+- **Score:** 42.7/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 40-48 h/wk — confidence **LIKELY**; drain estimate: high
+- **Why this fits:** freedom professional; acting-compat 21/30; workload 4/20; ~40-48 h/wk (LIKELY); accessibility: poor
+- **Main concern:** overnight or pre-dawn shift
+- **Experience fit:** required: 5+ years of experience; candidate accessibility: **poor**
+- **Acting compatibility:** 21.0/30 — remote, ~40-48 h/wk
+- **Direct application:** https://jobs.lever.co/agile-defense/3ec90675-3a87-441c-85cf-3f7207b4c72d/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:11:41Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Assistant Controller - Financial Analysis — Research Foundation CUNY
 
 - **Score:** 42.5/100 (RESEARCH ONLY)
@@ -3727,6 +4231,20 @@ Generated 2026-12-17T07:55:45Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Assistant-Controller---Financial-Analysis_JR1923-1
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:51:22Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-26; title present on page; employer present on page
+
+### Creative and CRO Strategy Manager — Found
+
+- **Score:** 42.5/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 32-34 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 30/30; workload 20/20; ~32-34 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~32-34 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/found/jobs/4761062005
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:45:49Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Clinical Research Associate — Npowermedicine
 

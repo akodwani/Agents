@@ -97,9 +97,11 @@ red/green flag weight — and always labels the result `KNOWN`, `LIKELY` or
 The crawler can only read job boards it knows about, so each run grows that list four ways:
 
 1. **Search round** (start of every run). `python tools/search_plan.py` proposes searches
-   from the database: peers of the employers producing the strongest open matches, and
-   the best titles of job families with few strong matches. Queries already run are
-   skipped. The searches are made with Claude's web search (the program has no search
+   from the database, taking turns between four sources: the roles of the current strong
+   matches (to find other employers hiring them), the best titles of job families with
+   few strong matches, titles learned from earlier good matches (only those today's
+   scoring rules don't penalise), and peers of the best employers. Queries already run
+   are skipped. The searches are made with Claude's web search (the program has no search
    API of its own), and `python tools/import_search_results.py results.json` reduces every
    link to its job board, skips boards already watched and job aggregators, confirms each
    new board exists, and adds its employer.
@@ -110,6 +112,11 @@ The crawler can only read job boards it knows about, so each run grows that list
    an ATS gives its employer that board.
 4. **Board-probe retries.** An employer whose board couldn't be found is probed again
    after 14 days (`slugprobe.RETRY_DAYS`), since boards open and move.
+
+Growth is kept useful by **dormancy**: a board that has produced no job worth showing
+after 3 crawls in a row is crawled every 30 days instead of every run
+(`loop.DORMANT_AFTER`, `loop.DORMANT_DAYS`); one useful job wakes it. Runs stay fast as
+the employer list grows, and `--recrawl` doesn't wake dormant boards early.
 
 A typical run: `seed`, search round, `run -i 8 -n 80` (add `--recrawl` to re-list boards
 checked in the last 3 days), then `enrich`, `rescore`, `verify`, `report`.

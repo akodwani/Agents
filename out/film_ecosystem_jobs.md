@@ -1,6 +1,6 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-17T07:55:45Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-17T08:20:07Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
@@ -89,7 +89,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~40-48 h/wk
 - **Direct application:** https://amcn.wd5.myworkdayjobs.com/en-US/amcnetworks/job/Coordinator--Content-Strategy-and-Acquisitions_R-4886
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:43Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:09Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Sales Development Associate — Afarmedia
 
@@ -117,7 +117,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 16.9/30 — onsite, ~38-46 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/prolific/jobs/5058448101
-- **Verified live:** UNCERTAIN at 2026-12-17T07:45:09Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:41Z — host refused by network policy; not retried
 
 ### Facility Development Coordinator — Strive Pharmacy
 
@@ -176,7 +176,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:51:06Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 
-## Physical production / production planning (13)
+## Physical production / production planning (15)
 
 ### Post Production Coordinator — Hearst
 
@@ -192,6 +192,20 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:41:09Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Photo Production Assistant — Rebag
+
+- **Score:** 69.2/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** Brooklyn, New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-44 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** physical production; acting-compat 20/30; workload 14/20; ~38-44 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 20.0/30 — onsite, ~38-44 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/rebag/jobs/8908837002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:07:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Production Assistant, Media Production Group — Fox Corporation
 
 - **Score:** 62.7/100 (STRETCH)
@@ -204,7 +218,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Production-Assistant--Media-Production-Group_R50034633
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:25Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:16:57Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Producer - Thinkingbox — Thinkingbox
 
@@ -246,7 +260,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Production-Coordinator--Production-Management_R-23354-2
-- **Verified live:** UNCERTAIN at 2026-12-17T07:43:54Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:12Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 
@@ -274,7 +288,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.9/30 — onsite, ~42-49 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Line-Producer--America-s-Newsroom_R50032902
-- **Verified live:** UNCERTAIN at 2026-12-17T07:44:22Z — blocked with HTTP 429; not retried
+- **Verified live:** LIKELY_LIVE at 2026-12-17T08:11:28Z — rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-09; title present on page; employer present on page
 
 ### Associate Producer, The Story with Martha MacCallum — Fox Corporation
 
@@ -288,7 +302,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.9/30 — onsite, ~42-50 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Associate-Producer--The-Story-with-Martha-MacCallum_R50034643-1
-- **Verified live:** UNCERTAIN at 2026-12-17T07:44:47Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:17:37Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Production Assistant — Newform
 
@@ -316,7 +330,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 13.5/30 — onsite, ~45-56 h/wk
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Social-Media-Producer_R50034300
-- **Verified live:** UNCERTAIN at 2026-12-17T07:45:40Z — blocked with HTTP 429; not retried
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:17:41Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-16; title present on page; employer present on page
 
 ### Creative Video Producer — Care Access
 
@@ -346,6 +360,20 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Direct application:** https://jobs.lever.co/Complex/f04dc9cb-3c29-4d28-945e-4976169a4b08/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:49:11Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Creative Producer — Comfrt
+
+- **Score:** 47.3/100 (RESEARCH ONLY)
+- **Compensation:** $100,000 - $120,000
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 46-57 h/wk — confidence **LIKELY**; drain estimate: severe
+- **Why this fits:** physical production; acting-compat 19/30; workload 1/20; ~46-57 h/wk (LIKELY); accessibility: poor
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: 5-7+ years of experience; candidate accessibility: **poor**
+- **Acting compatibility:** 19.4/30 — remote, ~46-57 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/comfrt/jobs/4515694009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-17T08:18:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Production Assistant — Dow Jones
 
 - **Score:** 43.7/100 (RESEARCH ONLY)
@@ -358,7 +386,7 @@ Generated 2026-12-17T07:55:45Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 13.5/30 — onsite, ~45-56 h/wk
 - **Direct application:** https://dowjones.wd1.myworkdayjobs.com/dow_jones_career/job/nyc---1211-ave-of-the-americas/production-assistant_job_req_43002
-- **Verified live:** UNCERTAIN at 2026-12-17T07:50:57Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-17T08:19:06Z — rendered with headless browser; page loaded but posting content not recognised
 
 
 ## AI / creative media production (4)

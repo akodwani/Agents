@@ -217,6 +217,8 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\bgo[- ]to[- ]market\b", r"\brecruiting\b", r"\bcash applications?\b",
     r"\baccounts (?:payable|receivable)\b", r"\bbilling\b", r"\bcompliance\b", r"\btiktok\b",
     r"^(?!.*production).*\bfinance\b", r"\binvestments?\b", r"\bwealth\b", r"\bm&a\b", r"\bmergers\b",
+    r"\bcro\b", r"\bconversion rate\b", r"\btax\b", r"\bprocure", r"\baccount coordinator\b",
+    r"\bjourneyman\b", r"\binstallation\b", r"\btechnician\b",
     # Client-service and booking desks: constant client interaction (a brief red flag).
     r"\bbooking (?:coordinat\w*|assistant|specialist|agent)\b", r"\breservations?\b", r"\bvacation\b",
     r"\b(?:customer|client) (?:service|care)\b", r"\btravel (?:booking|specialist|coordinator|agent)\b",
@@ -257,7 +259,7 @@ HARD_EXCLUDE_BODY_PATTERNS = [
 # --------------------------------------------------------------------------
 RED_FLAGS: dict[str, tuple[float, str]] = {
     # Sleep is the candidate's priority #2 (health, appearance, energy).
-    r"\bovernight\b|\bgraveyard shift\b|\b(?:1[0-2]|[1-9]):\d\d\s?(?:pm|p\.m\.)\s*[-–to]+\s*(?:[1-7]):\d\d\s?(?:am|a\.m\.)|"
+    r"\bovernight\b|\bgraveyard shift\b|\bnight shift\b|\bthird shift\b|\b(?:1[0-2]|[1-9]):\d\d\s?(?:pm|p\.m\.)\s*[-–to]+\s*(?:[1-7]):\d\d\s?(?:am|a\.m\.)|"
     r"\b(?:[1-4]):\d\d\s?(?:am|a\.m\.)": (6.0, "overnight or pre-dawn shift"),
     # "Low emotional carryover" is an explicit constraint.
     # "domestic violence victim status" is New York EEO boilerplate, not the work.
