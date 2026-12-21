@@ -31,6 +31,7 @@ Newform,creative_agency,https://jobs.ashbyhq.com/newform,ashby,Content producer 
 Real Chemistry,found by web search,https://job-boards.greenhouse.io/realchemistry,greenhouse,its job board turned up in this run's search round,2026-12-17T10:07:27Z,ok,5
 Sotheby's,found by web search,https://job-boards.greenhouse.io/sothebys,greenhouse,its job board turned up in this run's search round,2026-12-17T10:07:27Z,ok,5
 Vox Media,mentioned in posting,https://job-boards.greenhouse.io/voxmedia,greenhouse,named in a high-scoring job description,2026-12-17T10:03:16Z,ok,4
+Aime Leon Dore,fashion,https://www.aimeleondore.com/pages/careers,greenhouse,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:15:18Z,ok,4
 BaubleBar,discovered via posting,https://job-boards.greenhouse.io/baublebar,greenhouse,produced 1 matching posting(s); best score 55; families: physical_production,2026-12-17T10:07:28Z,ok,4
 Braven,found by web search,https://apply.workable.com/braven/,workable,its job board turned up in this run's search round,2026-12-17T10:15:17Z,ok,4
 Leading Edge Specialized Dentistry,found by web search,https://job-boards.greenhouse.io/leadingedgespecializeddentistry,greenhouse,its job board turned up in this run's search round,2026-12-17T10:07:31Z,ok,4
@@ -211,6 +212,7 @@ Proper Cloth,found by web search,https://apply.workable.com/proper-cloth/,workab
 Protrials,found by web search,https://jobs.lever.co/protrials,lever,its job board turned up in this run's search round,2026-12-17T10:10:23Z,ok,1
 Pursuit,found by web search,https://job-boards.greenhouse.io/pursuit,greenhouse,its job board turned up in this run's search round,2026-12-17T10:10:24Z,ok,1
 RTW Investments,found by web search,https://job-boards.greenhouse.io/rtwinvestments,greenhouse,its job board turned up in this run's search round,2026-12-17T10:08:56Z,ok,1
+Rag & Bone,fashion,https://ragbone.applytojob.com/apply,jazzhr,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:15:20Z,ok,1
 Rain,found by web search,https://jobs.ashbyhq.com/rain,ashby,its job board turned up in this run's search round,2026-12-17T10:08:55Z,ok,1
 Raspberry,found by web search,https://jobs.ashbyhq.com/raspberry,ashby,its job board turned up in this run's search round,2026-12-17T10:08:55Z,ok,1
 Rebag,found by web search,https://job-boards.greenhouse.io/rebag,greenhouse,its job board turned up in this run's search round,2026-12-17T10:10:27Z,ok,1
@@ -408,7 +410,7 @@ Forrester,research organisation,UNRESOLVED,UNKNOWN,research roles,2026-12-17T10:
 Frame.io,media technology,UNRESOLVED,UNKNOWN,NYC; post workflow,2026-12-17T10:19:43Z,unresolved,0
 Framestore,vfx studio,UNRESOLVED,UNKNOWN,NYC VFX; production coordination,2026-12-17T10:19:32Z,unresolved,0
 Grandview,management company,UNRESOLVED,UNKNOWN,management/development,2026-12-17T10:19:40Z,unresolved,0
-Grant Wilfley Casting,casting company,UNRESOLVED,UNKNOWN,NYC casting,2026-12-17T10:19:41Z,unresolved,0
+Grant Wilfley Casting,casting company,https://www.entertainmentcareers.net/c-grant-wilfley-casting-jobs/,company_site,NYC casting,2026-12-21T23:19:22Z,ok,0
 Gut,creative agency,UNRESOLVED,UNKNOWN,NYC agency,2026-12-17T10:19:38Z,unresolved,0
 Hello Monday,creative agency,UNRESOLVED,UNKNOWN,NYC creative/interactive,2026-12-17T10:19:38Z,unresolved,0
 Higgsfield,generative video company,UNRESOLVED,UNKNOWN,generative video,2026-12-17T10:19:42Z,unresolved,0
@@ -503,7 +505,6 @@ Acceleration Partners,found by web search,https://job-boards.greenhouse.io/accel
 Acorn Health - Internal,found by web search,https://job-boards.greenhouse.io/internalacornhealth,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 Aegis Ai,found by web search,https://jobs.ashbyhq.com/aegis-ai,ashby,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 Aidigest,found by web search,https://jobs.ashbyhq.com/aidigest,ashby,its job board turned up in this run's search round,2026-12-17T10:14:04Z,ok,0
-Aime Leon Dore,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Alfred P. Sloan Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Alma Advisory Group,found by web search,https://apply.workable.com/almaadvisorygroup/,workable,its job board turned up in this run's search round,2026-12-17T10:15:17Z,ok,0
 Altuzarra,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
@@ -548,7 +549,7 @@ Byoma,found by web search,https://job-boards.greenhouse.io/byomausinc,greenhouse
 CAMP,creative_agency,https://job-boards.greenhouse.io/camp,greenhouse,NYC experiential production coordinator roles,2026-12-17T10:14:03Z,ok,0
 "CTC Campus - External, Not Advertised",found by web search,https://job-boards.greenhouse.io/ctccampusboard,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 Calleri Casting,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
-Calvin Klein,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Calvin Klein,fashion,https://careers.pvh.com/calvin-klein,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:15:19Z,ok,0
 Carnegie Corporation of New York,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Carnegie Hall,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:01Z,ok,0
 Cato Institute,research organisation,https://jobs.lever.co/standtogether,lever,produced 1 matching posting(s); best score 80; families: research_writing,2026-12-17T10:10:30Z,ok,0
@@ -564,7 +565,7 @@ Cinema Guild,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matc
 Ciridae,found by web search,https://jobs.ashbyhq.com/ciridae,ashby,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 City of New York,government,https://jobs.smartrecruiters.com/CityOfNewYork,smartrecruiters,"produced 4 matching posting(s); best score 73; families: research_writing,freedom_professional",2026-12-17T10:10:30Z,ok,0
 Claimsorted,found by web search,https://jobs.ashbyhq.com/claimsorted,ashby,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
-Coach,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Coach,fashion,https://careers.tapestry.com/,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:21:40Z,ok,0
 Code for America,nonprofit_tech,https://job-boards.greenhouse.io/codeforamerica,greenhouse,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-17T10:14:04Z,ok,0
 Cognition,found by web search,https://jobs.ashbyhq.com/cognition,ashby,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 Cohen Media Group,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
@@ -640,7 +641,7 @@ Hugging Face,found by web search,https://apply.workable.com/huggingface/,workabl
 Human Intelligence,found by web search,https://apply.workable.com/humanintelligence/,workable,its job board turned up in this run's search round,2026-12-17T10:15:24Z,ok,0
 HumanSignal,found by web search,https://job-boards.greenhouse.io/humansignal,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 Hush,found by web search,https://jobs.lever.co/hush,lever,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
-IMG Models,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
+IMG Models,talent_management,https://www.entertainmentcareers.net/c-img-models-jobs/,company_site,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-21T23:19:26Z,ok,0
 IPSY,found by web search,https://job-boards.greenhouse.io/personalizedbeautydiscoveryincdbaipsy,greenhouse,its job board turned up in this run's search round,2026-12-17T10:18:02Z,ok,0
 Icarus Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Idealistconsulting,found by web search,https://jobs.lever.co/idealistconsulting,lever,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
@@ -650,19 +651,19 @@ Innovations for Poverty Action,research_institute,UNRESOLVED,UNKNOWN,"peer of Re
 Internet Archive,nonprofit_tech,UNRESOLVED,UNKNOWN,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Ithaka S+R,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 J-PAL,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
-J.Crew,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
+J.Crew,fashion,https://www.jcrew.com/company/careers,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",never,ok,0
 JF Restaurants,found by web search,https://job-boards.greenhouse.io/jfrestaurants,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 "JOB DESCRIPTION 
  FOX News Media",mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:22:01Z,ok,0
 Janus Films,indie_film,UNRESOLVED,UNKNOWN,"peer of Mantis, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Jencap,found by web search,https://job-boards.greenhouse.io/jencapinc,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
-Jim Carnahan Casting,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
+Jim Carnahan Casting,talent_management,https://entertainmentcareers.net/c-jim-carnahan-casting-jobs,company_site,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-21T23:19:24Z,ok,0
 "Job Description 
  AMC Global Media",mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
 Journey,found by web search,https://job-boards.greenhouse.io/journey,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 K18 Hair,found by web search,https://job-boards.greenhouse.io/k18inc,greenhouse,its job board turned up in this run's search round,2026-12-17T10:18:01Z,ok,0
 Kaplan,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:01Z,ok,0
-Kate Spade,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Kate Spade,fashion,https://careers.tapestry.com/,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:21:40Z,ok,0
 Khaite,fashion,https://job-boards.greenhouse.io/khaite,greenhouse,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:15:33Z,ok,0
 Khan Academy,nonprofit_tech,https://job-boards.greenhouse.io/khanacademy,greenhouse,"peer of Wikimedia Foundation, one of the best-matching employers",2026-12-17T10:14:04Z,ok,0
 Kickstart Entertainment,entertainment_production,https://apply.workable.com/kickstart-entertainment/,workable,Production coordinator roles,2026-12-17T10:14:04Z,ok,0
@@ -679,15 +680,15 @@ Luxurypresence,found by web search,https://jobs.lever.co/luxurypresence,lever,it
 MDRC,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 MLB Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:22:01Z,ok,0
 Macmillan,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
-Madewell,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
+Madewell,fashion,https://www.jcrew.com/company/careers-about-madewell,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",never,ok,0
 Manifest Os,found by web search,https://jobs.ashbyhq.com/manifest-os,ashby,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
-Marc Jacobs,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Marc Jacobs,fashion,https://marcjacobs.applytojob.com/apply,jazzhr,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:17:20Z,ok,0
 Marketing Post,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
 Mathematica,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Maven Clinic,found by web search,https://job-boards.greenhouse.io/mavenclinic,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
 May Mobility,found by web search,https://job-boards.greenhouse.io/maymobility,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
-Michael Kors,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
-Milk Studios,creative_studio,UNRESOLVED,UNKNOWN,"peer of photo studios (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
+Michael Kors,fashion,https://www.michaelkors.com/careers.html,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:21:38Z,ok,0
+Milk Studios,creative_studio,https://www.entertainmentcareers.net/c-milk-studios-jobs/,company_site,"peer of photo studios (creative bridge), one of the best-matching employers",2026-12-21T23:19:28Z,ok,0
 Mind Friend,found by web search,https://apply.workable.com/mind-friend/,workable,its job board turned up in this run's search round,2026-12-17T10:15:26Z,ok,0
 Mirage,ai_media,https://jobs.ashbyhq.com/mirage,ashby,NYC AI short-form video company,2026-12-17T10:14:04Z,ok,0
 Mogli Technologies,saas,https://job-boards.greenhouse.io/mogli,greenhouse,Remote knowledge-management roles,2026-12-17T10:14:04Z,ok,0
@@ -710,7 +711,7 @@ One Management,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and modelin
 Onshore,found by web search,https://job-boards.greenhouse.io/onshore,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 Open Society Foundations,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Ophelia,found by web search,https://job-boards.greenhouse.io/ophelia,greenhouse,its job board turned up in this run's search round,2026-12-17T10:18:01Z,ok,0
-PVH,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+PVH,fashion,https://careers.pvh.com/calvin-klein,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:15:19Z,ok,0
 Paid Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
 Parsons,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
 Pathstone,found by web search,https://job-boards.greenhouse.io/pathstone,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
@@ -736,8 +737,7 @@ Public Agenda,research_institute,https://apply.workable.com/public-agenda/,worka
 Publicis Groupe,creative agency,https://jobs.smartrecruiters.com/PublicisGroupe,smartrecruiters,produced 2 matching posting(s); best score 61; families: physical_production,2026-12-17T10:12:18Z,ok,0
 Queens Public Library,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
 RLJE Films,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
-Rag & Bone,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
-Ralph Lauren,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Ralph Lauren,fashion,https://careers.ralphlauren.com/CareersCorporate/SearchJobsCorporate,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",never,ok,0
 Reformation,fashion,https://job-boards.greenhouse.io/reformation,greenhouse,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:10:27Z,ok,0
 Related Companies,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:01Z,ok,0
 Remote.com,discovered via posting,https://job-boards.greenhouse.io/remotecom,greenhouse,produced 1 matching posting(s); best score 71; families: freedom_professional,2026-12-17T10:12:18Z,ok,0
@@ -765,7 +765,7 @@ Siegel Family Endowment,foundation_research,https://job-boards.greenhouse.io/sie
 Silent Models,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
 Simon & Schuster,publisher,UNRESOLVED,UNKNOWN,"peer of Fuku / Semafor / Good Inside, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Simons Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
-Smashbox Studios,creative_studio,UNRESOLVED,UNKNOWN,"peer of photo studios (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
+Smashbox Studios,creative_studio,https://apply.workable.com/cocreativ/,workable,"peer of photo studios (creative bridge), one of the best-matching employers",2026-12-21T23:15:15Z,ok,0
 Social Media,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
 Soho House,steady_support,https://apply.workable.com/sohohouse/,workable,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:15:34Z,ok,0
 Solidcore,found by web search,https://jobs.lever.co/solidcore,lever,its job board turned up in this run's search round,2026-12-17T10:18:02Z,ok,0
@@ -785,7 +785,7 @@ Swank Motion Pictures,indie_film,https://apply.workable.com/swank-motion-picture
 Swifto,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:01Z,ok,0
 TPG Careers Page ,found by web search,https://job-boards.greenhouse.io/tpgcareers,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 TV News-Creative Services Productions,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
-Tapestry,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Tapestry,fashion,https://careers.tapestry.com/,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:23:19Z,ok,0
 Tara Rubin Casting,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and modeling (creative bridge), one of the best-matching employers",2026-12-17T10:22:00Z,ok,0
 Tecovas,found by web search,https://job-boards.greenhouse.io/tecovas,greenhouse,its job board turned up in this run's search round,2026-12-17T10:18:02Z,ok,0
 Television Post,mentioned in posting,UNRESOLVED,UNKNOWN,named in a high-scoring job description,2026-12-17T10:20:54Z,ok,0
@@ -803,7 +803,7 @@ The Society Management,talent_management,UNRESOLVED,UNKNOWN,"peer of casting and
 The Spectator,found by web search,https://apply.workable.com/the-spectator/,workable,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 Thefp,found by web search,https://jobs.lever.co/thefp,lever,its job board turned up in this run's search round,2026-12-17T10:15:17Z,ok,0
 Theinformationlab,found by web search,https://jobs.lever.co/theinformationlab,lever,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0
-Theory,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Theory,fashion,https://www.theory.com/careers,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",never,ok,0
 Tipping Point Community,found by web search,https://job-boards.greenhouse.io/tippingpointcommunity,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 Tory Burch,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
 Town,found by web search,https://jobs.ashbyhq.com/town,ashby,its job board turned up in this run's search round,2026-12-17T10:15:34Z,ok,0
@@ -826,7 +826,7 @@ Vivvi Early Learning,found by web search,https://job-boards.greenhouse.io/vivvi,
 Wabi,discovered via posting,https://jobs.ashbyhq.com/wabi,ashby,produced 1 matching posting(s); best score 61; families: ai_creative_production,2026-12-17T10:14:03Z,ok,0
 Wag,steady_support,UNRESOLVED,UNKNOWN,"peer of steady support (time & energy), one of the best-matching employers",2026-12-17T10:22:01Z,ok,0
 Wallace Foundation,research_institute,UNRESOLVED,UNKNOWN,"peer of Research Foundation CUNY, one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
-Warby Parker,fashion,UNRESOLVED,UNKNOWN,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-17T10:20:54Z,ok,0
+Warby Parker,fashion,https://www.warbyparker.com/jobs,company_site,"peer of fashion studios (creative bridge), one of the best-matching employers",2026-12-21T23:21:34Z,ok,0
 Warp,found by web search,https://job-boards.greenhouse.io/warp,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:17Z,ok,0
 Weedmaps,found by web search,https://job-boards.greenhouse.io/weedmaps77,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:32Z,ok,0
 WellSaid,found by web search,https://job-boards.greenhouse.io/wellsaidlabs,greenhouse,its job board turned up in this run's search round,2026-12-17T10:15:33Z,ok,0

@@ -1,0 +1,153 @@
+"""Find and track company careers websites, so each run reaches new employers' own sites.
+
+Employers whose jobs are on no public job board (Greenhouse, Lever, ...) are read
+from their own careers page instead. This environment can only reach a website
+once the person running it approves that site, so each run:
+
+  1. plan     list employers whose careers site has not been looked up yet, as
+              web searches for Claude to run ("<employer> careers jobs");
+  2. add      record what the searches found: a job-board link becomes that
+              employer's board at once; any other careers page is stored and its
+              site queued as needing access; "none found" is recorded too;
+  3. pending  print the queued sites, to request access for in one batch;
+  4. check    after approval, read each site's robots.txt: readable sites are
+              crawled from then on; a CAPTCHA or anti-bot wall, or a robots.txt
+              that forbids the careers page, is recorded and never retried.
+
+Usage:
+  python tools/career_sites.py plan [-n 40]
+  python tools/career_sites.py add found.json     # [{"employer": ..., "url": ... | null, "note": ...}]
+  python tools/career_sites.py pending [--mark-requested]
+  python tools/career_sites.py check
+  python tools/career_sites.py status
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from jobhunt.ats import BY_NAME, detect_ats     # noqa: E402
+from jobhunt.db import connect, now             # noqa: E402
+from jobhunt.fetch import Fetcher               # noqa: E402
+
+
+# Boards whose hosts this environment already allows for every employer.
+OPEN_PROVIDERS = {"greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters"}
+
+
+def plan(conn, n: int) -> list[dict]:
+    rows = conn.execute(
+        "SELECT name FROM employers WHERE COALESCE(ats_provider,'') IN ('', 'company_site') "
+        "AND COALESCE(careers_url,'') = '' AND careers_lookup_at IS NULL "
+        "ORDER BY priority DESC, rowid DESC LIMIT ?", (n,)).fetchall()
+    return [{"employer": r["name"], "query": f"{r['name']} careers jobs"} for r in rows]
+
+
+def probe(host: str, url: str, f: Fetcher) -> tuple[str, str]:
+    """Can this machine read the site, under its own rules?"""
+    r = f.get(f"https://{host}/robots.txt", retries=0)
+    if r.reason.startswith("network: ProxyError") or "refused by network policy" in r.reason:
+        return "needs_access", "this environment does not allow the site yet"
+    if "anti-bot" in r.reason or r.status in (403, 429):
+        return "blocked_captcha", r.reason or f"HTTP {r.status}"
+    if not f.allowed(url):
+        return "robots_disallowed", "robots.txt forbids the careers page"
+    page = f.get(url, retries=0)
+    if "anti-bot" in page.reason or page.status in (401, 403, 429):
+        return "blocked_captcha", page.reason or f"HTTP {page.status}"
+    if not page.ok:
+        return "unreachable", page.reason or f"HTTP {page.status}"
+    return "readable", "robots.txt allows it and the page loads"
+
+
+def add(conn, items: list[dict], f: Fetcher) -> dict:
+    counts = {"board": 0, "site": 0, "none": 0, "unknown_employer": 0}
+    for it in items:
+        emp = conn.execute("SELECT * FROM employers WHERE name=?", (it["employer"],)).fetchone()
+        if not emp:
+            counts["unknown_employer"] += 1
+            continue
+        url = (it.get("url") or "").strip()
+        conn.execute("UPDATE employers SET careers_lookup_at=? WHERE employer_id=?", (now(), emp["employer_id"]))
+        if not url:
+            note = it.get("note") or "no careers site found by search"
+            conn.execute("UPDATE employers SET notes=TRIM(COALESCE(notes,'') || ' ' || ?) WHERE employer_id=?",
+                         (f"[careers lookup {now()[:10]}: {note}]", emp["employer_id"]))
+            counts["none"] += 1
+            continue
+        provider, slug = detect_ats(url)
+        if provider in BY_NAME and slug:
+            board = BY_NAME[provider].board_url(slug)
+            conn.execute("UPDATE employers SET ats_provider=?, ats_slug=?, ats_url=?, last_checked=NULL "
+                         "WHERE employer_id=?", (provider, slug, board, emp["employer_id"]))
+            counts["board"] += 1
+            if provider in OPEN_PROVIDERS:
+                continue
+            # A board on its own subdomain (JazzHR, Workday tenants): its host needs access too.
+            url = board
+        else:
+            conn.execute("UPDATE employers SET careers_url=?, ats_provider='', ats_slug='', last_checked=NULL "
+                         "WHERE employer_id=?", (url, emp["employer_id"]))
+            counts["site"] += 1
+        host = urlparse(url).netloc.lower()
+        status, note = probe(host, url, f)
+        known = conn.execute("SELECT employer FROM career_sites WHERE host=?", (host,)).fetchone()
+        employers = ", ".join(sorted({*(known["employer"].split(", ") if known else []), emp["name"]}))
+        conn.execute("INSERT INTO career_sites (host, employer, url, status, found_at, checked_at, note) "
+                     "VALUES (?,?,?,?,?,?,?) ON CONFLICT(host) DO UPDATE SET employer=excluded.employer, "
+                     "url=excluded.url, status=excluded.status, checked_at=excluded.checked_at, note=excluded.note",
+                     (host, employers, url, status, now(), now(), note))
+    conn.commit()
+    return counts
+
+
+def check(conn, f: Fetcher) -> dict:
+    out: dict[str, int] = {}
+    for r in conn.execute("SELECT * FROM career_sites WHERE status IN ('needs_access','unreachable')").fetchall():
+        status, note = probe(r["host"], r["url"], f)
+        conn.execute("UPDATE career_sites SET status=?, note=?, checked_at=? WHERE host=?",
+                     (status, note, now(), r["host"]))
+        out[status] = out.get(status, 0) + 1
+    conn.commit()
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("plan"); p.add_argument("-n", type=int, default=40)
+    a = sub.add_parser("add"); a.add_argument("file")
+    q = sub.add_parser("pending"); q.add_argument("--mark-requested", action="store_true")
+    sub.add_parser("check")
+    sub.add_parser("status")
+    args = ap.parse_args()
+    conn = connect()
+    f = Fetcher(default_retries=0)
+    if args.cmd == "plan":
+        for item in plan(conn, args.n):
+            print(json.dumps(item))
+    elif args.cmd == "add":
+        print(add(conn, json.load(open(args.file)), f))
+    elif args.cmd == "pending":
+        rows = conn.execute("SELECT host, employer FROM career_sites WHERE status='needs_access' ORDER BY host").fetchall()
+        for r in rows:
+            print(f"{r['host']}\t{r['employer']}")
+        if args.mark_requested:
+            conn.execute("UPDATE career_sites SET requested_at=? WHERE status='needs_access'", (now(),))
+            conn.commit()
+    elif args.cmd == "check":
+        print(check(conn, f))
+    elif args.cmd == "status":
+        for r in conn.execute("SELECT status, COUNT(*) c FROM career_sites GROUP BY status ORDER BY c DESC"):
+            print(f"{r['status']}: {r['c']}")
+
+
+if __name__ == "__main__":
+    main()

@@ -8,6 +8,7 @@ recorded as an inaccessible source and the crawl moves on.
 from __future__ import annotations
 
 import hashlib
+import re
 import random
 import time
 import urllib.robotparser as robotparser
@@ -24,6 +25,13 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 CACHE_DIR = Path(__file__).resolve().parents[1] / "data" / "cache"
 MIN_DELAY = 1.5           # seconds between requests to the same host
 BLOCK_STATUSES = {401, 402, 403, 407, 429}
+CHALLENGE = re.compile(r"Attention Required! \| Cloudflare|cf-challenge|cf_chl_|<title>Just a moment\.\.\.</title>|"
+                       r"g-recaptcha|h-captcha|px-captcha|Access to this page has been denied", re.I)
+
+
+def _policy_refusal(exc: Exception) -> bool:
+    """The proxy said no to this host (HTTP 403 on the tunnel), as opposed to a connection blip."""
+    return bool(re.search(r"\b403\b|Forbidden", str(exc)))
 
 
 @dataclass
@@ -74,9 +82,10 @@ class Fetcher:
                 rp.parse(r.text.splitlines())
             else:
                 rp = None                      # no robots.txt => allowed
-        except requests.exceptions.ProxyError:
-            self._refused.add(host)
-            self.host_status[host] = "blocked_network"
+        except requests.exceptions.ProxyError as exc:
+            if _policy_refusal(exc):
+                self._refused.add(host)
+                self.host_status[host] = "blocked_network"
             rp = None
         except requests.RequestException:
             rp = None
@@ -122,13 +131,18 @@ class Fetcher:
             return Response(url, 200, cache_file.read_text(errors="ignore"), True, "cache")
 
         backoff = 2.0
-        for attempt in range(retries + 1):
+        for attempt in range(max(retries, 1) + 1):
             self._throttle(host)
             try:
                 r = self.session.get(url, timeout=self.timeout, allow_redirects=True)
             except requests.exceptions.ProxyError as exc:
-                # The egress proxy refused this host: a policy decision, not a
-                # transient fault. Retrying it is pointless and impolite.
+                # The egress proxy refused this host (403): a policy decision, not
+                # a transient fault, so it is not retried. Any other proxy error
+                # ("Unable to connect to proxy") is a blip: try once more.
+                if not _policy_refusal(exc) and attempt < max(retries, 1):
+                    time.sleep(backoff)
+                    backoff *= 2
+                    continue
                 self._refused.add(host)
                 self.host_status[host] = "blocked_network"
                 return Response(url, 0, "", False, f"network: ProxyError: {exc}")
@@ -150,6 +164,12 @@ class Fetcher:
                 continue
 
             ok = r.status_code == 200
+            if ok and CHALLENGE.search(r.text[:6000]):
+                # An anti-bot challenge (Cloudflare, CAPTCHA) served as a page:
+                # recorded as a block and never solved or retried.
+                self._refused.add(host)
+                self.host_status[host] = "blocked_captcha"
+                return Response(url, r.status_code, "", False, "blocked: anti-bot challenge page; not retried", r.url)
             if ok and self.cache:
                 try:
                     cache_file.write_text(r.text)

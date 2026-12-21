@@ -1,8 +1,8 @@
 # Apply now
 
-Generated 2026-12-21T23:06:18Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
+Generated 2026-12-21T23:24:18Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
 
-**55** LIVE_CONFIRMED, **0** LIKELY_LIVE and **5** unverified postings below.
+**54** LIVE_CONFIRMED, **0** LIKELY_LIVE and **6** unverified postings below.
 
 
 ## Primary list — verified live
@@ -763,22 +763,8 @@ Generated 2026-12-21T23:06:18Z. Ranked by fit with the candidate's acting-first 
 - **Direct application:** https://job-boards.greenhouse.io/aclu/jobs/8782750002
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:09:47Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
-### Social Audience Producer — Grist
 
-- **Score:** 72.9/100 (APPLY - GOOD FIT)
-- **Compensation:** $80,000 - $90,000
-- **Location:** US Remote Only
-- **Work arrangement:** Remote
-- **Estimated workload:** 36-40 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** research writing; acting-compat 26/30; workload 14/20; ~36-40 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** quota/commission-driven
-- **Experience fit:** required: 3 years of experience; candidate accessibility: **plausible**
-- **Acting compatibility:** 25.9/30 — remote, ~36-40 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/grist/jobs/5291365007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:09:47Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
-
-## Could not be verified (5)
+## Could not be verified (6)
 
 Scored normally, but the verifier could not settle whether these are open: the board refused this machine (Workday answers 429, some hosts are outside the allowed network), or the page loaded without recognisable posting content. Open the link before spending time on an application. See `search_log.md` → Sources for which hosts were unreachable.
 
@@ -823,6 +809,20 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Acting compatibility:** 26.5/30 — remote, ~38-42 h/wk
 - **Direct application:** https://mark43.com/list-job/8303515?gh_jid=8303515
 - **Verified live:** UNCERTAIN at 2026-12-21T14:10:56Z — host refused by network policy; not retried
+
+### UAT Coordinator — Aime Leon Dore
+
+- **Score:** 75.2/100 (APPLY - GOOD FIT)
+- **Compensation:** $60,000 - $66,000
+- **Location:** HQ - New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1-2 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
+- **Direct application:** https://www.aimeleondore.com/pages/careers?gh_jid=6209903004
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Recruitment Specialist — Research Foundation CUNY
 

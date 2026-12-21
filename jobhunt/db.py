@@ -136,9 +136,15 @@ def connect(path: Path | str = DB_PATH) -> sqlite3.Connection:
     conn.executescript(SCHEMA)
     # Columns added after the first release: add them to older databases.
     cols = {r[1] for r in conn.execute("PRAGMA table_info(employers)")}
-    for col, decl in (("empty_crawls", "INTEGER DEFAULT 0"), ("last_crawled", "TEXT")):
+    for col, decl in (("empty_crawls", "INTEGER DEFAULT 0"), ("last_crawled", "TEXT"),
+                      ("careers_lookup_at", "TEXT")):
         if col not in cols:
             conn.execute(f"ALTER TABLE employers ADD COLUMN {col} {decl}")
+    # Company careers sites found for employers, and whether this machine may read them.
+    conn.execute("""CREATE TABLE IF NOT EXISTS career_sites (
+        host TEXT PRIMARY KEY, employer TEXT, url TEXT,
+        status TEXT,              -- needs_access | readable | blocked_captcha | robots_disallowed | unreachable
+        found_at TEXT, requested_at TEXT, checked_at TEXT, note TEXT)""")
     conn.commit()
     return conn
 

@@ -191,9 +191,17 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
     if not r.ok:
         return []
     out, seen = [], set()
+    # An employer's page on an industry job board (EntertainmentCareers.net
+    # "c-<company>-jobs"): only that company's postings count, never the
+    # board's featured jobs from other companies shown beside them.
+    own = re.search(r"entertainmentcareers\.net/c-([a-z0-9-]+?)-jobs", r.url, re.I)
+    if own and re.search(r"Showing 0\S*0 of 0", r.text):
+        return []
     for href in links(r.text, r.url):
         p = urlparse(href)
         if not JOB_URL_RE.search(p.path):
+            continue
+        if own and not p.path.lstrip("/").lower().startswith(own.group(1).lower()):
             continue
         if href in seen or p.path.rstrip("/") in {"/jobs", "/careers"}:
             continue

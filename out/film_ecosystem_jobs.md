@@ -1,6 +1,6 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-21T23:06:18Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-21T23:24:18Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 

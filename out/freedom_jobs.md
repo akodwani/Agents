@@ -1,6 +1,6 @@
 # Freedom jobs
 
-Generated 2026-12-21T23:06:18Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
+Generated 2026-12-21T23:24:18Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
 
 > A $60K remote 30-35h research job outranks a $55K film job at 55h. That is the intended behaviour of the model, not a bug.
 
@@ -647,6 +647,20 @@ Generated 2026-12-21T23:06:18Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 28.5/30 — remote, ~35-38 h/wk
 - **Direct application:** https://jobs.lever.co/aisle_and_abroad/f47f000a-4609-49f0-81dd-5118faf512f8/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:08:06Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### UAT Coordinator — Aime Leon Dore
+
+- **Score:** 75.2/100 (APPLY - GOOD FIT)
+- **Compensation:** $60,000 - $66,000
+- **Location:** HQ - New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1-2 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
+- **Direct application:** https://www.aimeleondore.com/pages/careers?gh_jid=6209903004
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Program Delivery Coordinator (Contract) — Wikimedia Foundation
 
@@ -2537,6 +2551,20 @@ Generated 2026-12-21T23:06:18Z. Less film-relevant, but unusually strong on the 
 - **Acting compatibility:** 30.0/30 — remote, ~16-24 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/inspiraeducation/jobs/5468217008
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:21:46Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Analyst, Benefits & Total Rewards — Rag & Bone
+
+- **Score:** 62.0/100 (STRETCH)
+- **Compensation:** $60,000 - $70,000
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 35-38 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** steady support; acting-compat 22/30; workload 17/20; ~35-38 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~35-38 h/wk
+- **Direct application:** https://ragbone.applytojob.com/apply/y4ZHByI3jO/Analyst-Benefits-Total-Rewards
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Administrative Coordinator — Research Foundation CUNY
 

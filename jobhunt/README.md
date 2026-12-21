@@ -121,6 +121,22 @@ the employer list grows, and `--recrawl` doesn't wake dormant boards early.
 A typical run: `seed`, search round, `run -i 8 -n 80` (add `--recrawl` to re-list boards
 checked in the last 3 days), then `enrich`, `rescore`, `verify`, `report`.
 
+**Company careers websites** (every run, after the search round). Employers with no public job
+board are read from their own careers site, which this environment can only reach once it is
+approved:
+
+```
+python tools/career_sites.py plan -n 40          # employers not yet looked up -> web searches
+python tools/career_sites.py add found.json      # record what the searches found
+python tools/career_sites.py pending             # sites to request access for, in one batch
+python tools/career_sites.py check               # after approval: robots.txt and CAPTCHA check
+```
+
+A careers link on Greenhouse, Lever, Ashby or Workable becomes the employer's board at once.
+Any other site is queued; after approval it is crawled only if robots.txt allows the careers page
+and it shows no CAPTCHA or anti-bot wall. Blocked sites are recorded and never retried.
+The table appears in `out/search_log.md` under "Company careers websites".
+
 ## Politeness and access
 
 Only publicly accessible pages are requested. `fetch.py` honours robots.txt,

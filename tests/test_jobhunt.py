@@ -509,3 +509,30 @@ class TestBoardLeads:
     def test_blocking_boards_never_verified(self):
         from jobhunt.loop import BLOCKING_BOARDS
         assert {"backstage", "mandy"} <= BLOCKING_BOARDS
+
+
+class TestCareerSites:
+    def test_challenge_page_is_a_block(self):
+        from jobhunt.fetch import CHALLENGE, _policy_refusal
+        assert CHALLENGE.search("<title>Attention Required! | Cloudflare</title>")
+        assert CHALLENGE.search("<title>Just a moment...</title>")
+        assert not CHALLENGE.search("<title>Careers at Example</title>")
+        assert _policy_refusal(Exception("Tunnel connection failed: 403 Forbidden"))
+        assert not _policy_refusal(Exception("Unable to connect to proxy"))
+
+    def test_industry_board_page_keeps_only_the_employers_postings(self, monkeypatch):
+        from jobhunt import discover
+        from jobhunt.fetch import Response
+        html = ('Showing 1&ndash;1 of 1 Grant Wilfley Casting jobs '
+                '<a href="/grant-wilfley-casting-inc/casting-assistant/job/534343/">a</a>'
+                '<a href="/the-medina-company/executive-assistant/job/538235/">featured</a>')
+        class F:
+            def get(self, url, **kw):
+                return Response(url, 200, html, True, "", url)
+        out = discover.scrape_careers_page("https://www.entertainmentcareers.net/c-grant-wilfley-casting-jobs/", F())
+        assert [o["url"].split("/")[3] for o in out] == ["grant-wilfley-casting-inc"]
+        empty = html.replace("Showing 1&ndash;1 of 1", "Showing 0&ndash;0 of 0")
+        class G(F):
+            def get(self, url, **kw):
+                return Response(url, 200, empty, True, "", url)
+        assert discover.scrape_careers_page("https://www.entertainmentcareers.net/c-grant-wilfley-casting-jobs/", G()) == []

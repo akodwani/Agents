@@ -214,6 +214,24 @@ def search_log_md(conn: sqlite3.Connection, path: Path | None = None, preamble: 
     if preamble:
         lines.append(preamble + "\n")
 
+    # Company careers websites: which ones this machine may read, and why not.
+    if conn.execute("SELECT name FROM sqlite_master WHERE name='career_sites'").fetchone():
+        sites = conn.execute("SELECT * FROM career_sites ORDER BY status, host").fetchall()
+        if sites:
+            label = {"readable": "Readable (crawled)", "needs_access": "Waiting for access approval",
+                     "blocked_captcha": "Blocks automated readers (not retried)",
+                     "robots_disallowed": "robots.txt forbids the careers page", "unreachable": "Unreachable"}
+            lines.append("## Company careers websites\n")
+            lines.append("Found by searching for each new employer's careers page (`tools/career_sites.py`). "
+                         "A site is read only after access is approved and only where robots.txt allows it.\n")
+            lines.append("| Site | Employer(s) | Status | Note |\n|---|---|---|---|")
+            for r in sites:
+                lines.append(f"| {r['host']} | {r['employer']} | {label.get(r['status'], r['status'])} | {r['note'] or ''} |")
+            looked = conn.execute("SELECT COUNT(*) c FROM employers WHERE careers_lookup_at IS NOT NULL").fetchone()["c"]
+            left = conn.execute("SELECT COUNT(*) c FROM employers WHERE COALESCE(ats_provider,'') IN ('','company_site') "
+                                "AND COALESCE(careers_url,'')='' AND careers_lookup_at IS NULL").fetchone()["c"]
+            lines.append(f"\nEmployers looked up so far: **{looked}**; still to look up: **{left}**.\n")
+
     iters = conn.execute("SELECT * FROM iterations ORDER BY iteration").fetchall()
     lines.append("## Iterations\n")
     if not iters:

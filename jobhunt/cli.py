@@ -57,6 +57,11 @@ def main(argv: list[str] | None = None) -> int:
             conn.execute("UPDATE employers SET last_checked=NULL")
             conn.commit()
         run(max_iterations=a.iterations, employer_budget=a.employers)
+        # What the next careers-site round has to do (see tools/career_sites.py).
+        todo = conn.execute("SELECT COUNT(*) FROM employers WHERE COALESCE(ats_provider,'') IN ('','company_site') "
+                            "AND COALESCE(careers_url,'')='' AND careers_lookup_at IS NULL").fetchone()[0]
+        waiting = conn.execute("SELECT COUNT(*) FROM career_sites WHERE status='needs_access'").fetchone()[0]
+        print(f"careers sites: {todo} employers still to look up; {waiting} sites waiting for access approval")
     elif a.cmd == "ingest":
         print(ingest_file(a.file, conn))
     elif a.cmd == "verify":

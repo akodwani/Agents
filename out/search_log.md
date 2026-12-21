@@ -1,6 +1,6 @@
 # Search log
 
-Generated 2026-12-21T23:06:18Z.
+Generated 2026-12-21T23:24:18Z.
 
 ## Run conditions — read this first
 
@@ -25,6 +25,29 @@ Verification is authoritative where the ATS exposes the posting: a job counts as
 employer's own board API still lists it *and* its page loads without closure language.
 
 **Backstage and Mandy (checked 2026-12-21):** both sites answer every automated request, even for robots.txt, with a Cloudflare CAPTCHA page. They are recorded as inaccessible to the crawler, which never requests them. Their postings come in only through search-engine results (`search_plan.py --boards`) as leads held at Research only, with title and any pay or place taken from the search result, marked unchecked.
+
+## Company careers websites
+
+Found by searching for each new employer's careers page (`tools/career_sites.py`). A site is read only after access is approved and only where robots.txt allows it.
+
+| Site | Employer(s) | Status | Note |
+|---|---|---|---|
+| careers.ralphlauren.com | Ralph Lauren | Blocks automated readers (not retried) | answers with a holding page (HTTP 202), likely a bot check; not retried |
+| www.jcrew.com | J.Crew, Madewell | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
+| www.michaelkors.com | Michael Kors | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
+| www.theory.com | Theory | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
+| www.warbyparker.com | Warby Parker | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
+| careers.pvh.com | Calvin Klein, PVH | Readable (crawled) | careers site is built in JavaScript (Phenom); the crawler cannot list its jobs from the page yet |
+| careers.tapestry.com | Coach, Kate Spade, Tapestry | Readable (crawled) | readable, but the job list is built in JavaScript (SuccessFactors); the crawler cannot list jobs from the page yet |
+| entertainmentcareers.net | Jim Carnahan Casting | Readable (crawled) | robots.txt allows it and the page loads |
+| marcjacobs.applytojob.com | Marc Jacobs | Readable (crawled) | robots.txt allows it and the page loads |
+| ragbone.applytojob.com | Rag & Bone | Readable (crawled) | robots.txt allows it and the page loads |
+| www.aimeleondore.com | Aime Leon Dore | Readable (crawled) | robots.txt allows it and the page loads |
+| www.capriholdings.com | Michael Kors | Readable (crawled) | links on to Michael Kors and Jimmy Choo careers pages |
+| www.entertainmentcareers.net | Grant Wilfley Casting, IMG Models, Milk Studios | Readable (crawled) | robots.txt allows it and the page loads |
+| www.tapestry.com | Coach, Kate Spade, Tapestry | Readable (crawled) | robots.txt allows it and the page loads |
+
+Employers looked up so far: **44**; still to look up: **321**.
 
 ## Iterations
 
@@ -1857,20 +1880,20 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 ## Employer coverage
 
 - employers in database: **839**
-- employers whose current openings were actually reached: **645**
+- employers whose current openings were actually reached: **646**
 - status `not_checked`: 2
-- status `ok`: 645
-- status `unresolved`: 192
+- status `ok`: 646
+- status `unresolved`: 191
 
 ## Job funnel
 
 - DEAD: 93
 - LIKELY_LIVE: 3
 - LIVE_CONFIRMED: 715
-- UNCERTAIN: 195
+- UNCERTAIN: 200
 - tier REJECT: 507
-- tier RESEARCH_ONLY: 181
-- tier STRETCH: 121
-- tier APPLY_GOOD_FIT: 114
+- tier RESEARCH_ONLY: 182
+- tier STRETCH: 124
+- tier APPLY_GOOD_FIT: 115
 - tier PART_TIME: 42
 - tier APPLY_NOW: 41
