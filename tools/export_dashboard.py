@@ -53,6 +53,28 @@ def _write(name: str, rows: list[dict]) -> Path:
     return p
 
 
+LISTING_CHARS = 4000
+
+
+def _listing_text(r) -> str:
+    """The posting's own text, readable: tags stripped, blank lines collapsed,
+    cut at LISTING_CHARS (the full listing is one click away)."""
+    from html import unescape
+    from jobhunt.extract import html_to_text
+    parts = [r["description"], r["responsibilities"], r["qualifications"]]
+    text = "\n".join(html_to_text(unescape(x or "")) for x in parts if x)
+    text = "\n".join(line.strip() for line in text.splitlines() if line.strip())
+    # A company's own page carries its menus first: start at the job's title.
+    if (r["ats_provider"] or "") == "company_site" and r["title"]:
+        i = text.lower().find(r["title"].lower())
+        if i > 0:
+            text = text[i:]
+    if len(text) > LISTING_CHARS:
+        cut = text.rfind(" ", 0, LISTING_CHARS)
+        text = text[:cut if cut > 0 else LISTING_CHARS].rstrip() + " …"
+    return text
+
+
 def main() -> None:
     conn = sqlite3.connect(ROOT / "data" / "jobs.db"); conn.row_factory = sqlite3.Row
     jobs = []
@@ -64,6 +86,7 @@ def main() -> None:
                                       HoursEstimate(lo, hi, r["hours_confidence"] or "", []),
                                       r["salary_text"] or "")
         url = r["application_url"] or r["official_job_url"] or ""
+        listing_url = r["official_job_url"] or r["application_url"] or ""
         why = ""
         if r["verification_status"] == "DEAD":
             why = "Closed: " + (r["verification_evidence"] or "")[:90]
@@ -90,6 +113,8 @@ def main() -> None:
             "red_flags": "; ".join(json.loads(r["red_flags"] or "[]")),
             "why_excluded": why,
             "url": url if url.startswith(("https://", "http://")) else "",
+            "listing_url": listing_url if listing_url.startswith(("https://", "http://")) else "",
+            "listing": _listing_text(r) if r["tier"] != "REJECT" else "",
             "date_posted": r["date_posted"],
             "verified_at": r["verification_timestamp"],
             "first_seen": r["first_seen"],
