@@ -1,6 +1,6 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-17T10:27:28Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-21T14:07:07Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
@@ -350,7 +350,7 @@ Generated 2026-12-17T10:27:28Z. Development, production planning, physical produ
 - **Experience fit:** required: 1+ year of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:41:09Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:27Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Casting & Media Assistant — McCorkle Casting
 
