@@ -1,6 +1,6 @@
 # Apply now
 
-Generated 2026-12-21T14:07:07Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
+Generated 2026-12-21T14:20:15Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
 
 **55** LIVE_CONFIRMED, **0** LIKELY_LIVE and **5** unverified postings below.
 
@@ -794,7 +794,7 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/C2C-Internship-Coordinator_JR5226
-- **Verified live:** UNCERTAIN at 2026-12-21T14:03:20Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-21T14:10:50Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Executive and Strategy Coordinator — Staten Island Museum
 
@@ -808,7 +808,7 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~35 h/wk
 - **Direct application:** https://www.idealist.org/en/nonprofit-job/3adb538577b04e0a9a7b8a4ccee32777-executive-and-strategy-coordinator-staten-island-museum-staten-island
-- **Verified live:** UNCERTAIN at 2026-12-17T10:24:27Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-21T14:10:56Z — host refused by network policy; not retried
 
 ### Software Support Analyst I — Mark43
 
@@ -822,7 +822,7 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: 2 years of professional experience; candidate accessibility: **strong**
 - **Acting compatibility:** 26.5/30 — remote, ~38-42 h/wk
 - **Direct application:** https://mark43.com/list-job/8303515?gh_jid=8303515
-- **Verified live:** UNCERTAIN at 2026-12-17T10:24:28Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at 2026-12-21T14:10:56Z — host refused by network policy; not retried
 
 ### Recruitment Specialist — Research Foundation CUNY
 
@@ -836,7 +836,7 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.7/30 — onsite, ~32-34 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/Recruitment-Specialist_JR3525
-- **Verified live:** UNCERTAIN at 2026-12-17T10:24:40Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-21T14:10:56Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Platform and Content Operations Associate — PBS
 
@@ -850,10 +850,10 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://vhr-pbs.wd115.myworkdayjobs.com/en-US/PBSCareers/job/Platform-and-Content-Operations-Associate_JR1000311
-- **Verified live:** UNCERTAIN at 2026-12-17T10:24:48Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-21T14:11:01Z — rendered with headless browser; page loaded but posting content not recognised
 
 
-## Part-time options, listed separately (33)
+## Part-time options, listed separately (40)
 
 Good fits on schedule and subject, but at their stated hours they are unlikely to clear the $45K floor on their own (a part-time annual range is read as pro-rated, the conservative assumption). Two dependable part-time roles that fit together can make one day job; or the employer may confirm the pay is not pro-rated.
 
@@ -1235,6 +1235,20 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Direct application:** https://jobs.lever.co/slate/3d68c914-13bf-4472-b137-676521cc1419/apply
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:23:13Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
+### Hiring and Recruitment Specialist — Nory Co
+
+- **Score:** 60.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $15,600 - $28,860
+- **Location:** New York, NY
+- **Work arrangement:** Remote
+- **Estimated workload:** 10-20 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 30/30; workload 20/20; ~10-20 h/wk (KNOWN); accessibility: plausible; positive signals: flexible schedule, fully remote
+- **Main concern:** employer identity unconfirmed: board matched by a single-word company name - check this is the right company
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~10-20 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/nory-co/47288675-28c5-4817-bb60-47108c118dac/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:12:46Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-07; title present on page; employer present on page
+
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 
 - **Score:** 59.4/100 (PART-TIME (below income floor on its own))
@@ -1249,6 +1263,34 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Freelance-Production-Assistant--The-Big-Weekend-Show_R50034293
 - **Verified live:** LIKELY_LIVE at 2026-12-17T07:44:15Z — Workday CXS API lists the posting; posting page itself could not be loaded
 
+### Operations Coordinator — Hearst
+
+- **Score:** 59.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $31,200
+- **Location:** New York, NY, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 28/30; workload 20/20; ~20 h/wk (KNOWN); accessibility: plausible; positive signals: defined hybrid days
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4508818009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:13:15Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Career Assistant — SEO (Sponsors for Educational Opportunity)
+
+- **Score:** 58.9/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $25,714 - $27,950
+- **Location:** New York, New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 16-27 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 25/30; workload 16/20; ~16-27 h/wk (LIKELY); accessibility: strong
+- **Main concern:** weekend work; 'fast-paced'
+- **Experience fit:** required: 1-2 years of professional experience; candidate accessibility: **strong**
+- **Acting compatibility:** 25.4/30 — hybrid, ~16-27 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/sponsorsforeducationalopportunity/jobs/8427199002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:13:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Part-time Strategic Project Specialist — Research Foundation CUNY
 
 - **Score:** 58.5/100 (PART-TIME (below income floor on its own))
@@ -1262,6 +1304,20 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Part-time-Strategic-Project-Specialist_JR2206
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:35Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-28; title present on page; employer present on page
+
+### Math Teaching Assistant — Think Academy US
+
+- **Score:** 58.2/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $39,000
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 20-30 h/wk — confidence **KNOWN**; drain estimate: high
+- **Why this fits:** freedom professional; acting-compat 29/30; workload 16/20; ~20-30 h/wk (KNOWN); accessibility: plausible; positive signals: explicit 30-35h week
+- **Main concern:** weekend work; quota/commission-driven
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 29.1/30 — remote, ~20-30 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/thinkacademyus/jobs/6975528003
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:13:28Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Assistant Paramedic Program Coordinator — Research Foundation CUNY
 
@@ -1291,6 +1347,20 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Administrative-Assistant_JR471
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:49Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-04; title present on page; employer present on page
 
+### HR Talent and Operations Associate — Transition Management Corporation
+
+- **Score:** 57.5/100 (PART-TIME (below income floor on its own))
+- **Compensation:** UNKNOWN
+- **Location:** 55 Hudson Yards, New York, NY 10001; 1776 Broadway Ste 2001, New York, NY 10019
+- **Work arrangement:** On-site
+- **Estimated workload:** 28-30 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** steady support; acting-compat 24/30; workload 20/20; ~28-30 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~28-30 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/transitionmanagementcorporation/jobs/4534665009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:13:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
 ### Fitness Center Attendant — Research Foundation CUNY
 
 - **Score:** 57.5/100 (PART-TIME (below income floor on its own))
@@ -1318,3 +1388,31 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Acting compatibility:** 23.5/30 — onsite, ~15 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Office-Assistant_JR5116
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:24:07Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-11; title present on page; employer present on page
+
+### Studio Assistant (Manhattan, NYC) — Nory Co
+
+- **Score:** 57.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $19,890
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 20-25 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 20/20; ~20-25 h/wk (KNOWN); accessibility: plausible; positive signals: flexible schedule
+- **Main concern:** employer identity unconfirmed: board matched by a single-word company name - check this is the right company
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~20-25 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/nory-co/b9d68ae9-86a5-4e7c-b372-11b5a3e527cb/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:13:47Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-07; title present on page; employer present on page
+
+### Activity Specialist — Harlem Children's Zone
+
+- **Score:** 55.5/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $26,000 - $31,200
+- **Location:** New York, New York, United States
+- **Work arrangement:** On-site
+- **Estimated workload:** 16-24 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 20/20; ~16-24 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
+- **Direct application:** https://apply.workable.com/j/B270C58EC0/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:14:31Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found

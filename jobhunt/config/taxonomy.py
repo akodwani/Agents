@@ -300,6 +300,9 @@ CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
     r"\baccount(?:ing|ant)\b", r"\bbookkeep", r"\breconcil", r"\bbilling\b",
     r"\baccounts (?:payable|receivable)\b", r"\bcash applications?\b",
     r"\bfinancial (?:analyst|analysis|planning|reporting)\b", r"\bfp&a\b",
+    # Forecasting and merchandise planning: spreadsheet number work like the current job.
+    r"\bforecast\w*", r"\b(?:demand|merchandise|inventory|allocation|supply) (?:planner|planning|analyst)\b",
+    r"\b(?:associate|assistant) planner\b",
     r"\bfinance\b", r"\bbudget (?:coordinator|analyst|assistant)\b", r"\btax\b", r"\bpayroll\b", r"\bcontroller\b",
     r"\brevenue (?:operations|ops|analyst)\b", r"\brevops\b", r"\bad (?:operations|ops|sales|traffic)\b",
     r"\bspec adherence\b", r"\bbanking\b", r"\bcredit analyst\b", r"\bunderwrit", r"\binvestments?\b",

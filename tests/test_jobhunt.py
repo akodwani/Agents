@@ -485,3 +485,10 @@ class TestThreeSiteFixes:
         assert employment_type("x potential for full-time work in the future", title="Freelance Sign Language Talents") == "contract"
         assert parse_salary("base pay ranges up to $17.00 - $23.00/ per hour.")[0] == 35360
         assert classify_family("Studio & Community Associate (Part-Time)", "guest experience, check-ins")[0] == "steady_support"
+
+    def test_forecasting_and_merch_planning_ruled_out(self):
+        import re
+        from jobhunt.config.taxonomy import CANDIDATE_EXCLUDED_TITLE_PATTERNS as P
+        hit = lambda t: any(re.search(p, t, re.I) for p in P)
+        assert hit("Ecommerce Analyst, Forecasting & Planning") and hit("Associate Planner") and hit("Demand Planner")
+        assert not hit("Event Planner") and not hit("Production Coordinator")

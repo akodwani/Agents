@@ -1,6 +1,6 @@
 # Search log
 
-Generated 2026-12-21T14:07:07Z.
+Generated 2026-12-21T14:20:15Z.
 
 ## Run conditions — read this first
 
@@ -1851,13 +1851,13 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 
 ## Job funnel
 
-- DEAD: 88
+- DEAD: 93
 - LIKELY_LIVE: 3
-- LIVE_CONFIRMED: 545
-- UNCERTAIN: 366
-- tier REJECT: 500
-- tier RESEARCH_ONLY: 180
-- tier STRETCH: 123
-- tier APPLY_GOOD_FIT: 116
+- LIVE_CONFIRMED: 715
+- UNCERTAIN: 191
+- tier REJECT: 507
+- tier RESEARCH_ONLY: 177
+- tier STRETCH: 121
+- tier APPLY_GOOD_FIT: 114
 - tier PART_TIME: 42
 - tier APPLY_NOW: 41
