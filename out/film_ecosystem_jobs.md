@@ -1,6 +1,6 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-21T14:20:15Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-21T23:06:18Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
@@ -148,7 +148,21 @@ Generated 2026-12-21T14:20:15Z. Development, production planning, physical produ
 - **Verified live:** LIVE_CONFIRMED at 2026-12-17T07:51:06Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 
-## Physical production / production planning (9)
+## Physical production / production planning (13)
+
+### Production Coordinator — The Second City
+
+- **Score:** 72.7/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 20-30 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** physical production; acting-compat 24/30; workload 20/20; ~20-30 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** board blocks checks: backstage listing found through search only; open status, pay and hours unchecked
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
+- **Direct application:** https://www.backstage.com/casting/production-coordinator-the-second-city-ny-training-center-3027737/
+- **Verified live:** UNCERTAIN at UNKNOWN — backstage answers automated readers with a CAPTCHA; found through search on 2026-12-21; not opened or checked
 
 ### Production Assistant, Media Production Group — Fox Corporation
 
@@ -191,6 +205,34 @@ Generated 2026-12-21T14:20:15Z. Development, production planning, physical produ
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://condenast.wd5.myworkdayjobs.com/en-US/CondeCareers/job/Production-Coordinator--Production-Management_R-23354-2
 - **Verified live:** UNCERTAIN at 2026-12-21T14:12:39Z — blocked with HTTP 429; not retried
+
+### Production Assistant ('Subscription') — UNKNOWN
+
+- **Score:** 60.2/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** UNKNOWN
+- **Work arrangement:** On-site
+- **Estimated workload:** 41-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** physical production; acting-compat 18/30; workload 9/20; ~41-48 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** board blocks checks: backstage listing found through search only; open status, pay and hours unchecked
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
+- **Direct application:** https://www.backstage.com/casting/subscription-3342837/production-assistant-5685371/
+- **Verified live:** UNCERTAIN at UNKNOWN — backstage answers automated readers with a CAPTCHA; found through search on 2026-12-21; not opened or checked
+
+### Production Assistant ('Black Sheep') — UNKNOWN
+
+- **Score:** 60.2/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** UNKNOWN
+- **Work arrangement:** On-site
+- **Estimated workload:** 41-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** physical production; acting-compat 18/30; workload 9/20; ~41-48 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** board blocks checks: backstage listing found through search only; open status, pay and hours unchecked
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
+- **Direct application:** https://www.backstage.com/casting/black-sheep-3347277/production-assistant-5691578/
+- **Verified live:** UNCERTAIN at UNKNOWN — backstage answers automated readers with a CAPTCHA; found through search on 2026-12-21; not opened or checked
 
 ### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
 
@@ -247,6 +289,20 @@ Generated 2026-12-21T14:20:15Z. Development, production planning, physical produ
 - **Acting compatibility:** 12.9/30 — onsite, ~46-57 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/newform/65f1c6d7-12ef-4a99-8e65-f2822d266209/application
 - **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:14:28Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-26; title present on page; employer present on page
+
+### Production Assistant (Commercial & Branded Content, Production Assistant) — AKG Creative
+
+- **Score:** 55.2/100 (RESEARCH ONLY)
+- **Compensation:** UNKNOWN
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 41-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** physical production; acting-compat 18/30; workload 9/20; ~41-48 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** board blocks checks: backstage listing found through search only; open status, pay and hours unchecked
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
+- **Direct application:** https://www.backstage.com/casting/commercial-branded-content-production-assistant-3322122/production-assistant-5654377/
+- **Verified live:** UNCERTAIN at UNKNOWN — backstage answers automated readers with a CAPTCHA; found through search on 2026-12-21; not opened or checked
 
 ### Media Coordinator, Post Production (Freelancer) — Complex
 

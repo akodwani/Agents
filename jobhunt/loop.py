@@ -223,6 +223,11 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
     conn.commit()
 
 
+# Job boards that answer automated readers with a CAPTCHA (checked 2026-12-21).
+# Their listings come in only as search-index leads; nothing here requests them.
+BLOCKING_BOARDS = {"backstage", "mandy"}
+
+
 def verify_pending(conn: sqlite3.Connection, f: Fetcher, stats: IterationStats,
                    limit: int = 60, min_score: float = 55.0, recheck_hours: float = 24.0) -> None:
     """Verify unverified rows, and re-verify live ones whose verdict has aged:
@@ -235,6 +240,8 @@ def verify_pending(conn: sqlite3.Connection, f: Fetcher, stats: IterationStats,
         "   AND COALESCE(verification_timestamp,'') <= ?)) "
         "ORDER BY score DESC LIMIT ?", (min_score, cutoff, limit)).fetchall()
     for r in rows:
+        if (r["ats_provider"] or "") in BLOCKING_BOARDS:
+            continue          # the board answers with a CAPTCHA wall: never knock on it
         url = r["application_url"] or r["official_job_url"]
         res = verify(url, r["title"], r["company"], f)
         conn.execute(

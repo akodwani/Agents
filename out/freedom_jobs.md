@@ -1,6 +1,6 @@
 # Freedom jobs
 
-Generated 2026-12-21T14:20:15Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
+Generated 2026-12-21T23:06:18Z. Less film-relevant, but unusually strong on the things that actually protect an acting career: remote work, predictable schedule, low drain, $45K+.
 
 > A $60K remote 30-35h research job outranks a $55K film job at 55h. That is the intended behaviour of the model, not a bug.
 

@@ -182,6 +182,13 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
         if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
             res.tier = "RESEARCH_ONLY"
 
+    # A lead from a board that blocks automated readers (Backstage, Mandy): its
+    # text and open status could not be read, so it is never ranked above Research only.
+    if any(str(f).startswith("board blocks checks") for f in json.loads(row.get("red_flags") or "[]")):
+        res.rationale.append("listing found through search only: open status and details unchecked")
+        if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
+            res.tier = "RESEARCH_ONLY"
+
     # Hard gate: the candidate is staying in New York City.
     in_scope, why_loc = location_scope(row.get("location") or "", row.get("remote_status") or "")
     if not in_scope:
@@ -202,6 +209,10 @@ _POSTING_ID = [
     re.compile(r"workable\.com/(?:[^/]+/)?j/([0-9A-Za-z]{6,})", re.I),
     re.compile(r"greenhouse\.io/(?:[^/]+/)?jobs/(\d+)|[?&]gh_jid=(\d+)", re.I),
     re.compile(r"(?:lever\.co|ashbyhq\.com)/[^/]+/([0-9a-f-]{36})", re.I),
+    # Backstage: a role inside a project, else the project itself; Mandy job ids.
+    re.compile(r"backstage\.com/casting/[a-z0-9-]+-\d{6,}/[a-z0-9-]+-(\d{6,})/", re.I),
+    re.compile(r"backstage\.com/casting/[a-z0-9-]+-(\d{6,})/?$", re.I),
+    re.compile(r"mandy\.com/.*?jobs?/.*?(\d{5,})", re.I),
 ]
 
 
@@ -223,6 +234,10 @@ def find_duplicate(conn: sqlite3.Connection, row: dict[str, Any]) -> str | None:
             if key in (posting_key(other["application_url"] or "") or "",
                        posting_key(other["official_job_url"] or "") or ""):
                 return other["job_id"]
+    # Without a known employer, title + place says nothing: two different
+    # "Production Assistant" gigs on one board are two postings.
+    if key and (row.get("company") or "UNKNOWN") == "UNKNOWN":
+        return None
     cur = conn.execute("SELECT job_id, application_url, official_job_url, description, ats_provider "
                        "FROM jobs WHERE dedupe_key=?", (row["dedupe_key"],))
     for other in cur.fetchall():
@@ -328,7 +343,7 @@ def rescore_all(conn: sqlite3.Connection) -> dict[str, int]:
         raw.update({
             "url": r["official_job_url"], "employment_type_raw": r["employment_type"],
             "salary_text": "" if (r["salary_text"] or "") == "UNKNOWN" else r["salary_text"],
-            "extra_red_flags": [x for x in reds if x.startswith(("employer identity unconfirmed", "employer caution"))],
+            "extra_red_flags": [x for x in reds if x.startswith(("employer identity unconfirmed", "employer caution", "board blocks checks"))],
         })
         new = score_row(build_row(raw))
         if new["score"] != r["score"] or new["tier"] != r["tier"]:

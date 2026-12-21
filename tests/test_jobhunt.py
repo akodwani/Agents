@@ -492,3 +492,20 @@ class TestThreeSiteFixes:
         hit = lambda t: any(re.search(p, t, re.I) for p in P)
         assert hit("Ecommerce Analyst, Forecasting & Planning") and hit("Associate Planner") and hit("Demand Planner")
         assert not hit("Event Planner") and not hit("Production Coordinator")
+
+
+class TestBoardLeads:
+    def test_backstage_ids_and_leads_held_at_research(self, tmp_path, monkeypatch):
+        from jobhunt.pipeline import posting_key, build_row, score_row
+        assert posting_key("https://www.backstage.com/casting/black-sheep-3347277/production-assistant-5691578/") == "5691578"
+        assert posting_key("https://www.backstage.com/casting/production-coordinator-x-3027737/") == "3027737"
+        row = build_row({"title": "Production Coordinator", "company": "The Second City", "location": "New York, NY",
+                         "description": "Part-time production coordinator at a comedy training center.",
+                         "official_job_url": "https://www.backstage.com/casting/x-3027737/",
+                         "application_url": "https://www.backstage.com/casting/x-3027737/", "ats_provider": "backstage",
+                         "extra_red_flags": ["board blocks checks: backstage listing found through search only"]})
+        assert score_row(row)["tier"] in ("RESEARCH_ONLY", "REJECT")
+
+    def test_blocking_boards_never_verified(self):
+        from jobhunt.loop import BLOCKING_BOARDS
+        assert {"backstage", "mandy"} <= BLOCKING_BOARDS

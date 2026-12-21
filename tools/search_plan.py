@@ -52,6 +52,25 @@ PEER_QUERIES = {
 LOCATION_HINT = {"remote": "remote United States", "nyc": "New York"}
 
 
+# Industry boards that block automated readers: searched through the search
+# index only, for creative-bridge and production roles (see import_search_results).
+BOARD_DOMAINS = ["backstage.com", "mandy.com"]
+BOARD_FAMILIES = ("creative_bridge", "physical_production")
+
+
+def board_plan(n: int) -> list[dict]:
+    conn = sqlite3.connect(ROOT / "data" / "jobs.db"); conn.row_factory = sqlite3.Row
+    done = {r["query"].lower() for r in conn.execute("SELECT query FROM searches WHERE channel='boards'")}
+    out = []
+    titles = [t for fam in BOARD_FAMILIES for t in FAMILIES[fam]["titles"][:12]]
+    for t in titles:
+        q = f"{t} New York"
+        if q.lower() not in done and len(out) < n:
+            out.append({"query": q, "allowed_domains": BOARD_DOMAINS, "channel": "boards",
+                        "why": "industry boards (search index only)"})
+    return out
+
+
 def plan(n: int, focus: set[str] | None = None) -> list[dict]:
     """focus: job families to search for this round (e.g. {"creative_bridge"}); None = all."""
     conn = sqlite3.connect(ROOT / "data" / "jobs.db"); conn.row_factory = sqlite3.Row
@@ -158,7 +177,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("-n", type=int, default=14)
     ap.add_argument("--focus", default="", help="comma-separated job families to search this round")
+    ap.add_argument("--boards", action="store_true",
+                    help="plan searches of Backstage and Mandy (search index only) instead")
     args = ap.parse_args()
     focus = {x.strip() for x in args.focus.split(",") if x.strip()} or None
-    for item in plan(args.n, focus):
+    for item in (board_plan(args.n) if args.boards else plan(args.n, focus)):
         print(json.dumps(item))

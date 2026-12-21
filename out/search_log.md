@@ -1,6 +1,6 @@
 # Search log
 
-Generated 2026-12-21T14:20:15Z.
+Generated 2026-12-21T23:06:18Z.
 
 ## Run conditions — read this first
 
@@ -23,6 +23,8 @@ API no longer listing them, or explicit "this job has expired" text), 3 were sti
 
 Verification is authoritative where the ATS exposes the posting: a job counts as open only if the
 employer's own board API still lists it *and* its page loads without closure language.
+
+**Backstage and Mandy (checked 2026-12-21):** both sites answer every automated request, even for robots.txt, with a Cloudflare CAPTCHA page. They are recorded as inaccessible to the crawler, which never requests them. Their postings come in only through search-engine results (`search_plan.py --boards`) as leads held at Research only, with title and any pay or place taken from the search result, marked unchecked.
 
 ## Iterations
 
@@ -1393,7 +1395,7 @@ employer's own board API still lists it *and* its page loads without closure lan
 
 ## Searches executed
 
-Total distinct queries (excluding board probes, summarised below): **147**
+Total distinct queries (excluding board probes, summarised below): **157**
 
 | # | iter | channel | query | results | new |
 |---|------|---------|-------|---------|-----|
@@ -1544,6 +1546,16 @@ Total distinct queries (excluding board probes, summarised below): **147**
 | 145 | 63 | websearch | exam proctor test center New York | 10 | 0 |
 | 146 | 63 | websearch | dog walker New York part-time | 10 | 0 |
 | 147 | 63 | websearch | member services associate New York museum | 10 | 0 |
+| 148 | 64 | boards | casting assistant paid job New York | 10 | 0 |
+| 149 | 64 | boards | production office coordinator New York | 10 | 0 |
+| 150 | 64 | boards | casting office assistant New York crew job | 10 | 0 |
+| 151 | 64 | boards | production assistant fashion shoot New York paid | 10 | 0 |
+| 152 | 64 | boards | casting assistant New York | 10 | 0 |
+| 153 | 64 | boards | casting coordinator New York | 10 | 0 |
+| 154 | 64 | boards | wardrobe assistant New York | 10 | 0 |
+| 155 | 64 | boards | production coordinator New York job | 10 | 0 |
+| 156 | 64 | boards | talent assistant New York | 10 | 0 |
+| 157 | 64 | boards | studio assistant photo shoot New York | 10 | 0 |
 
 ## ATS board probes
 
@@ -1844,8 +1856,9 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 
 ## Employer coverage
 
-- employers in database: **837**
+- employers in database: **839**
 - employers whose current openings were actually reached: **645**
+- status `not_checked`: 2
 - status `ok`: 645
 - status `unresolved`: 192
 
@@ -1854,9 +1867,9 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 - DEAD: 93
 - LIKELY_LIVE: 3
 - LIVE_CONFIRMED: 715
-- UNCERTAIN: 191
+- UNCERTAIN: 195
 - tier REJECT: 507
-- tier RESEARCH_ONLY: 177
+- tier RESEARCH_ONLY: 181
 - tier STRETCH: 121
 - tier APPLY_GOOD_FIT: 114
 - tier PART_TIME: 42

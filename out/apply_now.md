@@ -1,6 +1,6 @@
 # Apply now
 
-Generated 2026-12-21T14:20:15Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
+Generated 2026-12-21T23:06:18Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
 
 **55** LIVE_CONFIRMED, **0** LIKELY_LIVE and **5** unverified postings below.
 
