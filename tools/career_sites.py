@@ -15,7 +15,7 @@ once the person running it approves that site, so each run:
               that forbids the careers page, is recorded and never retried.
 
 Usage:
-  python tools/career_sites.py plan [-n 40]
+  python tools/career_sites.py plan [-n 80]
   python tools/career_sites.py add found.json     # [{"employer": ..., "url": ... | null, "note": ...}]
   python tools/career_sites.py pending [--mark-requested]
   python tools/career_sites.py check
@@ -44,9 +44,9 @@ OPEN_PROVIDERS = {"greenhouse", "lever", "ashby", "workable", "recruitee", "smar
 
 def plan(conn, n: int) -> list[dict]:
     rows = conn.execute(
-        "SELECT name FROM employers WHERE COALESCE(ats_provider,'') IN ('', 'company_site') "
+        "SELECT name, MAX(priority) p, MAX(rowid) r FROM employers WHERE COALESCE(ats_provider,'') IN ('', 'company_site') "
         "AND COALESCE(careers_url,'') = '' AND careers_lookup_at IS NULL "
-        "ORDER BY priority DESC, rowid DESC LIMIT ?", (n,)).fetchall()
+        "GROUP BY LOWER(TRIM(name)) ORDER BY p DESC, r DESC LIMIT ?", (n,)).fetchall()
     return [{"employer": r["name"], "query": f"{r['name']} careers jobs"} for r in rows]
 
 
@@ -70,10 +70,15 @@ def probe(host: str, url: str, f: Fetcher) -> tuple[str, str]:
 def add(conn, items: list[dict], f: Fetcher) -> dict:
     counts = {"board": 0, "site": 0, "none": 0, "unknown_employer": 0}
     for it in items:
-        emp = conn.execute("SELECT * FROM employers WHERE name=?", (it["employer"],)).fetchone()
-        if not emp:
+        emps = conn.execute("SELECT * FROM employers WHERE LOWER(TRIM(name))=LOWER(TRIM(?))",
+                            (it["employer"],)).fetchall()
+        if not emps:
             counts["unknown_employer"] += 1
             continue
+        # The same employer listed twice under one name: record the lookup on both.
+        for other in emps[1:]:
+            conn.execute("UPDATE employers SET careers_lookup_at=? WHERE employer_id=?", (now(), other["employer_id"]))
+        emp = emps[0]
         url = (it.get("url") or "").strip()
         conn.execute("UPDATE employers SET careers_lookup_at=? WHERE employer_id=?", (now(), emp["employer_id"]))
         if not url:
@@ -122,7 +127,7 @@ def check(conn, f: Fetcher) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("plan"); p.add_argument("-n", type=int, default=40)
+    p = sub.add_parser("plan"); p.add_argument("-n", type=int, default=80)
     a = sub.add_parser("add"); a.add_argument("file")
     q = sub.add_parser("pending"); q.add_argument("--mark-requested", action="store_true")
     sub.add_parser("check")

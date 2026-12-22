@@ -135,7 +135,7 @@ board are read from their own careers site, which this environment can only reac
 approved:
 
 ```
-python tools/career_sites.py plan -n 40          # employers not yet looked up -> web searches
+python tools/career_sites.py plan -n 80          # employers not yet looked up -> web searches (80 per run)
 python tools/career_sites.py add found.json      # record what the searches found
 python tools/career_sites.py pending             # sites to request access for, in one batch
 python tools/career_sites.py check               # after approval: robots.txt and CAPTCHA check
