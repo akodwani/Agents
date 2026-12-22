@@ -21,13 +21,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from jobhunt.ats import detect_ats                       # noqa: E402
+from jobhunt.ats import BY_NAME, detect_ats                       # noqa: E402
 from jobhunt.db import connect, now, record_search       # noqa: E402
 from jobhunt.fetch import Fetcher                        # noqa: E402
 from jobhunt.loop import _board_name, add_employer       # noqa: E402
 from jobhunt.slugprobe import _ambiguous                 # noqa: E402
 
 CHECKABLE = {"greenhouse", "lever", "ashby", "workable"}
+# Boards on their own hosts: the employer is added and its host queued for approval.
+QUEUE_FOR_ACCESS = {"jazzhr", "rippling", "gem", "bamboohr", "breezy", "recruitee", "jobvite", "pinpoint", "teamtailor"}
+
+
+def queue_site(conn, employer: str, url: str) -> None:
+    from urllib.parse import urlparse
+    host = urlparse(url).netloc.lower()
+    known = conn.execute("SELECT employer FROM career_sites WHERE host=?", (host,)).fetchone()
+    if known:
+        return
+    conn.execute("INSERT INTO career_sites (host, employer, url, status, found_at, note) VALUES (?,?,?,?,?,?)",
+                 (host, employer, url, "needs_access", now(), "job board found by the search round"))
 # A single posting on a board that blocks automated readers, as its URL looks
 # in search results. Category pages, profiles and articles don't match.
 import re                                                # noqa: E402
@@ -62,6 +74,14 @@ def main(path: str) -> None:
             continue
         if provider not in CHECKABLE:
             unverifiable += 1        # e.g. SmartRecruiters (robots-disallowed API), Workday (429)
+            if provider in QUEUE_FOR_ACCESS:
+                name = slug.replace("-", " ").replace("_", " ").title()
+                if add_employer(conn, name, industry="found by web search",
+                                why=f"its {provider} job board turned up in this run's search round",
+                                source=f"websearch {now()[:10]}", ats_provider=provider, ats_slug=slug):
+                    added.append(f"{name} ({provider}:{slug}, waiting for access)")
+                    queue_site(conn, name, BY_NAME[provider].board_url(slug))
+                watched.add(key)
             continue
         name = _board_name(provider, slug, f)
         if not name:

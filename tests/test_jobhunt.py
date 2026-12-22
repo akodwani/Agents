@@ -536,3 +536,20 @@ class TestCareerSites:
             def get(self, url, **kw):
                 return Response(url, 200, empty, True, "", url)
         assert discover.scrape_careers_page("https://www.entertainmentcareers.net/c-grant-wilfley-casting-jobs/", G()) == []
+
+
+class TestDirectories:
+    def test_names_and_near_duplicates(self):
+        import sys
+        sys.path.insert(0, "tools")
+        from directories import nice_name, _norm
+        assert nice_name("THE METROPOLITAN MUSEUM OF ART INC") == "Metropolitan Museum of Art"
+        assert nice_name("LOCAL INITIATIVES SUPPORT CORPORATION") == "Local Initiatives Support Corporation"
+        assert nice_name("92ND STREET Y") == "92nd Street Y"
+        assert _norm("Research Foundation of the City University of New York").startswith(_norm("Research Foundation CUNY"))
+
+    def test_sector_sweep_queries_exist(self):
+        import sys
+        sys.path.insert(0, "tools")
+        import search_plan
+        assert len(search_plan.SECTORS) >= 25 and "applytojob.com" in search_plan.ATS_DOMAINS

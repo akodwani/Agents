@@ -26,7 +26,20 @@ from jobhunt.config.taxonomy import FAMILIES      # noqa: E402
 from jobhunt.score import penalties               # noqa: E402
 
 ATS_DOMAINS = ["job-boards.greenhouse.io", "boards.greenhouse.io", "jobs.lever.co",
-               "jobs.ashbyhq.com", "apply.workable.com"]
+               "jobs.ashbyhq.com", "apply.workable.com",
+               # Services whose boards sit on their own hosts: boards found here are
+               # queued for access approval (see tools/career_sites.py).
+               "ats.rippling.com", "jobs.gem.com", "applytojob.com", "bamboohr.com",
+               "breezy.hr", "recruitee.com", "jobs.jobvite.com"]
+
+# Kinds of New York employer, paired with lane titles so the search round
+# always has queries it has not run yet.
+SECTORS = ["fashion brand", "theater", "museum", "art gallery", "publishing house", "music label",
+           "film production company", "television network", "advertising agency", "design studio",
+           "photo studio", "beauty brand", "hotel", "university", "private school", "charter school",
+           "nonprofit", "foundation", "membership club", "real estate", "fitness studio", "library",
+           "performing arts center", "talent agency", "casting office", "event venue", "architecture firm",
+           "media company", "luxury retail", "dance company"]
 
 # What a "peer" search looks like for each kind of employer.
 PEER_QUERIES = {
@@ -130,6 +143,14 @@ def plan(n: int, focus: set[str] | None = None) -> list[dict]:
             if r["remote_status"] == "remote":
                 add(f"{core} remote", f"same role as a strong match at {r['company']}")
 
+    # 3b. Lane titles in each kind of New York employer: a near-endless supply of
+    #     queries that reach employers the role-only searches never surface.
+    lane_titles = [t for fam in ("creative_bridge", "steady_support") if not focus or fam in focus
+                   for t in FAMILIES[fam]["titles"][:10]]
+    for i, sector in enumerate(SECTORS):
+        for t in lane_titles[i % 3::3][:4]:
+            add(f"{t} {sector} New York", f"sector sweep: {sector}")
+
     # 4. Titles learned from good matches, where they still pass today's rules.
     for t in ([] if focus else json.load(open(ROOT / "data" / "learned_titles.json"))):
         core = core_title(t)
@@ -137,14 +158,15 @@ def plan(n: int, focus: set[str] | None = None) -> list[dict]:
             add(f"{core} New York", "title learned from earlier good matches")
 
     # Take turns between the four sources so every round gets some of each.
-    kinds = {"peers": [], "same role": [], "learned": [], "families": []}
+    kinds = {"peers": [], "same role": [], "learned": [], "families": [], "sectors": []}
     for o in out:
         k = ("peers" if o["why"].startswith("peers") else "same role" if o["why"].startswith("same role")
-             else "learned" if o["why"].startswith("title learned") else "families")
+             else "learned" if o["why"].startswith("title learned")
+             else "sectors" if o["why"].startswith("sector sweep") else "families")
         kinds[k].append(o)
     mixed = []
     while any(kinds.values()) and len(mixed) < n:
-        for k in ("same role", "families", "learned", "peers"):
+        for k in ("sectors", "same role", "families", "learned", "peers"):
             if kinds[k] and len(mixed) < n:
                 mixed.append(kinds[k].pop(0))
     return mixed

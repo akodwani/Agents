@@ -29,6 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("crawl"); c.add_argument("-n", "--employers", type=int, default=40)
     r = sub.add_parser("run"); r.add_argument("-i", "--iterations", type=int, default=12)
     r.add_argument("-n", "--employers", type=int, default=40)
+    r.add_argument("--directory-batch", type=int, default=150,
+                   help="new employers to add from the NYC directories before crawling")
     r.add_argument("--recrawl", action="store_true",
                help="re-list every board now, ignoring the 3-day revisit interval")
     g = sub.add_parser("ingest"); g.add_argument("file")
@@ -56,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
         if a.recrawl:
             conn.execute("UPDATE employers SET last_checked=NULL")
             conn.commit()
+        # New employers every run: the next batch from the public NYC directories.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+        import directories
+        print(f"directories: {directories.fetch()}")
+        added = directories.import_batch(conn, a.directory_batch)
+        print(f"directories: added {len(added)} new NYC employers")
         run(max_iterations=a.iterations, employer_budget=a.employers)
         # What the next careers-site round has to do (see tools/career_sites.py).
         todo = conn.execute("SELECT COUNT(*) FROM employers WHERE COALESCE(ats_provider,'') IN ('','company_site') "

@@ -94,6 +94,15 @@ red/green flag weight — and always labels the result `KNOWN`, `LIKELY` or
 
 ## How the employer list grows
 
+0. **Public NYC directories** (automatic, start of every `run`). `tools/directories.py` adds the
+   next 150 organizations not yet on the list, largest first, from the IRS list of New York
+   nonprofits (NYC ZIP codes; arts & culture, education, recreation, youth, community and
+   membership groups with yearly revenue of $750K or more) and the NYC Department of Cultural
+   Affairs directory: about 4,100 organizations in all. Near-duplicates of employers already on
+   the list are skipped. New employers then go through board guessing and the careers-site lookup.
+   The search round also pairs lane titles with ~30 kinds of New York employer ("sector sweep")
+   and searches more job-board services, so it always has queries it has not run before.
+
 The crawler can only read job boards it knows about, so each run grows that list four ways:
 
 1. **Search round** (start of every run). `python tools/search_plan.py` proposes searches
