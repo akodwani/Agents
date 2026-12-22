@@ -553,3 +553,7 @@ class TestDirectories:
         sys.path.insert(0, "tools")
         import search_plan
         assert len(search_plan.SECTORS) >= 25 and "applytojob.com" in search_plan.ATS_DOMAINS
+
+    def test_run_command_can_reach_the_directory_tool(self):
+        import jobhunt.cli as cli
+        assert cli.Path(cli.__file__).resolve().parents[1].joinpath("tools", "directories.py").exists()
