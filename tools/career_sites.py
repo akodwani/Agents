@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -52,9 +53,21 @@ def plan(conn, n: int) -> list[dict]:
 
 def probe(host: str, url: str, f: Fetcher) -> tuple[str, str]:
     """Can this machine read the site, under its own rules?"""
+    # A redirect to a host that needs its own approval ("papercup.com" -> "www.papercup.com").
+    import requests
+    try:
+        f.session.get(f"https://{host}/robots.txt", timeout=20)
+    except requests.exceptions.ProxyError as exc:
+        other = _redirect_host(str(exc), host)
+        if other:
+            return "needs_access", f"redirects to host='{other}'"
+    except requests.RequestException:
+        pass
     r = f.get(f"https://{host}/robots.txt", retries=0)
     if r.reason.startswith("network: ProxyError") or "refused by network policy" in r.reason:
-        return "needs_access", "this environment does not allow the site yet"
+        other = _redirect_host(r.reason, host)
+        return "needs_access", (f"redirects to host='{other}'" if other else
+                                "this environment does not allow the site yet")
     if "anti-bot" in r.reason or r.status in (403, 429):
         return "blocked_captcha", r.reason or f"HTTP {r.status}"
     if not f.allowed(url):
@@ -65,6 +78,22 @@ def probe(host: str, url: str, f: Fetcher) -> tuple[str, str]:
     if not page.ok:
         return "unreachable", page.reason or f"HTTP {page.status}"
     return "readable", "robots.txt allows it and the page loads"
+
+
+def _redirect_host(note: str, host: str) -> str | None:
+    """A refusal naming another host means the site redirects there: that host needs access too."""
+    m = re.search(r"host='([^']+)'", note or "")
+    return m.group(1).lower() if m and m.group(1).lower() != host else None
+
+
+def _queue_redirect(conn, row_host: str, employer: str, url: str, note: str) -> None:
+    other = _redirect_host(note, row_host)
+    if not other:
+        return
+    conn.execute("INSERT OR IGNORE INTO career_sites (host, employer, url, status, found_at, note) VALUES (?,?,?,?,?,?)",
+                 (other, employer, url, "needs_access", now(), f"{row_host} redirects here"))
+    conn.execute("UPDATE career_sites SET status='needs_access', note=? WHERE host=?",
+                 (f"redirects to {other}, which needs access", row_host))
 
 
 def add(conn, items: list[dict], f: Fetcher) -> dict:
@@ -109,6 +138,7 @@ def add(conn, items: list[dict], f: Fetcher) -> dict:
                      "VALUES (?,?,?,?,?,?,?) ON CONFLICT(host) DO UPDATE SET employer=excluded.employer, "
                      "url=excluded.url, status=excluded.status, checked_at=excluded.checked_at, note=excluded.note",
                      (host, employers, url, status, now(), now(), note))
+        _queue_redirect(conn, host, employers, url, note)
     conn.commit()
     return counts
 
@@ -119,6 +149,7 @@ def check(conn, f: Fetcher) -> dict:
         status, note = probe(r["host"], r["url"], f)
         conn.execute("UPDATE career_sites SET status=?, note=?, checked_at=? WHERE host=?",
                      (status, note, now(), r["host"]))
+        _queue_redirect(conn, r["host"], r["employer"], r["url"], note)
         out[status] = out.get(status, 0) + 1
     conn.commit()
     return out
@@ -141,7 +172,9 @@ def main() -> None:
     elif args.cmd == "add":
         print(add(conn, json.load(open(args.file)), f))
     elif args.cmd == "pending":
-        rows = conn.execute("SELECT host, employer FROM career_sites WHERE status='needs_access' ORDER BY host").fetchall()
+        # A site that only redirects elsewhere is approved already; its target is what to request.
+        rows = conn.execute("SELECT host, employer FROM career_sites WHERE status='needs_access' "
+                            "AND COALESCE(note,'') NOT LIKE 'redirects to%' ORDER BY host").fetchall()
         for r in rows:
             print(f"{r['host']}\t{r['employer']}")
         if args.mark_requested:
