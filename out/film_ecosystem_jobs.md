@@ -1,11 +1,11 @@
 # Film-ecosystem jobs
 
-Generated 2026-12-21T23:24:18Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
+Generated 2026-12-22T08:31:02Z. Development, production planning, physical production, creative production, entertainment research and AI creative media.
 
 > Film relevance never outranks acting compatibility here — a 55-hour set job scores below a 35-hour remote job by design.
 
 
-## Entertainment development (10)
+## Entertainment development (12)
 
 ### Creative Producer, Good Housekeeping — Hearst
 
@@ -19,7 +19,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 24.0/30 — hybrid, ~36-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4477491009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:07:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Online News Producer - Part-Time — Hearst
 
@@ -33,7 +33,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 29.1/30 — remote, ~24-30 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4473449009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:07:58Z — Greenhouse board API lists the posting; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:25Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Acquisition, Production and Development Coordinator — Mantis
 
@@ -47,7 +47,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 24.0/30 — remote, ~40-48 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/mantis/jobs/4670399007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:09:36Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:04Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Associate, Nationwide Portfolio Strategy & Prospect Development — ACLU - National Office
 
@@ -61,7 +61,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-48 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/aclu/jobs/8782750002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:09:47Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:52Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Advocacy Coordinator, After-School Programming — Harlem Children's Zone
 
@@ -75,7 +75,21 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 16.3/30 — onsite, ~38-47 h/wk
 - **Direct application:** https://apply.workable.com/j/341723AE7B/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:17:06Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:22:35Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+
+### Development Associate — Riverdale
+
+- **Score:** 64.0/100 (STRETCH)
+- **Compensation:** UNKNOWN
+- **Location:** Bronx, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 40-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** entertainment development; acting-compat 18/30; workload 9/20; ~40-48 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 17.5/30 — onsite, ~40-48 h/wk
+- **Direct application:** https://jobs.lever.co/riverdale/43cc5f1e-46d8-4674-98e5-39c6d56d39cb/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:26:21Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Coordinator, Content Strategy and Acquisitions — AMC Networks
 
@@ -117,7 +131,21 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 16.9/30 — onsite, ~38-46 h/wk
 - **Direct application:** https://job-boards.eu.greenhouse.io/prolific/jobs/5058448101
-- **Verified live:** UNCERTAIN at 2026-12-21T14:14:24Z — host refused by network policy; not retried
+- **Verified live:** UNCERTAIN at UNKNOWN
+
+### Policy Development, Technical AI Governance — Anthropic
+
+- **Score:** 52.7/100 (RESEARCH ONLY)
+- **Compensation:** $265,000 - $295,000
+- **Location:** New York City, NY; San Francisco, CA; Washington, DC
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 34-39 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** entertainment development; acting-compat 26/30; workload 18/20; ~34-39 h/wk (LIKELY); accessibility: plausible; positive signals: flexible schedule
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 26.0/30 — hybrid, ~34-39 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/anthropic/jobs/5499863008
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Applied AI Architect, Cyber Specialist — Anthropic
 
@@ -131,7 +159,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-39 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/anthropic/jobs/5445806008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:16:53Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Policy Development, Competition — Anthropic
 
@@ -190,7 +218,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 17.5/30 — onsite, ~41-48 h/wk
 - **Direct application:** https://jobs.lever.co/thinkingbox/9585ba48-1057-451f-be09-323231c3d887/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:22:00Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Production Coordinator, Production Management — Conde Nast
 
@@ -288,7 +316,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 12.9/30 — onsite, ~46-57 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/newform/65f1c6d7-12ef-4a99-8e65-f2822d266209/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:14:28Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-26; title present on page; employer present on page
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Production Assistant (Commercial & Branded Content, Production Assistant) — AKG Creative
 
@@ -316,7 +344,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.9/30 — onsite, ~42-49 h/wk
 - **Direct application:** https://jobs.lever.co/Complex/f04dc9cb-3c29-4d28-945e-4976169a4b08/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:17:27Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Production Assistant — Dow Jones
 
@@ -347,7 +375,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 30.0/30 — remote, ~10-12 h/wk
 - **Direct application:** https://jobs.lever.co/get-vocal-pbc/c6a5ee3b-0f67-443f-857e-413c5e787de5/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:09:36Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:06Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### AI Content Creator (Contract) — Sleeper
 
@@ -361,7 +389,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 24.0/30 — remote, ~38-45 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/sleeper/fd7c8e44-caa4-4dff-b2d9-3a3365aae706/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:20:36Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-21; title present on page; employer present on page
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Creative Lead Fellow — WITHIN
 
@@ -375,7 +403,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: entry-level; candidate accessibility: **strong**
 - **Acting compatibility:** 20.9/30 — hybrid, ~40-48 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/agencywithin/jobs/5158833007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:16:25Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Creative Technologist, Digital and Design (On-Site, NYC) — MATTE Projects
 
@@ -389,7 +417,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 4–6 years of experience; candidate accessibility: **stretch**
 - **Acting compatibility:** 20.9/30 — hybrid, ~40-49 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/matteprojects/jobs/6178512004
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:19:01Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 
 ## Fashion, casting & studio support (14)
@@ -406,7 +434,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 1+ year of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:27Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Casting & Media Assistant — McCorkle Casting
 
@@ -420,7 +448,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
 - **Direct application:** https://www.mccorklecasting.com/working-with-us
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:21:02Z — title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:25:12Z — title present on page; employer present on page; apply mechanism found
 
 ### Photo Production Assistant — Rebag
 
@@ -434,7 +462,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~37-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/rebag/jobs/8908837002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:14:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:15:25Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Entry Level | Booking & Reservations Assistant | Remote — Aisle And Abroad
 
@@ -448,7 +476,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: entry-level; candidate accessibility: **strong**
 - **Acting compatibility:** 26.5/30 — remote, ~38-43 h/wk
 - **Direct application:** https://jobs.lever.co/aisle_and_abroad/1f934883-491f-4a80-beda-22f3734f0761/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:15:08Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:19:50Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Scheduling & Booking Assistant | Remote — Aisle And Abroad
 
@@ -462,7 +490,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~38-43 h/wk
 - **Direct application:** https://jobs.lever.co/aisle_and_abroad/8162a110-f742-481f-9f76-963ebfa0314a/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:19:03Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:25:56Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Fashion Closet Assistant, Temporary Full-Time — Bustle Digital Group
 
@@ -476,7 +504,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 20.0/30 — onsite, ~40 h/wk
 - **Direct application:** https://jobs.lever.co/BDG/57ef5422-46b9-4ca7-86f0-c28a30b04c86/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:18:09Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:26:21Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
 ### Production Coordinator — Alice + Olivia
 
@@ -490,7 +518,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 1–3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 14.3/30 — onsite, ~42-49 h/wk
 - **Direct application:** https://aliceandolivia.hire.trakstar.com/jobs/fk0za19/
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:21:35Z — title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Seasonal Stylist (Retail) (Part-time) — Mejuri
 
@@ -518,7 +546,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 3+ years of experience; candidate accessibility: **plausible**
 - **Acting compatibility:** 18.9/30 — hybrid, ~42-50 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4747650005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:20:49Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Studio Coordinator — Jomboy Media
 
@@ -532,7 +560,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: 2-3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 12.5/30 — onsite, ~42-50 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/jomboymedia/jobs/4516791009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:13:39Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Creative Production Intern — Newform
 
@@ -546,7 +574,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 19.4/30 — onsite, ~36-41 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/newform/ae7b1b6e-2a72-4186-ae5f-bf25bd95e656/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:16:01Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-16; title present on page; employer present on page
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Assistant to Agent, Talent — The Gersh Agency
 
@@ -560,7 +588,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.3/30 — onsite, ~42-52 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/thegershagency/jobs/5508483008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:16:23Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Accessory Production Manager — Alice + Olivia
 
@@ -574,7 +602,7 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
 - **Direct application:** https://aliceandolivia.hire.trakstar.com/jobs/fk0z4ze/
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:18:23Z — title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN
 
 ### Spring 2027 Product Styling Internship — Proper Cloth
 
@@ -588,4 +616,4 @@ Generated 2026-12-21T23:24:18Z. Development, production planning, physical produ
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 14.3/30 — onsite, ~42-49 h/wk
 - **Direct application:** https://apply.workable.com/j/349ACA9460/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:19:10Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+- **Verified live:** UNCERTAIN at UNKNOWN

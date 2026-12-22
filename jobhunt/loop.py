@@ -133,6 +133,21 @@ class IterationStats:
     notes: list[str] = field(default_factory=list)
 
 
+# Board services whose hosts are allowed for every employer; others (JazzHR,
+# Rippling, ...) sit on per-company hosts that need approval first.
+OPEN_BOARD_PROVIDERS = {"greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters", "workday"}
+
+
+def _queue_board_host(conn: sqlite3.Connection, employer: str, url: str) -> None:
+    from urllib.parse import urlparse
+    host = urlparse(url).netloc.lower()
+    conn.execute("CREATE TABLE IF NOT EXISTS career_sites (host TEXT PRIMARY KEY, employer TEXT, url TEXT, "
+                 "status TEXT, found_at TEXT, requested_at TEXT, checked_at TEXT, note TEXT)")
+    conn.execute("INSERT OR IGNORE INTO career_sites (host, employer, url, status, found_at, note) "
+                 "VALUES (?,?,?,?,?,?)", (host, employer, url, "needs_access", now(),
+                                          "job board linked from the employer's careers page"))
+
+
 def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
                    stats: IterationStats, verify_top: int = 12) -> None:
     """Resolve one employer's board and ingest whatever it currently lists."""
@@ -148,6 +163,8 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
                 status = st
         if careers:
             provider, slug, board = resolve_ats(careers, f)
+            if provider in BY_NAME and slug and provider not in OPEN_BOARD_PROVIDERS:
+                _queue_board_host(conn, emp["name"], BY_NAME[provider].board_url(slug))
         else:
             provider = slug = None
 
@@ -399,7 +416,9 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
     todo = conn.execute(
         "SELECT * FROM employers WHERE (last_checked IS NULL OR last_checked < ?) "
         "AND NOT (COALESCE(empty_crawls, 0) >= ? AND COALESCE(last_crawled, '') > ?) "
-        "ORDER BY (COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
+        # Employers never crawled come first, so new sources (directories,
+        # careers sites, boards just found) are read in the run that adds them.
+        "ORDER BY (last_crawled IS NULL) DESC, (COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
         "priority DESC, matching_jobs DESC LIMIT ?",
         (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 86400)), DORMANT_AFTER,
          time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - DORMANT_DAYS * 86400)), employer_budget)
