@@ -12,7 +12,7 @@ actually live. Order of attempts:
 from __future__ import annotations
 
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 from .ats import detect_ats, ADAPTERS
 from .extract import links, html_to_text
@@ -103,6 +103,67 @@ _ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|
                         r"analyst|receptionist|director|designer|planner|stylist|agent|representative|lead)\b", re.I)
 
 
+# Section pages under /careers/ or /jobs/ that are never a posting.
+_NOT_POSTING = re.compile(r"/(?:careers?|jobs?)/(?:benefits|internships?|students?|employers?|alumni[\w-]*|toolkit|search|"
+                          r"login|culture|our-[\w-]+|faqs?|events|teams?|locations?)/?$", re.I)
+_NO_OPENINGS = re.compile(r"\bno (?:current(?:ly)? |other )?(?:open|available|job|vacan|employment)\w*(?: job| career)?\s*"
+                          r"(?:positions?|openings?|opportunit\w+|roles|vacancies|right now|at (?:this|the)|at)|"
+                          r"job openings?\s+no items found|not (?:currently )?hiring", re.I)
+# A posting published as a PDF: named for a role or as a job description.
+_PDF_POSTING = re.compile(r"(?:^|[-_ ])(?:jd|job|position|hiring)(?:[-_ .]|$)|/jobs?/", re.I)
+_PDF_OTHER = re.compile(r"application|benefit|policy|guide|handbook|form\b|notice|\bmap\b|report|adjunct|faculty", re.I)
+
+
+def pdf_posting(href: str) -> bool:
+    path = unquote(urlparse(href).path)
+    if not path.lower().endswith(".pdf"):
+        return False
+    name = path.rsplit("/", 1)[-1][:-4]
+    words = re.sub(r"[-_]+", " ", name)
+    return not _PDF_OTHER.search(words) and bool(
+        _ROLE_WORD.search(words) or _PDF_POSTING.search(name) or re.search(r"/jobs?/", path, re.I))
+
+
+def pdf_detail(stub: dict, page: str) -> dict | None:
+    """Title and text of a PDF posting; None when the PDF is not a job description."""
+    text = html_to_text(page, limit=12000)
+    if not re.search(r"responsibilit|qualification|duties|requirements", text, re.I):
+        return None
+    lines = [html_to_text(x, limit=200).strip() for x in re.findall(r"<p>(.*?)</p>", page, re.S)][:40]
+    title = ""
+    for x in lines:
+        m = re.search(r"(?:title|position posting|^position)\s*:\s*(\S.{3,89})$", x, re.I)
+        if m:
+            title = m.group(1).strip()
+            break
+    if not title:
+        # The heading: everything above the first "Label: value" line or sentence
+        # (some files put every word of it on its own line).
+        head: list[str] = []
+        for x in lines[:12]:
+            if ":" in x or len(x) > 80 or x.endswith("."):
+                break
+            head.append(x)
+        title = re.sub(r"^(?:job description|position description)\s*[-–]?\s*", "", " ".join(head), flags=re.I).strip()
+        if len(title) > 90:
+            title = next((x for x in head if _ROLE_WORD.search(x)), "")
+    if not title:
+        name = unquote(urlparse(stub["url"]).path).rsplit("/", 1)[-1][:-4]
+        title = re.sub(r"\s+", " ", re.sub(r"[-_]+|\bjd\b|\b20\d\d\b|\bhcm\b", " ", name, flags=re.I)).strip()
+    if not title:
+        return None
+    m = re.search(r"\b((?:Staten Island|Brooklyn|Queens|Bronx|Manhattan|New York))\s*,\s*(?:NY|New York|N\.Y\.)", text)
+    if not m:
+        m = re.search(r"\bLocation:\s*([^\n]{4,60})", text)
+        place = m.group(1).strip() if m else ""
+        if "staten island" in text.lower():
+            place = "Staten Island, NY"
+    else:
+        place = f"{m.group(1)}, NY"
+    return {**stub, "title": re.sub(r"\s+", " ", title), "description": text, "needs_detail": False,
+            "location": stub.get("location") or place}
+
+
 def fill_detail(stub: dict, f: Fetcher) -> dict | None:
     """Open a company-site posting and read what a board API would have given:
     title, location, text (and salary/dates where the page has JobPosting data)."""
@@ -110,6 +171,8 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
     r = f.get(stub["url"])
     if not r.ok:
         return None
+    if urlparse(stub["url"]).path.lower().endswith(".pdf"):
+        return pdf_detail(stub, r.text)
     ld = job_posting_ld(r.text)
     if ld:
         d = parse_job_posting_ld(ld)
@@ -143,7 +206,7 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
                 out["location"] = f"{m.group(1).replace('-', ' ')}, {m.group(2)}"
             elif re.search(r"-Remote(?:-|/|$)", out["url"]):
                 out["location"] = "Remote"
-    out["title"] = re.sub(r"\s+", " ", out.get("title") or "").strip()
+    out["title"] = re.sub(r"\s+Job Details$", "", re.sub(r"\s+", " ", out.get("title") or "").strip())
     # "Production Coordinator at ALICE + OLIVIA": drop the employer suffix.
     m = re.search(r"\s+at\s+(.{2,60})$", out["title"])
     if m and _norm(m.group(1)) and _norm(m.group(1)) == _norm(out.get("company") or ""):
@@ -200,7 +263,9 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
         return []
     for href in links(r.text, r.url):
         p = urlparse(href)
-        if not JOB_URL_RE.search(p.path):
+        if not (JOB_URL_RE.search(p.path) or (not own and pdf_posting(href))) or _NOT_POSTING.search(p.path):
+            continue
+        if p.path.lower().endswith(".pdf") and not pdf_posting(href):
             continue
         seg = re.sub(r"[^a-z0-9]", "", p.path.lstrip("/").split("/")[0].lower())
         # "goldcrest-post" postings on the "goldcrest-post-productions-ltd" page: either may be the longer name.
@@ -211,6 +276,8 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
         seen.add(href)
         out.append({"url": href, "application_url": href, "title": "",
                     "location": "", "ats_provider": "company_site", "needs_detail": True})
+    if not out and _NO_OPENINGS.search(html_to_text(r.text, limit=20000)):
+        return []
     if not out:
         # A careers page with no posting links may be the posting itself.
         out.append({"url": r.url, "application_url": r.url, "title": "", "location": "",

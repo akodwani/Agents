@@ -48,6 +48,20 @@ class Response:
         return self.status in BLOCK_STATUSES or self.reason.startswith("robots")
 
 
+def pdf_as_html(data: bytes) -> str:
+    """A posting published as a PDF, as minimal HTML so the page readers work on it."""
+    import html
+    import io
+    try:
+        from pypdf import PdfReader
+        text = "\n".join((pg.extract_text() or "") for pg in PdfReader(io.BytesIO(data)).pages[:8])
+    except Exception:  # damaged, encrypted, or pypdf not installed
+        return ""
+    lines = [html.escape(re.sub(r"[ \t]+", " ", x).strip()) for x in text.splitlines()]
+    body = "".join(f"<p>{x}</p>\n" for x in lines if x)
+    return f"<html><body>\n{body}</body></html>" if len(body) > 200 else ""
+
+
 class Fetcher:
     def __init__(self, respect_robots: bool = True, delay: float = MIN_DELAY,
                  timeout: int = 25, cache: bool = True, default_retries: int = 2):
@@ -164,6 +178,16 @@ class Fetcher:
                 continue
 
             ok = r.status_code == 200
+            if ok and (r.content[:5] == b"%PDF-"):
+                text = pdf_as_html(r.content)
+                ok = bool(text)
+                if ok and self.cache:
+                    try:
+                        cache_file.write_text(text)
+                    except OSError:
+                        pass
+                self.host_status[host] = "ok"
+                return Response(url, r.status_code, text, ok, "" if ok else "PDF without readable text", r.url)
             # Without a stated charset requests assumes Latin-1, which garbles
             # the bullets and quotes of UTF-8 pages.
             if ok and "charset" not in r.headers.get("content-type", "").lower():

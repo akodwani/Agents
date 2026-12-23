@@ -16,6 +16,7 @@ from __future__ import annotations
 import datetime as dt
 import pathlib
 import re
+from urllib.parse import urlparse
 
 from .config.taxonomy import CLOSED_PATTERNS
 from .db import now
@@ -255,7 +256,11 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
     if apply_ok:
         evidence.append("apply mechanism found")
 
-    if api_state == "open" and (title_ok or company_ok or ld):
+    if urlparse(url).path.lower().endswith(".pdf"):
+        # A PDF can stay online after the job is filled: never confirmed from the file alone.
+        out["verification_status"] = "LIKELY_LIVE" if title_ok else "UNCERTAIN"
+        evidence.append("posted as a PDF, still online; ask the employer whether it is open")
+    elif api_state == "open" and (title_ok or company_ok or ld):
         # The employer's own ATS lists it as open and the posting page loaded:
         # that is the apply mechanism, whether or not the button is server-rendered.
         out["verification_status"] = "LIVE_CONFIRMED"

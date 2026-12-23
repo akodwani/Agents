@@ -143,15 +143,23 @@ def add(conn, items: list[dict], f: Fetcher) -> dict:
     return counts
 
 
-def check(conn, f: Fetcher) -> dict:
+def check(conn, workers: int = 8) -> dict:
+    """Test the waiting sites, several at once: each is a different site, so
+    every site still sees one slow visitor. Each answer is saved as it arrives."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    rows = conn.execute("SELECT * FROM career_sites WHERE status IN ('needs_access','unreachable') "
+                        "AND requested_at IS NOT NULL").fetchall()
     out: dict[str, int] = {}
-    for r in conn.execute("SELECT * FROM career_sites WHERE status IN ('needs_access','unreachable')").fetchall():
-        status, note = probe(r["host"], r["url"], f)
-        conn.execute("UPDATE career_sites SET status=?, note=?, checked_at=? WHERE host=?",
-                     (status, note, now(), r["host"]))
-        _queue_redirect(conn, r["host"], r["employer"], r["url"], note)
-        out[status] = out.get(status, 0) + 1
-    conn.commit()
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = {pool.submit(probe, r["host"], r["url"], Fetcher(default_retries=0)): r for r in rows}
+        for done in as_completed(jobs):
+            r = jobs[done]
+            status, note = done.result()
+            conn.execute("UPDATE career_sites SET status=?, note=?, checked_at=? WHERE host=?",
+                         (status, note, now(), r["host"]))
+            _queue_redirect(conn, r["host"], r["employer"], r["url"], note)
+            conn.commit()
+            out[status] = out.get(status, 0) + 1
     return out
 
 
@@ -181,7 +189,7 @@ def main() -> None:
             conn.execute("UPDATE career_sites SET requested_at=? WHERE status='needs_access'", (now(),))
             conn.commit()
     elif args.cmd == "check":
-        print(check(conn, f))
+        print(check(conn))
     elif args.cmd == "status":
         for r in conn.execute("SELECT status, COUNT(*) c FROM career_sites GROUP BY status ORDER BY c DESC"):
             print(f"{r['status']}: {r['c']}")

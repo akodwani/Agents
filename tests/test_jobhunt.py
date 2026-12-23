@@ -1,5 +1,7 @@
 """Unit tests for the job-discovery scoring and normalisation logic."""
 
+import unittest
+
 from jobhunt.ats import detect_ats
 from jobhunt.config.taxonomy import family_for_title
 from jobhunt.normalize import (detect_remote, employment_type, estimate_hours,
@@ -621,3 +623,43 @@ class TestTempJobsAndFinalChecks:
         assert "https://boards-api.greenhouse.io/v1/boards/example/jobs/5" in F.asked
         assert ats_api_status(link, F()) == (None, "")
         assert ats_api_status("https://x.bamboohr.com/careers/9", F())[0] == "closed"
+
+
+class TestPdfPostingsAndEmptyPages(unittest.TestCase):
+    PAGE = ("<html><body>\n<p>After</p>\n<p>School</p>\n<p>Group</p>\n<p>Leader</p>\n<p>STATUS:</p>\n"
+            "<p>Reports To: Manager of Exhibits</p>\n<p>Responsibilities and qualifications at Brooklyn, NY 11213</p>\n</body></html>")
+
+    def test_pdf_links_that_are_postings(self):
+        from jobhunt.discover import pdf_posting
+        self.assertTrue(pdf_posting("https://x.org/uploads/BCM_Manager_Visitor_Engagement_Public_Programs.pdf"))
+        self.assertTrue(pdf_posting("https://x.org/uploads/BCM-2026-Animal-Maintainer-JD.pdf"))
+        self.assertTrue(pdf_posting("https://x.edu/files/pdf/jobs/hcm_pt_office_assistant.pdf"))
+        for other in ("WHAT-WE-OFFER-BENEFITS.pdf", "paris_review_intern_application.pdf", "map.pdf"):
+            self.assertFalse(pdf_posting("https://x.org/uploads/" + other), other)
+
+    def test_pdf_title_is_the_heading_not_the_supervisor(self):
+        from jobhunt.discover import pdf_detail
+        d = pdf_detail({"url": "https://x.org/a.pdf"}, self.PAGE)
+        self.assertEqual(d["title"], "After School Group Leader")
+        self.assertEqual(d["location"], "Brooklyn, NY")
+
+    def test_pdf_is_never_confirmed_live(self):
+        from jobhunt.fetch import Response
+        from jobhunt.verify import verify
+        page = self.PAGE.replace("Leader</p>", "Leader</p>\n<p>After School Group Leader. Apply to jobs@x.org</p>")
+
+        class F:
+            def get(self, url, **k):
+                return Response(url, 200, page, True, "", url)
+        v = verify("https://x.org/a.pdf", "After School Group Leader", "", F(), use_browser=False)
+        self.assertEqual(v["verification_status"], "LIKELY_LIVE")
+
+    def test_page_that_says_no_openings_yields_nothing(self):
+        from jobhunt.discover import scrape_careers_page
+        from jobhunt.fetch import Response
+        for line in ("There are currently no job openings at Aperture.", "There are no open positions available right now.",
+                     "There are currently no open opportunities.", "JOB OPENING\n No items found."):
+            class F:
+                def get(self, url, **k):
+                    return Response(url, 200, f"<html><body><h1>Careers</h1><p>{line}</p></body></html>", True, "", url)
+            self.assertEqual(scrape_careers_page("https://x.org/careers", F()), [], line)
