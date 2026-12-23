@@ -233,6 +233,13 @@ def posting_key(url: str) -> str | None:
     return None
 
 
+def same_title(a: str, b: str) -> bool:
+    """Do two titles name the same job, ignoring word order and small additions?"""
+    wa, wb = (set(re.findall(r"[a-z0-9]+", (x or "").lower())) - {"the", "a", "of", "and", "for", "to", "in", "at"}
+              for x in (a, b))
+    return bool(wa and wb) and len(wa & wb) / len(wa | wb) >= 0.7
+
+
 def find_duplicate(conn: sqlite3.Connection, row: dict[str, Any]) -> str | None:
     key = posting_key(row.get("application_url") or row.get("official_job_url") or "")
     if key:
@@ -258,12 +265,14 @@ def find_duplicate(conn: sqlite3.Connection, row: dict[str, Any]) -> str | None:
                              (row[col], row["job_id"])).fetchone()
             if r:
                 return r["job_id"]
-    # Description similarity within the same company
+    # Description similarity within the same company. The titles must agree too:
+    # an employer's postings share so much standard text that a box-office job
+    # and an HR job can look alike.
     if len(row.get("description") or "") > 600:
-        cur = conn.execute("SELECT job_id, description FROM jobs WHERE company=? AND job_id<>?",
+        cur = conn.execute("SELECT job_id, title, description FROM jobs WHERE company=? AND job_id<>?",
                            (row["company"], row["job_id"]))
         for other in cur.fetchall():
-            if not other["description"]:
+            if not other["description"] or not same_title(row["title"], other["title"]):
                 continue
             ratio = difflib.SequenceMatcher(
                 None, row["description"][:2500], other["description"][:2500]).quick_ratio()

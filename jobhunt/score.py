@@ -19,7 +19,7 @@ from dataclasses import dataclass, asdict
 
 from .config.candidate import CANDIDATE as C
 from .config.taxonomy import (CANDIDATE_EXCLUDED_TITLE_PATTERNS, 
-    FAMILIES, HARD_EXCLUDE_BODY_PATTERNS, HARD_EXCLUDE_TITLE_PATTERNS,
+    FAMILIES, VIDEO_CORE_PATTERN, HARD_EXCLUDE_BODY_PATTERNS, HARD_EXCLUDE_TITLE_PATTERNS,
     LOW_PRIORITY_TITLE_PATTERNS,
 )
 from .normalize import HoursEstimate
@@ -272,6 +272,9 @@ def penalties(title: str, blob: str, employment_type: str,
             p += 30.0
             why.append(f"disqualifier in body /{pat}/ (-30)")
             break
+    if re.search(VIDEO_CORE_PATTERN, b):
+        p += 14.0
+        why.append("asks for experience making videos: video production is a core duty (-14)")
     if employment_type == "internship" and not re.search(r"\bpaid\b", b):
         p += 15.0
         why.append("internship with no stated pay (-15)")

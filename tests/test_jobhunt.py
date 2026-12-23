@@ -663,3 +663,64 @@ class TestPdfPostingsAndEmptyPages(unittest.TestCase):
                 def get(self, url, **k):
                     return Response(url, 200, f"<html><body><h1>Careers</h1><p>{line}</p></body></html>", True, "", url)
             self.assertEqual(scrape_careers_page("https://x.org/careers", F()), [], line)
+
+
+class TestDuplicatesRateLimitsAndExclusions(unittest.TestCase):
+    def test_shared_company_text_does_not_merge_different_jobs(self):
+        from jobhunt.pipeline import same_title
+        self.assertFalse(same_title("HR Assistant", "Digital Marketing & Analytics Associate"))
+        self.assertFalse(same_title("Box Office Associate", "Marketing Associate"))
+        self.assertTrue(same_title("Coordinator, Events", "Events Coordinator"))
+
+    def test_store_keeps_both_jobs(self):
+        import sqlite3
+        from jobhunt import db
+        from jobhunt.pipeline import find_duplicate
+        c = sqlite3.connect(":memory:")
+        c.row_factory = sqlite3.Row
+        c.execute("CREATE TABLE jobs (job_id TEXT, title TEXT, company TEXT, description TEXT, dedupe_key TEXT, "
+                  "application_url TEXT, official_job_url TEXT, ats_provider TEXT)")
+        text = "Mark Morris Dance Group is a company of dancers. " * 60
+        c.execute("INSERT INTO jobs VALUES ('1','Marketing Associate','MMDG',?,'k1','','','greenhouse')", (text,))
+        row = {"job_id": "2", "title": "HR Assistant", "company": "MMDG", "description": text, "dedupe_key": "k2"}
+        self.assertIsNone(find_duplicate(c, row))
+        self.assertEqual(find_duplicate(c, {**row, "title": "Associate, Marketing"}), "1")
+
+    def test_workday_429_is_not_an_empty_board(self):
+        from jobhunt.ats import RateLimited, Workday
+
+        class R:
+            status_code = 429
+
+        class F:
+            timeout = 5
+
+            class session:
+                @staticmethod
+                def post(*a, **k):
+                    return R()
+        Workday._last, Workday.limited = 0.0, False
+        try:
+            with self.assertRaises(RateLimited):
+                Workday.list_jobs("x|wd1|y", F())
+            self.assertTrue(Workday.limited)
+        finally:
+            Workday.limited = False
+
+    def test_dean_and_video_production_are_ruled_out(self):
+        from jobhunt.score import penalties
+        self.assertGreaterEqual(penalties("Dean Coordinator", "", "full_time", None)[0], 30)
+        self.assertEqual(penalties("Assistant to the Dean", "", "full_time", None)[0], 0)
+        self.assertEqual(penalties("Coordinator, Dean's Office", "", "full_time", None)[0], 0)
+        self.assertGreater(penalties("Digital Producer", "experience producing high-quality videos", "full_time", None)[0], 10)
+
+    def test_page_listing_several_jobs_is_not_one_posting(self):
+        from jobhunt.discover import fill_detail
+        from jobhunt.fetch import Response
+        page = ("<html><body><h1>Careers</h1><p>Full-Time Positions Development Officer, New York</p>"
+                "<p>Part-Time Positions Administrative Assistant, Chicago</p></body></html>")
+
+        class F:
+            def get(self, url, **k):
+                return Response(url, 200, page, True, "", url)
+        self.assertIsNone(fill_detail({"url": "https://x.org/careers"}, F()))

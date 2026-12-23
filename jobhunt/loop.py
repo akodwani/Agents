@@ -11,7 +11,7 @@ import sqlite3
 import time
 from dataclasses import dataclass, field
 
-from .ats import BY_NAME, detect_ats, list_jobs as ats_list_jobs
+from .ats import RateLimited, BY_NAME, detect_ats, list_jobs as ats_list_jobs
 from .config.employers_seed import PEERS, SEED
 from .config.taxonomy import EMPLOYER_INDUSTRIES, FAMILIES, all_titles, load_learned_titles
 from .db import connect, enqueue, mark, now, record_search, record_source, upsert
@@ -172,6 +172,13 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
     if provider and slug:
         try:
             stubs = ats_list_jobs(provider, slug, f)
+        except RateLimited:
+            # Not read, so not "checked": it stays due, and the next run tries it first.
+            conn.execute("UPDATE employers SET ats_provider=?, ats_slug=?, check_status='rate_limited', "
+                         "last_checked=NULL WHERE employer_id=?", (provider, slug, eid))
+            conn.commit()
+            stats.blocked_domains.append(f"{provider}:rate_limited")
+            return
         except Exception as exc:                     # noqa: BLE001 - adapter robustness
             status = "error"
             stats.blocked_domains.append(f"{provider}:{exc.__class__.__name__}")

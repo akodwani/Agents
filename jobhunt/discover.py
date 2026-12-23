@@ -179,6 +179,10 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
         out = {**stub, **{k: v for k, v in d.items() if v}}
     else:
         text = html_to_text(r.text, limit=12000)
+        # One page listing several jobs under these headings is not a posting:
+        # its text would mix them (and their cities) into one.
+        if len(re.findall(r"\b(?:Full|Part)[- ]Time (?:Positions|Openings|Opportunities)\b", text)) >= 2:
+            return None
         heads = [html_to_text(h, limit=200).strip() for h in re.findall(r"<h[1-3][^>]*>(.*?)</h[1-3]>", r.text, re.I | re.S)]
         title = next((h for h in heads if _ROLE_WORD.search(h) and len(h) < 90), "")
         if not title:

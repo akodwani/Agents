@@ -311,7 +311,14 @@ CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
     r"\bsdr\b", r"\bbdr\b", r"\bquota\b",
     r"\bvideo editor\b", r"\bvideo editing\b", r"\bpost[- ]production editor\b",
     r"\beditor\s*/\s*(?:producer|animator)\b",
+    # School deans handle student discipline; jobs in a dean's office are fine.
+    r"\bdean\b(?!['’]s| of .{0,30}office)(?<!to the dean)",
 ]
+
+# Postings that ask for a track record of making videos: professional video
+# production as a core duty, which the candidate has ruled out.
+VIDEO_CORE_PATTERN = (r"experience (?:with |in )?(?:producing|shooting|filming|editing|creating)"
+                      r"[^.]{0,40}\bvideos?\b")
 
 HARD_EXCLUDE_BODY_PATTERNS = [
     # Work that needs a native sign-language signer.
@@ -348,6 +355,7 @@ RED_FLAGS: dict[str, tuple[float, str]] = {
     r"\bquota\b|\bcommission\b": (4.0, "quota/commission-driven"),
     r"\bmust thrive under pressure\b|\bthrives? under pressure\b": (2.5, "'thrive under pressure'"),
     r"\bwear(?:s|ing)? many hats\b": (2.0, "'wear many hats'"),
+    r"\brespond(?:s|ing)? to breaking news\b|\bbreaking news (?:shifts?|coverage as needed|when needed)\b": (4.0, "breaking-news availability"),
     r"\btight deadlines\b|\baggressive deadlines\b": (2.0, "tight deadlines"),
     r"\burgent deliverables\b|\bfire drills\b": (2.0, "urgent deliverables"),
     r"\brotating shifts?\b|\bshift work\b": (4.0, "rotating shifts"),

@@ -13,6 +13,7 @@ ATS itself serves to anonymous browsers.
 from __future__ import annotations
 
 import re
+import time
 from typing import Callable
 from urllib.parse import urlparse
 
@@ -466,6 +467,10 @@ class Gem(_HtmlBoard):
 # ---------------------------------------------------------------------------
 # Workday (public cxs endpoint)
 # ---------------------------------------------------------------------------
+class RateLimited(Exception):
+    """The board said "too many requests": it was not read, so try it next run."""
+
+
 class Workday:
     PROVIDER = "workday"
 
@@ -480,8 +485,14 @@ class Workday:
         tenant, dc, site = slug.split("|")
         return f"https://{tenant}.{dc}.myworkdayjobs.com/{site}"
 
-    @staticmethod
-    def list_jobs(slug: str, f: Fetcher, search: str = "") -> list[dict]:
+    # Every Workday board is one shared service with one rate limit. Ask only for
+    # New York jobs, slowly, and stop for the rest of the run once it says 429.
+    DELAY = 6.0
+    limited = False
+    _last = 0.0
+
+    @classmethod
+    def list_jobs(cls, slug: str, f: Fetcher, search: str = "New York") -> list[dict]:
         try:
             tenant, dc, site = slug.split("|")
         except ValueError:
@@ -489,6 +500,10 @@ class Workday:
         api = f"https://{tenant}.{dc}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs"
         out, offset = [], 0
         while offset < 200:
+            if cls.limited:
+                raise RateLimited("Workday asked for fewer requests")
+            time.sleep(max(0.0, cls._last + cls.DELAY - time.time()))
+            cls._last = time.time()
             try:
                 resp = f.session.post(api, json={"appliedFacets": {}, "limit": 20,
                                                  "offset": offset, "searchText": search},
@@ -497,6 +512,11 @@ class Workday:
                                                "Accept": "application/json"})
             except Exception:
                 break
+            if resp.status_code == 429:
+                cls.limited = True
+                if out:
+                    return out
+                raise RateLimited("Workday asked for fewer requests")
             if resp.status_code != 200:
                 break
             data = resp.json()
