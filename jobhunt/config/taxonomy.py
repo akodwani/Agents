@@ -266,6 +266,8 @@ LOW_PRIORITY_TITLE_PATTERNS = [
     r"\b(?:customer|client) (?:service|care)\b", r"\btravel (?:booking|specialist|coordinator|agent)\b",
     r"\bcustomer travel\b",
     r"^(?!.*(?:editor|editorial|writer|producer|journalis|film|production|research)).*\btravel\b",
+    # Classroom support is a full school day on your feet; coaching is a sport.
+    r"\bteaching assistant\b", r"\bparaprofessional\b", r"/para\b", r"\bassistant coach\b",
     r"\bamazon (?:us|marketplace|ads|retail)\b", r"\bmarketplace\b",
 ]
 
@@ -281,7 +283,9 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
     r"\(test\)|\btest (?:posting|job|requisition)\b|\bdo not apply\b",
     r"\bphysician\b", r"\bnurse\b", r"\bpharmac", r"\btherapist\b",
     r"\bathletic trainer\b", r"\bsocial worker\b", r"\bdietitian\b", r"\bpsychologist\b",
-    r"\bteacher\b", r"\bintervention specialist\b", r"\bclinical research associate\b",
+    r"\bteacher\b", r"\bintervention specialist\b", r"\b(?:learning|reading|literacy|math) specialist\b",
+    r"\bquantitative researcher\b", r"^researcher, ", r"\bmember of technical staff\b", r"\bforward deployed\b",
+    r"\bstaff ux\b", r"\bsecurity operations\b", r"\blanguage specialist\b", r"\bregulatory\b", r"\bclinical research associate\b",
     r"\bit security\b", r"\bcyber ?security\b", r"\bsecurity (?:specialist|analyst|engineer)\b",
     # Evergreen resume collections, not openings.
     r"\btalent (?:pipeline|community|network|pool)\b", r"\bjoin our\b", r"\bgeneral application\b",
@@ -311,6 +315,10 @@ CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
     r"\bsdr\b", r"\bbdr\b", r"\bquota\b",
     r"\bvideo editor\b", r"\bvideo editing\b", r"\bpost[- ]production editor\b",
     r"\beditor\s*/\s*(?:producer|animator)\b",
+    # Fraud, risk, collections, trading and pricing: financial analysis under other names.
+    r"\bfraud\b", r"\brisk (?:management|analyst|support)\b", r"\bcollections (?:and|associate|specialist|coordinator|analyst)\b",
+    r"\btrading\b", r"\bpricing analyst\b", r"\binvestor relations\b",
+    r"\bvideo specialist\b", r"\bretoucher\b",
     # School deans handle student discipline; jobs in a dean's office are fine.
     r"\bdean\b(?!['’]s| of .{0,30}office)(?<!to the dean)",
 ]

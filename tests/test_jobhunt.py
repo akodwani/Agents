@@ -724,3 +724,13 @@ class TestDuplicatesRateLimitsAndExclusions(unittest.TestCase):
             def get(self, url, **k):
                 return Response(url, 200, page, True, "", url)
         self.assertIsNone(fill_detail({"url": "https://x.org/careers"}, F()))
+
+    def test_school_finance_and_specialist_noise(self):
+        from jobhunt.score import penalties
+        for bad in ("Fraud Risk Support Analyst", "Portfolio and Trading Associate", "Learning Specialist K-12",
+                    "Quantitative Researcher, Healthcare", "Collections and Landlord/Tenant Administration Associate",
+                    "Teaching Assistant K-12"):
+            self.assertGreaterEqual(penalties(bad, "", "full_time", None)[0], 12, bad)
+        for good in ("Corporate Receptionist", "Registrar Associate", "Office Coordinator - NYC", "Recruiting Coordinator",
+                     "Collections Assistant, Costume Institute", "Newsroom Operations Coordinator", "Library Assistant"):
+            self.assertEqual(penalties(good, "", "full_time", None)[0], 0, good)
