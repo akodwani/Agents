@@ -54,6 +54,8 @@ def _title_present(title: str, text: str) -> bool:
 # a job the moment it closes. That answer is decisive either way.
 
 _GH = re.compile(r"(?:job-boards|boards)\.greenhouse\.io/([^/?#]+)/jobs/(\d+)")
+_GH_JID = re.compile(r"[?&]gh_jid=(\d+)")
+_BAMBOO = re.compile(r"([a-z0-9_-]+)\.bamboohr\.com/careers/(\d+)", re.I)
 _LEVER = re.compile(r"jobs\.lever\.co/([^/?#]+)/([0-9a-f-]{36})")
 _ASHBY = re.compile(r"jobs\.ashbyhq\.com/([^/?#]+)/([0-9a-f-]{36})")
 _SR = re.compile(r"jobs\.smartrecruiters\.com/([^/?#]+)/(\d+)")
@@ -69,19 +71,32 @@ def _json(r):
         return None
 
 
-def ats_api_status(url: str, f: Fetcher) -> tuple[str | None, str]:
+def ats_api_status(url: str, f: Fetcher, gh_board: str = "") -> tuple[str | None, str]:
     """Ask the posting's own ATS whether it is still open.
 
     Returns ("open" | "closed" | None, evidence). None means the ATS could not
-    say (unsupported provider, network refusal, unexpected response)."""
+    say (unsupported provider, network refusal, unexpected response).
+    `gh_board` is the employer's Greenhouse board, for links that open on the
+    company's own site and carry only the posting id (?gh_jid=...)."""
     u = url or ""
-    m = _GH.search(u)
-    if m:
-        r = f.get(f"https://boards-api.greenhouse.io/v1/boards/{m[1]}/jobs/{m[2]}", retries=1)
+    m, jid = _GH.search(u), _GH_JID.search(u)
+    board, posting = (m[1], m[2]) if m else (gh_board, jid[1]) if gh_board and jid else ("", "")
+    if board:
+        r = f.get(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs/{posting}", retries=1)
         if r.status == 404:
             return "closed", "Greenhouse board API: posting no longer on the board (404)"
         if r.ok and (_json(r) or {}).get("id"):
             return "open", "Greenhouse board API lists the posting"
+        return None, ""
+    m = _BAMBOO.search(u)
+    if m:
+        r = f.get(f"https://{m[1]}.bamboohr.com/careers/{m[2]}/detail", retries=1)
+        if r.status == 404:
+            return "closed", "BambooHR board: posting not found (404)"
+        state = (((_json(r) or {}).get("result") or {}).get("jobOpening") or {}).get("jobOpeningStatus") if r.ok else None
+        if state:
+            return ("open", "BambooHR board marks the posting Open") if state == "Open" else (
+                "closed", f"BambooHR board marks the posting {state}")
         return None, ""
     m = _LEVER.search(u)
     if m:
@@ -139,7 +154,7 @@ def ats_api_status(url: str, f: Fetcher) -> tuple[str | None, str]:
 
 
 def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
-           use_browser: bool = True) -> dict:
+           use_browser: bool = True, gh_board: str = "") -> dict:
     """Verify one posting URL. Returns dict of verification fields."""
     out = {
         "verification_status": "UNCERTAIN",
@@ -152,7 +167,7 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
         out["verification_evidence"] = "no usable URL"
         return out
 
-    api_state, api_ev = ats_api_status(url, f)
+    api_state, api_ev = ats_api_status(url, f, gh_board)
     if api_state == "closed":
         out["verification_status"] = "DEAD"
         out["verification_evidence"] = api_ev
@@ -246,7 +261,7 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
         out["verification_status"] = "LIVE_CONFIRMED"
     elif title_ok and apply_ok and (company_ok or ld):
         out["verification_status"] = "LIVE_CONFIRMED"
-    elif title_ok or ld:
+    elif title_ok or ld or api_state == "open":
         out["verification_status"] = "LIKELY_LIVE"
     else:
         out["verification_status"] = "UNCERTAIN"

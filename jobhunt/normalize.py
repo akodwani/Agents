@@ -396,6 +396,27 @@ def drain_estimate(hours: HoursEstimate, red_w: float, family: str) -> str:
     return "severe"
 
 
+_TEMP_TITLE = re.compile(r"\((?:[^)]*\b)?(?:temporary|temp|contract|freelance)\b[^)]*\)|^(?:temporary|temp|freelance)\b", re.I)
+_TEMP_STATED = re.compile(
+    r"\bthis (?:is|role is|position is|job is) an? (?:[\w-]+,? ){0,4}?(?:contract|temporary|freelance) "
+    r"(?:role|position|job|assignment|opportunity)\b(?!.{0,80}\b(?:convert|permanent|perm)\b)", re.I | re.S)
+_ENDS = re.compile(r"\b(?:through|until|ending|ends(?: in)?)\s+(?:[A-Z][a-z]+\s*[-\u2013/]\s*)?"
+                   r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+                   r"\s+(?:\d{1,2},?\s+)?(20\d\d)")
+_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December"]
+
+
+def temp_already_over(blob: str, today: tuple[int, int]) -> str:
+    """'August 2026' when a temporary job's own stated end has passed, else ''.
+    `today` is (year, month)."""
+    m = _TEMP_STATED.search(blob or "")
+    end = _ENDS.search((blob or "")[m.start():m.end() + 200]) if m else None
+    if end and (int(end.group(2)), _MONTHS.index(end.group(1)) + 1) < today:
+        return f"{end.group(1)} {end.group(2)}"
+    return ""
+
+
 def employment_type(blob: str, given: str = "", title: str = "") -> str:
     g = (given or "").lower()
     if "part" in g:
@@ -403,6 +424,10 @@ def employment_type(blob: str, given: str = "", title: str = "") -> str:
     if "intern" in g:
         return "internship"
     if "contract" in g or "temp" in g or "freelance" in g:
+        return "contract"
+    # Job boards tag full-hours temp jobs "Full-time"; the title or a plain
+    # statement in the text ("this is a contract role") is more specific.
+    if _TEMP_TITLE.search(title or "") or _TEMP_STATED.search(re.sub(r"<[^>]+>|\s+", " ", blob or "")):
         return "contract"
     if "full" in g:
         return "full_time"

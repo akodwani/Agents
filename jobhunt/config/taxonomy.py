@@ -298,7 +298,7 @@ HARD_EXCLUDE_TITLE_PATTERNS = [
 # Each costs 30, enough to rule the job out.
 CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
     r"\baccount(?:ing|ant)\b", r"\bbookkeep", r"\breconcil", r"\bbilling\b",
-    r"\baccounts (?:payable|receivable)\b", r"\bcash applications?\b",
+    r"\baccounts (?:payable|receivable)\b", r"\bcash applications?\b", r"\bpayments? (?:coordinator|specialist|assistant|associate|analyst|processor)\b",
     r"\bfinancial (?:analyst|analysis|planning|reporting)\b", r"\bfp&a\b",
     # Forecasting and merchandise planning: spreadsheet number work like the current job.
     r"\bforecast\w*", r"\b(?:demand|merchandise|inventory|allocation|supply) (?:planner|planning|analyst)\b",
@@ -307,7 +307,7 @@ CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
     r"\brevenue (?:operations|ops|analyst)\b", r"\brevops\b", r"\bad (?:operations|ops|sales|traffic)\b",
     r"\bspec adherence\b", r"\bbanking\b", r"\bcredit analyst\b", r"\bunderwrit", r"\binvestments?\b",
     r"\bbusiness intelligence\b", r"\breporting analyst\b", r"\bdata analyst\b",
-    r"\bsales\b", r"\baccount executive\b", r"\b(?:business|sales) development representative\b",
+    r"\bsales\b", r"\baccount executive\b", r"\b(?:account|business|sales) development representative\b",
     r"\bsdr\b", r"\bbdr\b", r"\bquota\b",
     r"\bvideo editor\b", r"\bvideo editing\b", r"\bpost[- ]production editor\b",
     r"\beditor\s*/\s*(?:producer|animator)\b",

@@ -6,6 +6,7 @@ import difflib
 import json
 import re
 import sqlite3
+import time
 from typing import Any, Iterable
 
 from .config.taxonomy import (FAMILIES, LEARNED_PATH, load_learned_titles,
@@ -14,7 +15,7 @@ from .db import now, upsert
 from .normalize import (identity_mismatch, location_scope, classify_family, clean, content_hash, detect_remote,
                         drain_estimate, employment_type, estimate_hours,
                         norm_company, norm_location, norm_title, parse_experience,
-                        parse_salary, remote_employable_from_ny, scan_flags)
+                        parse_salary, remote_employable_from_ny, scan_flags, temp_already_over)
 from .score import effective_income, score_job, tier_for
 
 # Source ranking: which URL we would rather send the candidate to.
@@ -172,6 +173,13 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
         if flag not in flags:
             row["red_flags"] = json.dumps(flags + [flag])
         res.rationale.append(flag)
+        if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
+            res.tier = "RESEARCH_ONLY"
+
+    # A temporary job whose own stated end date has passed.
+    over = temp_already_over(re.sub(r"<[^>]+>|\s+", " ", row.get("_blob") or ""), time.gmtime()[:2])
+    if over:
+        res.rationale.append(f"the posting says this temporary job ran through {over}")
         if res.tier in ("APPLY_NOW", "APPLY_GOOD_FIT", "STRETCH", "PART_TIME"):
             res.tier = "RESEARCH_ONLY"
 

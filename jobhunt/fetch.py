@@ -164,6 +164,10 @@ class Fetcher:
                 continue
 
             ok = r.status_code == 200
+            # Without a stated charset requests assumes Latin-1, which garbles
+            # the bullets and quotes of UTF-8 pages.
+            if ok and "charset" not in r.headers.get("content-type", "").lower():
+                r.encoding = r.apparent_encoding or "utf-8"
             if ok and CHALLENGE.search(r.text[:6000]):
                 # An anti-bot challenge (Cloudflare, CAPTCHA) served as a page:
                 # recorded as a block and never solved or retried.

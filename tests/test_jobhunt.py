@@ -557,3 +557,67 @@ class TestDirectories:
     def test_run_command_can_reach_the_directory_tool(self):
         import jobhunt.cli as cli
         assert cli.Path(cli.__file__).resolve().parents[1].joinpath("tools", "directories.py").exists()
+
+
+class TestTempJobsAndFinalChecks:
+    def test_stated_contract_beats_board_label(self):
+        text = "<p>This is a contract role with anticipation to last until June 2027.</p>"
+        assert employment_type(text, "Full-time", "Recruiting Coordinator") == "contract"
+        assert employment_type("", "full_time", "Personnel Coordinator (Temporary)") == "contract"
+        assert employment_type("You will draft each contract.", "Full-time", "Contract Administrator") == "full_time"
+        assert employment_type("This is a temporary position with the potential to be converted to permanent.",
+                               "full_time", "Assistant") == "full_time"
+
+    def test_temp_job_past_its_end(self):
+        from jobhunt.normalize import temp_already_over
+        t = "This is a temporary position with an expected duration through July-August 2026."
+        assert temp_already_over(t, (2026, 12)) == "August 2026"
+        assert temp_already_over(t.replace("2026", "2027"), (2026, 12)) == ""
+        assert temp_already_over("Permanent role. Budget cycle ran through June 2020.", (2026, 12)) == ""
+
+    def test_payment_work_is_excluded(self):
+        import re
+        from jobhunt.config.taxonomy import CANDIDATE_EXCLUDED_TITLE_PATTERNS as P
+        assert any(re.search(p, "Talent Payment Coordinator", re.I) for p in P)
+
+    def test_checks_reach_unchecked_jobs_and_refresh_tiers(self, tmp_path, monkeypatch):
+        import sqlite3
+        import jobhunt.loop as loop
+        import jobhunt.pipeline as pipeline
+        from jobhunt.db import now
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        conn.execute("CREATE TABLE jobs (job_id TEXT, title TEXT, company TEXT, score REAL, tier TEXT, ats_provider TEXT,"
+                     "application_url TEXT, official_job_url TEXT, source_discovered_from TEXT, verification_status TEXT,"
+                     "verification_timestamp TEXT, verification_evidence TEXT)")
+        for jid, score, tier, ats, ts in [("unclear_today", 90, "STRETCH", "lever", now()),
+                                          ("never", 60, "STRETCH", "lever", ""),
+                                          ("captcha", 95, "RESEARCH_ONLY", next(iter(loop.BLOCKING_BOARDS)), ""),
+                                          ("rejected", 80, "REJECT", "lever", "")]:
+            conn.execute("INSERT INTO jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                         (jid, jid, "X", score, tier, ats, "u/" + jid, "", "", "UNCERTAIN", ts, ""))
+        seen, rescored = [], []
+        monkeypatch.setattr(loop, "verify", lambda url, *a, **k: seen.append(url) or {
+            "verification_status": "LIVE_CONFIRMED", "verification_timestamp": now(), "verification_evidence": "t"})
+        monkeypatch.setattr(pipeline, "rescore_all", lambda c: rescored.append(1) or {})
+        loop.finish_checks(conn, None, limit=1)
+        assert seen == ["u/never"] and rescored
+
+    def test_board_is_asked_when_the_link_is_on_the_company_site(self):
+        import json
+        from jobhunt.fetch import Response
+        from jobhunt.verify import ats_api_status, verify
+        class F:
+            asked = []
+            def get(self, url, **kw):
+                self.asked.append(url)
+                if "boards-api" in url:
+                    return Response(url, 200, json.dumps({"id": 5}), True, "", url)
+                if "bamboohr" in url:
+                    return Response(url, 200, json.dumps({"result": {"jobOpening": {"jobOpeningStatus": "Closed"}}}), True, "", url)
+                return Response(url, 0, "", False, "host refused by network policy; not retried")
+        link = "https://www.example.com/careers?gh_jid=5"
+        assert verify(link, "T", "Example", F(), gh_board="example")["verification_status"] == "LIKELY_LIVE"
+        assert "https://boards-api.greenhouse.io/v1/boards/example/jobs/5" in F.asked
+        assert ats_api_status(link, F()) == (None, "")
+        assert ats_api_status("https://x.bamboohr.com/careers/9", F())[0] == "closed"

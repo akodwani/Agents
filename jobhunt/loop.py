@@ -250,17 +250,26 @@ def verify_pending(conn: sqlite3.Connection, f: Fetcher, stats: IterationStats,
     """Verify unverified rows, and re-verify live ones whose verdict has aged:
     a job confirmed open last week may have closed since."""
     cutoff = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - recheck_hours * 3600))
+    # Every verdict ages the same way, an unclear one included: re-testing the
+    # same unclear rows each round would use up the limit before the rows that
+    # were never checked are reached. Those come first.
     rows = conn.execute(
-        "SELECT * FROM jobs WHERE score >= ? AND ("
-        "  verification_status IN ('UNCERTAIN','') OR"
-        "  (verification_status IN ('LIVE_CONFIRMED','LIKELY_LIVE')"
-        "   AND COALESCE(verification_timestamp,'') <= ?)) "
-        "ORDER BY score DESC LIMIT ?", (min_score, cutoff, limit)).fetchall()
+        "SELECT * FROM jobs WHERE score >= ? AND COALESCE(tier,'') <> 'REJECT' "
+        "AND COALESCE(verification_status,'') IN ('UNCERTAIN','','LIVE_CONFIRMED','LIKELY_LIVE') "
+        "AND COALESCE(verification_timestamp,'') <= ? "
+        "ORDER BY (COALESCE(verification_timestamp,'')='') DESC, score DESC", (min_score, cutoff)).fetchall()
+    # Boards that answer with a CAPTCHA wall are never knocked on.
+    rows = [r for r in rows if (r["ats_provider"] or "") not in BLOCKING_BOARDS][:limit]
     for r in rows:
-        if (r["ats_provider"] or "") in BLOCKING_BOARDS:
-            continue          # the board answers with a CAPTCHA wall: never knock on it
         url = r["application_url"] or r["official_job_url"]
-        res = verify(url, r["title"], r["company"], f)
+        # A job read from the employer's own Greenhouse board can be checked there
+        # even when its link opens on the company's site.
+        board = ""
+        if r["ats_provider"] == "greenhouse" and (r["source_discovered_from"] or "").startswith("employer_crawl:"):
+            e = conn.execute("SELECT ats_slug FROM employers WHERE ats_provider='greenhouse' AND name=?",
+                             (r["source_discovered_from"].split(":", 1)[1],)).fetchone()
+            board = (e["ats_slug"] or "") if e else ""
+        res = verify(url, r["title"], r["company"], f, gh_board=board)
         conn.execute(
             "UPDATE jobs SET verification_status=?, verification_timestamp=?, verification_evidence=? "
             "WHERE job_id=?",
@@ -460,6 +469,15 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
     return stats
 
 
+def finish_checks(conn: sqlite3.Connection, f: Fetcher, limit: int = 400) -> None:
+    """End of a run: check the jobs the rounds did not get to, then score again,
+    because a tier depends on the live check and is set before it."""
+    from .pipeline import rescore_all
+    stats = IterationStats(iteration=0)
+    verify_pending(conn, f, stats, limit=limit, min_score=40.0)
+    print(f"final checks: {stats.verified} jobs checked, {stats.rejected} closed; {rescore_all(conn)}")
+
+
 def run(max_iterations: int = 12, employer_budget: int = 40) -> list[IterationStats]:
     conn = connect()
     seed_employers(conn)
@@ -477,5 +495,6 @@ def run(max_iterations: int = 12, employer_budget: int = 40) -> list[IterationSt
         if plateaued(history):
             print("Marginal discovery has plateaued; stopping.")
             break
+    finish_checks(conn, f)
     conn.close()
     return history

@@ -318,14 +318,18 @@ class BambooHR:
         out = []
         for j in results:
             loc = j.get("location") or {}
+            # The list has no text; each opening's own page data does.
+            det, _ = f.get_json(f"https://{slug}.bamboohr.com/careers/{j.get('id','')}/detail")
+            det = ((det or {}).get("result") or {}).get("jobOpening") or {} if isinstance(det, dict) else {}
             out.append({
                 "title": j.get("jobOpeningName", ""),
                 "location": ", ".join(filter(None, [loc.get("city"), loc.get("state"), loc.get("country")]))
                             or ("Remote" if j.get("isRemote") else ""),
                 "url": f"https://{slug}.bamboohr.com/careers/{j.get('id','')}",
                 "application_url": f"https://{slug}.bamboohr.com/careers/{j.get('id','')}",
-                "date_posted": (j.get("datePosted") or "")[:10],
-                "description": "",
+                "date_posted": (det.get("datePosted") or j.get("datePosted") or "")[:10],
+                "description": html_to_text(det.get("description") or ""),
+                "salary_text": det.get("compensation") or "",
                 "ats_provider": "bamboohr",
                 "external_id": str(j.get("id", "")),
                 "employment_type_raw": j.get("employmentStatusLabel", ""),

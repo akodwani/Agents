@@ -1,8 +1,8 @@
 # Apply now
 
-Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
+Generated 2026-12-23T12:32:43Z. Ranked by fit with the candidate's acting-first constraints — acting compatibility (30) and workload (20) dominate the 100-point model.
 
-**54** LIVE_CONFIRMED, **0** LIKELY_LIVE and **6** unverified postings below.
+**53** LIVE_CONFIRMED, **2** LIKELY_LIVE and **5** unverified postings below.
 
 
 ## Primary list — verified live
@@ -19,7 +19,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1-3+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 26.0/30 — hybrid, ~35 h/wk
 - **Direct application:** https://www.bellwetherstaffing.com/View/Membership-Services-Coordinator-NYC
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:25:05Z — title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:57:23Z — title present on page; employer present on page; apply mechanism found
 
 ### Creative Producer — Hovercraft
 
@@ -33,21 +33,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 3-5+ years of experience; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hovercraft/jobs/4376378009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:12Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
-
-### Coordinator of Data and Evaluation — Research Foundation CUNY
-
-- **Score:** 84.0/100 (APPLY NOW)
-- **Compensation:** $58,000 - $62,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 34-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
-- **Why this fits:** research writing; acting-compat 22/30; workload 20/20; ~34-36 h/wk (UNCERTAIN); accessibility: strong
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **strong**
-- **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Coordinator-of-Data-and-Evaluation_JR5212
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:10Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-10; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:37Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Receptionist — Bloomberg Philanthropies - MW
 
@@ -61,7 +47,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1 year experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.5/30 — onsite, ~31-33 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/bloombergdotorg/jobs/8034865003
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:12Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:41Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Talent Coordinator — Crosby
 
@@ -75,7 +61,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1–3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 22.9/30 — onsite, ~32-34 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/crosby/cdf7e9da-3b0c-468a-a82a-fb6713755e96/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:12Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:41Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
 
 ### Project Coordinator — Orchestra
 
@@ -89,7 +75,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1-3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 25.4/30 — hybrid, ~32-35 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/orchestra/jobs/8961444002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:16Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:44Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Implementation Analyst — Meridianlink
 
@@ -103,7 +89,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 2-4 years of relevant experience; candidate accessibility: **strong**
 - **Acting compatibility:** 26.5/30 — remote, ~36-40 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:16Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-19; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:44Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-19; title present on page; employer present on page
 
 ### Safety Operations — Fal Ai
 
@@ -117,7 +103,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 28.5/30 — remote, ~34-36 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/fal-ai/a2f0450a-d654-41a1-948e-601d402875e3/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:19Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-03; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:48Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-03; title present on page; employer present on page
 
 ### Office and Operations Coordinator — Inspira Education
 
@@ -131,7 +117,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1–3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 22.9/30 — onsite, ~32-34 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/inspiraeducation/jobs/5503614008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:57:39Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:51Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### College Access & Preparedness Associate — Success Academy Charter Schools
 
@@ -145,7 +131,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 2–3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.5/30 — onsite, ~31-33 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/successacademycharterschool/jobs/5067235008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:57:49Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:07:51Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### ESOL Coordinator — Research Foundation CUNY
 
@@ -159,7 +145,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~31-33 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/ESOL-Coordinator_JR3168
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:26Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-02; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:07Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-02; title present on page; employer present on page
 
 ### Photonics Initiative Administrative Coordinator — Research Foundation CUNY
 
@@ -173,7 +159,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **strong**
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Photonics-Initiative-Administrative-Coordinator_JR159
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:31Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2025-12-22; title present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:12Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2025-12-22; title present on page
 
 ### English Web Novel Editorial Specialist Romance | Fantasy-Fully remote — Fuku
 
@@ -187,7 +173,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1 year of relevant experience; candidate accessibility: **strong**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://apply.workable.com/j/6783EF891F/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:57:53Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:07:51Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
 
 ### Education Specialist — Research Foundation CUNY
 
@@ -201,7 +187,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/Education-Specialist_JR4410
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:37Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-17; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:24Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-17; title present on page; employer present on page
 
 ### Research Associate — Research Foundation CUNY
 
@@ -215,7 +201,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/Research-Associate_JR4247
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:42Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-16; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:30Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-16; title present on page; employer present on page
 
 ### Associate Editor — Research Foundation CUNY
 
@@ -229,7 +215,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Associate-Editor_JR2902
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:48Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-06-22; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:35Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-06-22; title present on page; employer present on page
 
 ### Education Specialist - Younger Youth — Research Foundation CUNY
 
@@ -243,7 +229,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/Education-Specialist---Younger-Youth_JR192
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:53Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-28; title present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:40Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-28; title present on page
 
 ### Recruiting Coordinator — Runway Ml
 
@@ -257,7 +243,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 22.0/30 — onsite, ~35-38 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/runway-ml/07c09e07-3dcd-44c3-a59e-86603d9d007d/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:34Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-24; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:55Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-24; title present on page; employer present on page
 
 ### Program Assistant - Africa Peacebuilding and Developmental Dynamics — Social Science Research Council
 
@@ -271,7 +257,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/socialscienceresearchcouncil/jobs/8935111002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:37Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Career Connections Coordinator — Research Foundation CUNY
 
@@ -285,21 +271,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Bronx-New-York/Career-Connections-Coordinator_JR5247
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:03:59Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-10; title present on page; employer present on page
-
-### Personnel Coordinator (Temporary) — Research Foundation CUNY
-
-- **Score:** 79.5/100 (APPLY NOW)
-- **Compensation:** $60,000
-- **Location:** New York, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 34-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
-- **Why this fits:** research writing; acting-compat 22/30; workload 20/20; ~34-36 h/wk (UNCERTAIN); accessibility: plausible
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Personnel-Coordinator--Temporary-_JR1861
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:04Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-07; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:52:55Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-10; title present on page; employer present on page
 
 ### Copywriter — Phantom
 
@@ -313,7 +285,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 28.5/30 — remote, ~34-36 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/phantom/18e009e5-0c76-45e2-85ae-dc5726849c0d/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:37Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-09; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:58Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-09; title present on page; employer present on page; apply mechanism found
 
 ### Creative Producer, Good Housekeeping — Hearst
 
@@ -327,7 +299,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 24.0/30 — hybrid, ~36-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4477491009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:07:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Research Analyst II - Research, Evaluation, and Program Support | OAREDA — Research Foundation CUNY
 
@@ -341,7 +313,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Research-Analyst-II---Research--Evaluation--and-Program-Support---OAREDA_JR5625
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:09Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-14; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:53:13Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-14; title present on page; employer present on page
 
 ### Academic Specialist — Harlem Children's Zone
 
@@ -355,7 +327,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://apply.workable.com/j/32730E6C82/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:21Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:07:58Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
 
 ### Video Producer Fellowship — Semafor
 
@@ -369,7 +341,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: entry-level; candidate accessibility: **strong**
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/semafor/jobs/4724245005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:25Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:01Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Growth Specialist — Constellation Software, Inc.
 
@@ -383,7 +355,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 0-2 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.4/30 — hybrid, ~38-43 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/constellationsoftwareinc/jobs/4726115006
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:27Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:05Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Executive Receptionist — SPS North America
 
@@ -397,7 +369,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1–3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.5/30 — onsite, ~30 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/spsnorthamerica/jobs/5481727008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:31Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:01Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Content Editor — Higgsfieldai
 
@@ -411,7 +383,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/higgsfieldai/b9720c4e-23a6-4a59-bb1e-745986cf4ac2/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:32Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-03; title present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:05Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-03; title present on page
 
 ### Executive Assistant — Offchainlabs
 
@@ -425,7 +397,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 28.5/30 — remote, ~33-36 h/wk
 - **Direct application:** https://jobs.lever.co/offchainlabs/be7f00c0-55a5-4cc7-a924-273ce33ab490/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:41Z — Lever postings API lists the posting; title present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:09Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
 ### Content Writer — Vise
 
@@ -439,7 +411,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~36-38 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/vise/868ceb2f-d899-4d01-9946-0a668b2bfe89/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:55Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-05; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:12Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-05; title present on page; employer present on page
 
 ### Industry Specialist — Research Foundation CUNY
 
@@ -453,21 +425,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Industry-Specialist_JR4588
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:14Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-24; title present on page; employer present on page
-
-### Editorial Producer, Big Money in the Morning — Fox Corporation
-
-- **Score:** 76.7/100 (APPLY NOW)
-- **Compensation:** $102,000
-- **Location:** New York, New York, USA
-- **Work arrangement:** On-site
-- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
-- **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **strong**
-- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
-- **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Editorial-Producer--Big-Money-in-the-Morning_R50034393
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:20Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-04; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:53:59Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-09-24; title present on page; employer present on page
 
 ### Post Production Coordinator — Hearst
 
@@ -481,7 +439,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1+ year of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4478304009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:58Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:54:09Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Creative — Missionwired
 
@@ -495,7 +453,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 28.5/30 — remote, ~33-36 h/wk
 - **Direct application:** https://jobs.lever.co/MissionWired/ba48b127-45a0-46c4-8cca-bb3a270d2859/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:41Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:16Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Community Development & Partnership Associate — Pursuit
 
@@ -509,7 +467,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.4/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/pursuit/jobs/8152142
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:41Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:16Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Marketing Technology Specialist — Real Chemistry
 
@@ -523,7 +481,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~38-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/realchemistry/jobs/5501438008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:57:53Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:16:55Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Advisement/Career Specialist — Research Foundation CUNY
 
@@ -537,7 +495,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Brooklyn-New-York/Advisement-Career-Specialist_JR5337
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:32Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-18; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:54:20Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-18; title present on page; employer present on page
 
 ### Client Services Associate — SPS North America
 
@@ -551,7 +509,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~30 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/spsnorthamerica/jobs/5476730008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:59:03Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:07Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Operations Analyst, Enterprise — Cape
 
@@ -565,7 +523,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 25.3/30 — remote, ~36-39 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/Cape/c6c7f8aa-554f-4262-b683-a8fad3d03ac9/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:41Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-02; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:16Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-02; title present on page; employer present on page
 
 ### Grants Associate — Research Foundation CUNY
 
@@ -579,7 +537,21 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.4/30 — onsite, ~34-37 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Grants-Associate_JR5143
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:37Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:57:49Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
+
+### UAT Coordinator — Aime Leon Dore
+
+- **Score:** 75.2/100 (APPLY NOW)
+- **Compensation:** $60,000 - $66,000
+- **Location:** HQ - New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: 1-2 years of experience; candidate accessibility: **strong**
+- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
+- **Direct application:** https://www.aimeleondore.com/pages/careers?gh_jid=6209903004
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:31:44Z — Greenhouse board API lists the posting; employer present on page
 
 ### Program Delivery Coordinator (Contract) — Wikimedia Foundation
 
@@ -593,7 +565,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 2–3 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 28.5/30 — remote, ~32-35 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/wikimedia/jobs/8367429
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:07:55Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:19Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Acquisition, Production and Development Coordinator — Mantis
 
@@ -607,7 +579,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 24.0/30 — remote, ~40-48 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/mantis/jobs/4670399007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:04Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:23Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Administrative Assistant, Internal Operations — ACLU - National Office
 
@@ -621,7 +593,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 24.0/30 — hybrid, ~37-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/aclu/jobs/8978842002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:06Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:23Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Social Content Creator — Evvy
 
@@ -635,21 +607,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 3+ years of experience; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~33-36 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/Evvy/ea9f303d-df35-40d1-b944-d290a954b70f/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:08Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-18; title present on page; employer present on page
-
-### Executive Search Associate (Temp-to-Perm) — Success Academy Charter Schools
-
-- **Score:** 74.1/100 (APPLY - GOOD FIT)
-- **Compensation:** $80,000 - $100,000
-- **Location:** New York
-- **Work arrangement:** Hybrid
-- **Estimated workload:** 38-43 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** research writing; acting-compat 23/30; workload 13/20; ~38-43 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** 'fast-paced'
-- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 23.4/30 — hybrid, ~38-43 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/successacademycharterschool/jobs/5409234008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:12Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:23Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-05-18; title present on page; employer present on page
 
 ### Regulatory Operations Associate — Via
 
@@ -663,7 +621,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1–3 years of professional experience; candidate accessibility: **strong**
 - **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/via/jobs/8936661002
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:13Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:27Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Associate, Dasher & Logistics — Rotational Leadership Program — DoorDash USA
 
@@ -677,7 +635,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 1-2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.4/30 — hybrid, ~40 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/doordashusa/jobs/8356727
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:18Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:14Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Content Marketing Editor — Bisnow
 
@@ -691,7 +649,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
 - **Direct application:** https://jobs.lever.co/bisnow/9c589984-c6d9-4391-90ab-84c1b0f02c41/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:24Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:27Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Casting & Media Assistant — McCorkle Casting
 
@@ -705,7 +663,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.5/30 — hybrid, ~40-46 h/wk
 - **Direct application:** https://www.mccorklecasting.com/working-with-us
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:25:12Z — title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:58:30Z — title present on page; employer present on page; apply mechanism found
 
 ### Research Administrator — Research Foundation CUNY
 
@@ -719,7 +677,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 22.9/30 — onsite, ~30-33 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Research-Administrator_JR228
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:42Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2025-12-30; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:58:35Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2025-12-30; title present on page; employer present on page
 
 ### Surveillance Analyst — Kalshi
 
@@ -733,7 +691,7 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: 0–4 years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 19.4/30 — onsite, ~38-43 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/kalshi/48ec9ba9-63cb-49c3-8471-ab9a638d9702/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:27Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-25; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:27Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-25; title present on page; employer present on page
 
 ### Regional Marketing Specialist (NY, NJ, MA, DMV) — Think Academy US
 
@@ -747,54 +705,66 @@ Generated 2026-12-22T08:31:02Z. Ranked by fit with the candidate's acting-first 
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~37-42 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/thinkacademyus/jobs/8235029003
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:42Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:34Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
-### Temporary Program Coordinator — Research Foundation CUNY
+### Professional Development Quality Assurance Associate — Research Foundation CUNY
 
 - **Score:** 73.1/100 (APPLY - GOOD FIT)
-- **Compensation:** $65,000 - $70,000
-- **Location:** Flushing, New York
+- **Compensation:** $51,000 - $56,000
+- **Location:** New York, NY
 - **Work arrangement:** On-site
 - **Estimated workload:** 34-37 h/wk — confidence **LIKELY**; drain estimate: low
 - **Why this fits:** freedom professional; acting-compat 21/30; workload 16/20; ~34-37 h/wk (LIKELY); accessibility: plausible
 - **Main concern:** 'fast-paced'
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.4/30 — onsite, ~34-37 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Flushing-New-York/Temporary-Program-Coordinator_JR5420
-- **Verified live:** LIVE_CONFIRMED at 2026-12-21T14:04:47Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-03; title present on page; employer present on page
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Professional-Development-Quality-Assurance-Associate_JR852
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:59:31Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-05; title present on page; employer present on page
 
+### Associate, Nationwide Portfolio Strategy & Prospect Development — ACLU - National Office
 
-## Could not be verified (6)
-
-Scored normally, but the verifier could not settle whether these are open: the board refused this machine (Workday answers 429, some hosts are outside the allowed network), or the page loaded without recognisable posting content. Open the link before spending time on an application. See `search_log.md` → Sources for which hosts were unreachable.
-
-### C2C Internship Coordinator — Research Foundation CUNY
-
-- **Score:** 82.0/100 (APPLY - GOOD FIT)
-- **Compensation:** $75,000 - $78,000
-- **Location:** Long Island City, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 34-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
-- **Why this fits:** research writing; acting-compat 22/30; workload 20/20; ~34-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Score:** 73.0/100 (APPLY - GOOD FIT)
+- **Compensation:** $89,020
+- **Location:** New York, New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 40-48 h/wk — confidence **UNCERTAIN**; drain estimate: high
+- **Why this fits:** entertainment development; acting-compat 22/30; workload 9/20; ~40-48 h/wk (UNCERTAIN); accessibility: plausible
 - **Main concern:** no red-flag language detected in the posting
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
-- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/C2C-Internship-Coordinator_JR5226
-- **Verified live:** UNCERTAIN at 2026-12-22T08:25:05Z — rendered with headless browser; page loaded but posting content not recognised
+- **Acting compatibility:** 21.5/30 — hybrid, ~40-48 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/aclu/jobs/8782750002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:34Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
-### Executive and Strategy Coordinator — Staten Island Museum
+### Public Relations Writer (Full-Time, Remote) — Fuku
 
-- **Score:** 76.5/100 (APPLY - GOOD FIT)
-- **Compensation:** $50,000
-- **Location:** Staten Island, NY
-- **Work arrangement:** On-site
-- **Estimated workload:** 35 h/wk — confidence **KNOWN**; drain estimate: low
-- **Why this fits:** freedom professional; acting-compat 22/30; workload 20/20; ~35 h/wk (KNOWN); accessibility: plausible; positive signals: explicit 30-35h week
+- **Score:** 72.7/100 (APPLY - GOOD FIT)
+- **Compensation:** UNKNOWN
+- **Location:** Remote (US)
+- **Work arrangement:** Remote
+- **Estimated workload:** 36-39 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 26/30; workload 18/20; ~36-39 h/wk (LIKELY); accessibility: plausible; positive signals: fully remote
 - **Main concern:** no red-flag language detected in the posting
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 22.0/30 — onsite, ~35 h/wk
-- **Direct application:** https://www.idealist.org/en/nonprofit-job/3adb538577b04e0a9a7b8a4ccee32777-executive-and-strategy-coordinator-staten-island-museum-staten-island
-- **Verified live:** UNCERTAIN at 2026-12-22T08:25:09Z — host refused by network policy; not retried
+- **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
+- **Direct application:** https://apply.workable.com/fuku/j/37869F91A8/
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T11:59:45Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+
+
+## Secondary list — likely live, verification incomplete
+
+### Editorial Producer, Big Money in the Morning — Fox Corporation
+
+- **Score:** 76.7/100 (APPLY - GOOD FIT)
+- **Compensation:** $102,000
+- **Location:** New York, New York, USA
+- **Work arrangement:** On-site
+- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **strong**
+- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
+- **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Editorial-Producer--Big-Money-in-the-Morning_R50034393
+- **Verified live:** LIKELY_LIVE at 2026-12-23T12:08:01Z — rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-12-04; title present on page; employer present on page
 
 ### Software Support Analyst I — Mark43
 
@@ -808,21 +778,54 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: 2 years of professional experience; candidate accessibility: **strong**
 - **Acting compatibility:** 26.5/30 — remote, ~38-42 h/wk
 - **Direct application:** https://mark43.com/list-job/8303515?gh_jid=8303515
-- **Verified live:** UNCERTAIN at 2026-12-22T08:25:09Z — host refused by network policy; not retried
+- **Verified live:** LIKELY_LIVE at 2026-12-23T12:31:42Z — Greenhouse board API lists the posting; posting page itself could not be loaded
 
-### UAT Coordinator — Aime Leon Dore
 
-- **Score:** 75.2/100 (APPLY - GOOD FIT)
-- **Compensation:** $60,000 - $66,000
-- **Location:** HQ - New York
+## Could not be verified (5)
+
+Scored normally, but the verifier could not settle whether these are open: the board refused this machine (Workday answers 429, some hosts are outside the allowed network), or the page loaded without recognisable posting content. Open the link before spending time on an application. See `search_log.md` → Sources for which hosts were unreachable.
+
+### Coordinator of Data and Evaluation — Research Foundation CUNY
+
+- **Score:** 84.0/100 (APPLY - GOOD FIT)
+- **Compensation:** $58,000 - $62,000
+- **Location:** New York, NY
 - **Work arrangement:** On-site
-- **Estimated workload:** 38-42 h/wk — confidence **UNCERTAIN**; drain estimate: moderate
-- **Why this fits:** research writing; acting-compat 20/30; workload 14/20; ~38-42 h/wk (UNCERTAIN); accessibility: strong
+- **Estimated workload:** 34-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 22/30; workload 20/20; ~34-36 h/wk (UNCERTAIN); accessibility: strong
 - **Main concern:** no red-flag language detected in the posting
-- **Experience fit:** required: 1-2 years of experience; candidate accessibility: **strong**
-- **Acting compatibility:** 20.0/30 — onsite, ~38-42 h/wk
-- **Direct application:** https://www.aimeleondore.com/pages/careers?gh_jid=6209903004
-- **Verified live:** UNCERTAIN at UNKNOWN
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **strong**
+- **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Coordinator-of-Data-and-Evaluation_JR5212
+- **Verified live:** UNCERTAIN at 2026-12-23T12:21:46Z — rendered with headless browser; page loaded but posting content not recognised
+
+### C2C Internship Coordinator — Research Foundation CUNY
+
+- **Score:** 82.0/100 (APPLY - GOOD FIT)
+- **Compensation:** $75,000 - $78,000
+- **Location:** Long Island City, New York
+- **Work arrangement:** On-site
+- **Estimated workload:** 34-36 h/wk — confidence **UNCERTAIN**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 22/30; workload 20/20; ~34-36 h/wk (UNCERTAIN); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~34-36 h/wk
+- **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/C2C-Internship-Coordinator_JR5226
+- **Verified live:** UNCERTAIN at 2026-12-23T12:21:50Z — rendered with headless browser; page loaded but posting content not recognised
+
+### Executive and Strategy Coordinator — Staten Island Museum
+
+- **Score:** 76.5/100 (APPLY - GOOD FIT)
+- **Compensation:** $50,000
+- **Location:** Staten Island, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 35 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 22/30; workload 20/20; ~35 h/wk (KNOWN); accessibility: plausible; positive signals: explicit 30-35h week
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 22.0/30 — onsite, ~35 h/wk
+- **Direct application:** https://www.idealist.org/en/nonprofit-job/3adb538577b04e0a9a7b8a4ccee32777-executive-and-strategy-coordinator-staten-island-museum-staten-island
+- **Verified live:** UNCERTAIN at 2026-12-23T12:21:53Z — host refused by network policy; not retried
 
 ### Recruitment Specialist — Research Foundation CUNY
 
@@ -836,7 +839,7 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.7/30 — onsite, ~32-34 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/Recruitment-Specialist_JR3525
-- **Verified live:** UNCERTAIN at 2026-12-22T08:25:09Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-23T12:21:53Z — rendered with headless browser; page loaded but posting content not recognised
 
 ### Platform and Content Operations Associate — PBS
 
@@ -850,10 +853,10 @@ Scored normally, but the verifier could not settle whether these are open: the b
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 26.5/30 — remote, ~36-39 h/wk
 - **Direct application:** https://vhr-pbs.wd115.myworkdayjobs.com/en-US/PBSCareers/job/Platform-and-Content-Operations-Associate_JR1000311
-- **Verified live:** UNCERTAIN at 2026-12-22T08:25:12Z — rendered with headless browser; page loaded but posting content not recognised
+- **Verified live:** UNCERTAIN at 2026-12-23T12:21:57Z — rendered with headless browser; page loaded but posting content not recognised
 
 
-## Part-time options, listed separately (23)
+## Part-time options, listed separately (36)
 
 Good fits on schedule and subject, but at their stated hours they are unlikely to clear the $45K floor on their own (a part-time annual range is read as pro-rated, the conservative assumption). Two dependable part-time roles that fit together can make one day job; or the employer may confirm the pay is not pro-rated.
 
@@ -869,7 +872,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 29.1/30 — remote, ~24-30 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4473449009
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:58:25Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:01Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Part-Time Producer, Create or Destroy — Vox Media
 
@@ -883,7 +886,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: 3+ years of experience; candidate accessibility: **plausible**
 - **Acting compatibility:** 30.0/30 — remote, ~18-27 h/wk
 - **Direct application:** http://boards.greenhouse.io/voxmedia/jobs/8328885?gh_jid=8328885
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T07:59:15Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:07Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Braze Messaging Specialist — The Motley Fool
 
@@ -897,7 +900,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 30.0/30 — remote, ~20 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/themotleyfool/jobs/5313443007
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:04Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:23Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### AI Content Creator — Vocal Media
 
@@ -911,7 +914,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 30.0/30 — remote, ~10-12 h/wk
 - **Direct application:** https://jobs.lever.co/get-vocal-pbc/c6a5ee3b-0f67-443f-857e-413c5e787de5/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:06Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:23Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Sleeper Sports Team Content Curator — Sleeper
 
@@ -925,7 +928,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 30.0/30 — remote, ~20-30 h/wk
 - **Direct application:** https://jobs.ashbyhq.com/sleeper/0df044af-b10f-4d75-8fc5-af16f1aabe7d/application
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:14:33Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2025-02-19; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:17:41Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2025-02-19; title present on page; employer present on page
 
 ### Social Media Content Creator - Part-time – NYC — BaubleBar
 
@@ -939,7 +942,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: 1-2 years experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.5/30 — onsite, ~17-26 h/wk
 - **Direct application:** https://boards.greenhouse.io/baublebar/jobs/8268405?gh_jid=8268405
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:15:38Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:32Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Product Development Coordinator (Temporary to Possible Hire) – NYC — BaubleBar
 
@@ -953,7 +956,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: 1-2 years of professional experience; candidate accessibility: **strong**
 - **Acting compatibility:** 23.5/30 — onsite, ~18-27 h/wk
 - **Direct application:** https://boards.greenhouse.io/baublebar/jobs/8400697?gh_jid=8400697
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:15:40Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:32Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Executive Assistant, NYT Wirecutter — The New York Times
 
@@ -967,7 +970,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: 2+ years of experience; candidate accessibility: **strong**
 - **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/thenewyorktimes/jobs/4743754005
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:16:08Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:20:47Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Concierge Associate — SPS North America
 
@@ -981,7 +984,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/spsnorthamerica/jobs/5461462008
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:08:17Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:08:14Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Stock Coordinator (Nolita Women's) — Buckmason
 
@@ -995,7 +998,21 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
 - **Direct application:** https://jobs.lever.co/buckmason/64128100-c760-40f9-a288-eada3413a25b/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:22:29Z — Lever postings API lists the posting; title present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:22:36Z — Lever postings API lists the posting; title present on page; apply mechanism found
+
+### 508 Compliance Associate (Part-Time) — American Institutes for Research
+
+- **Score:** 66.2/100 (PART-TIME (below income floor on its own))
+- **Compensation:** UNKNOWN
+- **Location:** US-Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 20-30 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 30/30; workload 20/20; ~20-30 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~20-30 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/americaninstitutesforresearch/jobs/5511399008
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:25:57Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Part Time Stylist (Nolita Men's) — Buckmason
 
@@ -1009,7 +1026,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
 - **Direct application:** https://jobs.lever.co/buckmason/813ac579-8c37-4126-af50-2e27923450b1/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:23:22Z — Lever postings API lists the posting; title present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:23:44Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
 ### Seasonal Part-Time Stylist (Flatiron Women's) — Buckmason
 
@@ -1023,7 +1040,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
 - **Direct application:** https://jobs.lever.co/buckmason/b93e044c-18aa-4f01-b1e6-33c139522fa1/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:23:29Z — Lever postings API lists the posting; title present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:23:51Z — Lever postings API lists the posting; title present on page; apply mechanism found
 
 ### Stylist (Manhattan) — Catbird
 
@@ -1037,7 +1054,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
 - **Direct application:** https://jobs.lever.co/Catbird/31143a4b-ed80-4c48-93a4-1a922a2f3ce1/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:23:31Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:23:56Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Social Media and Brand Creative — Co–Star
 
@@ -1051,21 +1068,49 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 30.0/30 — remote, ~15-20 h/wk
 - **Direct application:** https://job-boards.greenhouse.io/costar/jobs/6140398004
-- **Verified live:** LIVE_CONFIRMED at 2026-12-22T08:25:49Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:05Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
-### Seasonal Stylist (Retail) (Part-time) — Mejuri
+### Executive Assistant US-Based Part Time — Getwingapp
 
-- **Score:** 62.5/100 (PART-TIME (below income floor on its own))
-- **Compensation:** $23,400 - $26,000
-- **Location:** New York, New York
-- **Work arrangement:** On-site
-- **Estimated workload:** 20-30 h/wk — confidence **LIKELY**; drain estimate: low
-- **Why this fits:** creative bridge; acting-compat 24/30; workload 20/20; ~20-30 h/wk (LIKELY); accessibility: plausible
+- **Score:** 63.2/100 (PART-TIME (below income floor on its own))
+- **Compensation:** UNKNOWN
+- **Location:** New York City
+- **Work arrangement:** Remote
+- **Estimated workload:** 22-34 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** research writing; acting-compat 29/30; workload 17/20; ~22-34 h/wk (LIKELY); accessibility: poor
+- **Main concern:** overtime expected; 'fast-paced'
+- **Experience fit:** required: 5+ years of related experience; candidate accessibility: **poor**
+- **Acting compatibility:** 28.9/30 — remote, ~22-34 h/wk
+- **Direct application:** https://jobs.lever.co/getwingapp/f5b4e145-b729-4b12-a9e0-5bc02fc1828e/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:21Z — Lever postings API lists the posting; title present on page; apply mechanism found
+
+### Educational Lesson Writer (Part-Time, Remote) — Turboai
+
+- **Score:** 63.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $20,800
+- **Location:** New York City
+- **Work arrangement:** Remote
+- **Estimated workload:** 10 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 30/30; workload 20/20; ~10 h/wk (KNOWN); accessibility: plausible; positive signals: async culture
 - **Main concern:** no red-flag language detected in the posting
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 23.5/30 — onsite, ~20-30 h/wk
-- **Direct application:** https://job-boards.greenhouse.io/mejuri/jobs/4717555006
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:20:43Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+- **Acting compatibility:** 30.0/30 — remote, ~10 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/turboai/2ea0f33b-1e41-48bf-9aaa-677263ee3751/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:03Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-02; title present on page
+
+### Law School Admissions Consultant — Inspira Education
+
+- **Score:** 62.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** UNKNOWN
+- **Location:** Remote, United States
+- **Work arrangement:** Remote
+- **Estimated workload:** 16-24 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** steady support; acting-compat 30/30; workload 20/20; ~16-24 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~16-24 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/inspiraeducation/jobs/5468217008
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:38Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Administrative Coordinator — Research Foundation CUNY
 
@@ -1079,7 +1124,21 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~17-26 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Bronx-New-York/Administrative-Coordinator_JR5141
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:20:49Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:45Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-30; title present on page; employer present on page
+
+### Studio & Community Associate (Part-Time) - Williamsburg — ALO
+
+- **Score:** 61.7/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $24,752 - $33,488
+- **Location:** Williamsburg, Brooklyn, NY (10006)
+- **Work arrangement:** On-site
+- **Estimated workload:** 28 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** steady support; acting-compat 24/30; workload 19/20; ~28 h/wk (KNOWN); accessibility: strong
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: entry-level; candidate accessibility: **strong**
+- **Acting compatibility:** 23.5/30 — onsite, ~28 h/wk
+- **Direct application:** https://boards.greenhouse.io/aloyoga/jobs/6016542004?gh_jid=6016542004
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:44Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Guest Experience Ambassador — Verneek
 
@@ -1093,21 +1152,91 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 21.4/30 — onsite, ~20-31 h/wk
 - **Direct application:** https://apply.workable.com/j/00F5F61BB1/apply
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T10:21:57Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:25:59Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
 
-### Freelance Production Assistant, The Big Weekend Show — Fox Corporation
+### ELA Associate Instructor (9th - 11th Grade) — SEO (Sponsors for Educational Opportunity)
 
-- **Score:** 59.4/100 (PART-TIME (below income floor on its own))
-- **Compensation:** $18,784 - $23,230
-- **Location:** New York, New York, USA
+- **Score:** 61.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $38,480
+- **Location:** New York, New York, United States
 - **Work arrangement:** On-site
-- **Estimated workload:** 22-35 h/wk — confidence **LIKELY**; drain estimate: moderate
-- **Why this fits:** physical production; acting-compat 23/30; workload 16/20; ~22-35 h/wk (LIKELY); accessibility: plausible
-- **Main concern:** high volume workload; tight deadlines; 'fast-paced'
+- **Estimated workload:** 15-22 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** research writing; acting-compat 24/30; workload 20/20; ~15-22 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
-- **Acting compatibility:** 23.2/30 — onsite, ~22-35 h/wk
-- **Direct application:** https://fox.wd1.myworkdayjobs.com/Domestic/job/New-York-New-York-USA/Freelance-Production-Assistant--The-Big-Weekend-Show_R50034293
-- **Verified live:** LIKELY_LIVE at 2026-12-17T07:44:15Z — Workday CXS API lists the posting; posting page itself could not be loaded
+- **Acting compatibility:** 23.5/30 — onsite, ~15-22 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/sponsorsforeducationalopportunity/jobs/8916841002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:55Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Collegiate Associates Program — Manhattan Institute for Policy Research, Inc.
+
+- **Score:** 60.2/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $17,680
+- **Location:** New York
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 28/30; workload 19/20; ~20 h/wk (KNOWN); accessibility: plausible
+- **Main concern:** 'fast-paced'
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/manhattaninstituteforpolicyresearchinc/jobs/4001718009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:04Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Podcast Support Specialist — Slate
+
+- **Score:** 60.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** UNKNOWN
+- **Location:** Remote - US ONLY
+- **Work arrangement:** Remote
+- **Estimated workload:** 20-30 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 30/30; workload 20/20; ~20-30 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~20-30 h/wk
+- **Direct application:** https://jobs.lever.co/slate/3d68c914-13bf-4472-b137-676521cc1419/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:55Z — Lever postings API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Hiring and Recruitment Specialist — Nory Co
+
+- **Score:** 60.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $15,600 - $28,860
+- **Location:** New York, NY
+- **Work arrangement:** Remote
+- **Estimated workload:** 10-20 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 30/30; workload 20/20; ~10-20 h/wk (KNOWN); accessibility: plausible; positive signals: flexible schedule, fully remote
+- **Main concern:** employer identity unconfirmed: board matched by a single-word company name - check this is the right company
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 30.0/30 — remote, ~10-20 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/nory-co/47288675-28c5-4817-bb60-47108c118dac/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:16Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-07; title present on page; employer present on page
+
+### Operations Coordinator — Hearst
+
+- **Score:** 59.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $31,200
+- **Location:** New York, NY, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 28/30; workload 20/20; ~20 h/wk (KNOWN); accessibility: plausible; positive signals: defined hybrid days
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 27.5/30 — hybrid, ~20 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/hearst/jobs/4508818009
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:16Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
+
+### Career Assistant — SEO (Sponsors for Educational Opportunity)
+
+- **Score:** 58.9/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $25,714 - $27,950
+- **Location:** New York, New York, United States
+- **Work arrangement:** Hybrid
+- **Estimated workload:** 16-27 h/wk — confidence **LIKELY**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 25/30; workload 16/20; ~16-27 h/wk (LIKELY); accessibility: strong
+- **Main concern:** weekend work; 'fast-paced'
+- **Experience fit:** required: 1-2 years of professional experience; candidate accessibility: **strong**
+- **Acting compatibility:** 25.4/30 — hybrid, ~16-27 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/sponsorsforeducationalopportunity/jobs/8427199002
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:20Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Part-time Strategic Project Specialist — Research Foundation CUNY
 
@@ -1121,7 +1250,21 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Part-time-Strategic-Project-Specialist_JR2206
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:35Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-28; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:13Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-04-28; title present on page; employer present on page
+
+### Math Teaching Assistant — Think Academy US
+
+- **Score:** 58.2/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $39,000
+- **Location:** Remote
+- **Work arrangement:** Remote
+- **Estimated workload:** 20-30 h/wk — confidence **KNOWN**; drain estimate: high
+- **Why this fits:** freedom professional; acting-compat 29/30; workload 16/20; ~20-30 h/wk (KNOWN); accessibility: plausible; positive signals: explicit 30-35h week
+- **Main concern:** weekend work; quota/commission-driven
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 29.1/30 — remote, ~20-30 h/wk
+- **Direct application:** https://job-boards.greenhouse.io/thinkacademyus/jobs/6975528003
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:24Z — Greenhouse board API lists the posting; title present on page; employer present on page; apply mechanism found
 
 ### Assistant Paramedic Program Coordinator — Research Foundation CUNY
 
@@ -1135,7 +1278,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~21 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Long-Island-City-New-York/Assistant-Paramedic-Program-Coordinator_JR3121
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:46Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-01; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:20Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-01; title present on page; employer present on page
 
 ### Administrative Assistant — Research Foundation CUNY
 
@@ -1149,7 +1292,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Administrative-Assistant_JR471
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:49Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-04; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:31Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-02-04; title present on page; employer present on page
 
 ### Fitness Center Attendant — Research Foundation CUNY
 
@@ -1163,7 +1306,7 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/Flushing-New-York/Fitness-Center-Attendant_JR3115
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:23:56Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-07; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:36Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-07-07; title present on page; employer present on page
 
 ### Office Assistant — Research Foundation CUNY
 
@@ -1177,4 +1320,46 @@ Good fits on schedule and subject, but at their stated hours they are unlikely t
 - **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
 - **Acting compatibility:** 23.5/30 — onsite, ~15 h/wk
 - **Direct application:** https://rfcuny.wd108.myworkdayjobs.com/RFCUNY/job/New-York-NY/Office-Assistant_JR5116
-- **Verified live:** LIVE_CONFIRMED at 2026-12-17T09:24:07Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-11; title present on page; employer present on page
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:27:49Z — Workday CXS API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-11-11; title present on page; employer present on page
+
+### Studio Assistant (Manhattan, NYC) — Nory Co
+
+- **Score:** 57.0/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $19,890
+- **Location:** New York, NY
+- **Work arrangement:** On-site
+- **Estimated workload:** 20-25 h/wk — confidence **KNOWN**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 20/20; ~20-25 h/wk (KNOWN); accessibility: plausible; positive signals: flexible schedule
+- **Main concern:** employer identity unconfirmed: board matched by a single-word company name - check this is the right company
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~20-25 h/wk
+- **Direct application:** https://jobs.ashbyhq.com/nory-co/b9d68ae9-86a5-4e7c-b372-11b5a3e527cb/application
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:31Z — Ashby job-board API lists the posting; rendered with headless browser; JobPosting JSON-LD present; datePosted 2026-10-07; title present on page; employer present on page
+
+### Museum Events & Hospitality Coordinator — Museum of the Moving Image
+
+- **Score:** 56.3/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $20,800
+- **Location:** UNKNOWN
+- **Work arrangement:** On-site
+- **Estimated workload:** 20 h/wk — confidence **KNOWN**; drain estimate: moderate
+- **Why this fits:** freedom professional; acting-compat 23/30; workload 17/20; ~20 h/wk (KNOWN); accessibility: plausible; positive signals: flexible schedule
+- **Main concern:** nights and weekends required
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.2/30 — onsite, ~20 h/wk
+- **Direct application:** https://movingimage.us/about/employment/
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:28:10Z — title present on page; employer present on page; apply mechanism found
+
+### Activity Specialist — Harlem Children's Zone
+
+- **Score:** 55.5/100 (PART-TIME (below income floor on its own))
+- **Compensation:** $26,000 - $31,200
+- **Location:** New York, New York, United States
+- **Work arrangement:** On-site
+- **Estimated workload:** 16-24 h/wk — confidence **LIKELY**; drain estimate: low
+- **Why this fits:** freedom professional; acting-compat 24/30; workload 20/20; ~16-24 h/wk (LIKELY); accessibility: plausible
+- **Main concern:** no red-flag language detected in the posting
+- **Experience fit:** required: UNKNOWN; candidate accessibility: **plausible**
+- **Acting compatibility:** 23.5/30 — onsite, ~16-24 h/wk
+- **Direct application:** https://apply.workable.com/j/B270C58EC0/apply
+- **Verified live:** LIVE_CONFIRMED at 2026-12-23T12:26:07Z — rendered with headless browser; title present on page; employer present on page; apply mechanism found
