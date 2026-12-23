@@ -104,7 +104,7 @@ _ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|
 
 
 # Section pages under /careers/ or /jobs/ that are never a posting.
-_NOT_POSTING = re.compile(r"/(?:careers?|jobs?)/(?:benefits|internships?|students?|employers?|alumni[\w-]*|toolkit|search|"
+_NOT_POSTING = re.compile(r"/(?:careers?|jobs?)/(?:benefits|internships?|students?|employers?|alumni[\w-]*|toolkit|search|join-(?:our-team|us|the-team)|students-and-graduates|externship-program|hiring-cycle|"
                           r"login|culture|our-[\w-]+|faqs?|events|teams?|locations?)/?$", re.I)
 _NO_OPENINGS = re.compile(r"\bno (?:current(?:ly)? |other )?(?:open|available|job|vacan|employment)\w*(?: job| career)?\s*"
                           r"(?:positions?|openings?|opportunit\w+|roles|vacancies|right now|at (?:this|the)|at)|"
@@ -126,8 +126,9 @@ def pdf_posting(href: str) -> bool:
 
 def pdf_detail(stub: dict, page: str) -> dict | None:
     """Title and text of a PDF posting; None when the PDF is not a job description."""
+    page = page.replace("\ufb01", "fi").replace("\ufb02", "fl")       # ligatures: "Bene\ufb01ts"
     text = html_to_text(page, limit=12000)
-    if not re.search(r"responsibilit|qualification|duties|requirements", text, re.I):
+    if not re.search(r"responsib|qualification|duties|requirements|\bis seeking\b", re.sub(r"\s+", " ", text), re.I):
         return None
     lines = [html_to_text(x, limit=200).strip() for x in re.findall(r"<p>(.*?)</p>", page, re.S)][:40]
     title = ""
@@ -136,6 +137,12 @@ def pdf_detail(stub: dict, page: str) -> dict | None:
         if m:
             title = m.group(1).strip()
             break
+    if not title:
+        # Files that put every word on its own line: "Job / Title / Email / & / Design / Associate / Benefits".
+        m = re.match(r"\W*(?:job |position )?(?:title|role):? (.{4,80}?) (?:Reports|Benefits|Schedule|Industry|Location|"
+                     r"Salary|Type|Department|Team|Status|Supervisor|Position)\b", re.sub(r"\s+", " ", " ".join(lines)), re.I)
+        if m:
+            title = m.group(1).strip()
     if not title:
         # The heading: everything above the first "Label: value" line or sentence
         # (some files put every word of it on its own line).
@@ -195,10 +202,12 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
     # A title without a role word ("Working with us") is the page, not the job:
     # look for the role named in the text ("...a full-time Casting & Media Assistant").
     if not _ROLE_WORD.search(out.get("title") or ""):
-        m = re.search(r"((?:[A-Z][\w+/.-]*\s+(?:&\s+)?){1,4}(?:Assistant|Associate|Coordinator|Specialist|Manager|"
+        m = re.search(r"((?:[A-Z][\w+/.-]*[ \t]+(?:&[ \t]+)?){1,4}(?:Assistant|Associate|Coordinator|Specialist|Manager|"
                       r"Producer|Intern|Editor|Writer|Analyst|Receptionist|Designer|Planner|Stylist|Agent|Representative))\b", text)
         if m:
             out["title"] = m.group(1).strip()
+        elif stub.get("is_careers_page"):
+            return None                     # "Careers", "Join the Team": the page itself, no opening on it
     # Location: an explicit "Location:" line, else a city-state at the end of the URL.
     if not out.get("location"):
         m = re.search(r"\bLocation\s*:\s*([^|\n$]{2,60}?)(?:\s{2,}|\||\$|\n|$)", text)
@@ -222,6 +231,58 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
         if m:
             out["location"] = f"{m.group(1)}, {m.group(2)}"
     return out if out["title"] else None
+
+
+# Roles named in a heading of a page that lists its openings one under another.
+_ROLE_HEADING = re.compile(_ROLE_WORD.pattern[:-3] + r"|ushers?|reporter|attendant|clerk|technician|administrator|officer|"
+                           r"registrar|preparator|curator|archivist|educator|teacher|instructor|assistants|associates|"
+                           r"counselor|librarian|nurse|psychologist|custodian|host|cashier|monitor|proctor|accountant|"
+                           r"organizer|liaison|dean|paralegal|attorney|fellow)\b", re.I)
+_SECTION_BODY = re.compile(r"responsibilit|qualification|duties|requirements|compensation|salary|ideal candidate|to apply", re.I)
+_ASSET = re.compile(r"\.(?:css|js|png|jpe?g|svg|gif|webp|ico|woff2?)$|/wp-content/(?:plugins|themes)/|\{\{|%7B%7B", re.I)
+
+
+def page_sections(page: str, url: str) -> list[dict]:
+    """The openings written out on the careers page itself, one per heading.
+
+    Each becomes its own posting at <page>#<title>, with only its own text, so
+    several jobs on one page are neither merged nor reduced to the first."""
+    body = re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", " ", page, flags=re.S | re.I)
+    labelled, heads = [], []
+    for m in re.finditer(r"<(h[1-6]|summary|strong|b)\b[^>]*>(.*?)</\1>", body, re.S | re.I):
+        tag, text = m.group(1).lower(), re.sub(r"\s+", " ", html_to_text(m.group(2), limit=200)).strip(" :")
+        lab = re.match(r"(?:job |position )?title:\s*(.{4,90})$", text, re.I)
+        if lab:
+            labelled.append((m.start(), m.end(), 1, lab.group(1).strip()))
+        elif tag not in ("strong", "b"):
+            heads.append((m.start(), m.end(), 0 if tag == "summary" else int(tag[1]), text))
+    marks = labelled or heads
+    out, seen = [], set()
+    for i, (_, end, level, title) in enumerate(marks):
+        if not (4 < len(title) < 90 and _ROLE_HEADING.search(title)) or re.search(r"[?!]|\binternships?\b.*:", title, re.I):
+            continue
+        # Up to the next heading of the same rank or higher; a job's own
+        # sub-headings ("Qualifications") are lower and stay inside it.
+        stop = next((b for b, _, lv, _ in marks[i + 1:] if (lv <= level if level else lv == 0)), len(body))
+        if not level:
+            stop = min(stop, next((b for b, _, lv, _ in marks[i + 1:] if 0 < lv <= 2), len(body)))
+        text = html_to_text(body[end:stop], limit=12000).strip()
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        if slug in seen:
+            continue
+        stub = {"title": title.title() if title.isupper() else title, "location": "", "ats_provider": "company_site"}
+        if len(text) >= 300 and _SECTION_BODY.search(text):
+            m = re.search(r"\bLocation\s*:\s*([^|\n$]{2,60})", text)
+            link = f"{url.split('#')[0]}#{slug}"
+            out.append({**stub, "url": link, "application_url": link, "description": f"{title}\n{text}",
+                        "location": m.group(1).strip(" ,.-") if m else "", "needs_detail": False})
+            seen.add(slug)
+        else:
+            pdf = next((h for h in links(body[end:stop], url) if urlparse(h).path.lower().endswith(".pdf")), "")
+            if pdf:
+                out.append({**stub, "url": pdf, "application_url": pdf, "needs_detail": True})
+                seen.add(slug)
+    return out
 
 
 def _norm(s: str) -> str:
@@ -267,6 +328,10 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
         return []
     for href in links(r.text, r.url):
         p = urlparse(href)
+        if p.scheme == "http" and r.url.startswith("https://") and p.netloc == urlparse(r.url).netloc:
+            href = "https" + href[4:]               # an old plain link on a secure site
+        if _ASSET.search(p.path):
+            continue
         if not (JOB_URL_RE.search(p.path) or (not own and pdf_posting(href))) or _NOT_POSTING.search(p.path):
             continue
         if p.path.lower().endswith(".pdf") and not pdf_posting(href):
@@ -283,7 +348,9 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
     if not out and _NO_OPENINGS.search(html_to_text(r.text, limit=20000)):
         return []
     if not out:
+        out = page_sections(r.text, r.url)
+    if not out:
         # A careers page with no posting links may be the posting itself.
         out.append({"url": r.url, "application_url": r.url, "title": "", "location": "",
-                    "ats_provider": "company_site", "needs_detail": True})
+                    "ats_provider": "company_site", "needs_detail": True, "is_careers_page": True})
     return out[:200]

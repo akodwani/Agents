@@ -311,6 +311,11 @@ def _board_name(provider: str, slug: str, f: Fetcher | None) -> str | None:
     return name or slug.replace("-", " ").replace("_", " ").title()
 
 
+# Website menu text run together ("Events Academic Partners Media") is not a company.
+_MENU_WORDS = re.compile(r"\b(?:Events|Partners|Resources|Roundtables|Donate|Careers|Programs|About|Contact|"
+                         r"Newsletter|Volunteer|Press|Locations|Reports|Social)\b")
+
+
 def expand_employers_from_jobs(conn: sqlite3.Connection, stats: IterationStats,
                                f: Fetcher | None = None) -> None:
     """Grow the employer list from what the stored postings point at.
@@ -354,6 +359,8 @@ def expand_employers_from_jobs(conn: sqlite3.Connection, stats: IterationStats,
     for r in conn.execute("SELECT description FROM jobs WHERE score >= 55").fetchall():
         for m in company_re.finditer(r["description"] or ""):
             name = m.group(0).strip()
+            if _MENU_WORDS.search(name):
+                continue
             if 4 < len(name) < 60 and add_employer(
                     conn, name, industry="mentioned in posting",
                     why="named in a high-scoring job description", source="description_mining"):

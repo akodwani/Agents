@@ -643,6 +643,12 @@ class TestPdfPostingsAndEmptyPages(unittest.TestCase):
         self.assertEqual(d["title"], "After School Group Leader")
         self.assertEqual(d["location"], "Brooklyn, NY")
 
+    def test_pdf_title_label_split_into_words(self):
+        from jobhunt.discover import pdf_detail
+        words = "Job Title Email & Design Associate Bene\ufb01ts 403(b) Schedule Full Time. Acme is seeking a designer".split()
+        d = pdf_detail({"url": "https://x.org/a.pdf"}, "\n".join(f"<p>{w}</p>" for w in words))
+        self.assertEqual(d["title"], "Email & Design Associate")
+
     def test_pdf_is_never_confirmed_live(self):
         from jobhunt.fetch import Response
         from jobhunt.verify import verify
@@ -663,6 +669,54 @@ class TestPdfPostingsAndEmptyPages(unittest.TestCase):
                 def get(self, url, **k):
                     return Response(url, 200, f"<html><body><h1>Careers</h1><p>{line}</p></body></html>", True, "", url)
             self.assertEqual(scrape_careers_page("https://x.org/careers", F()), [], line)
+
+
+class TestOpeningsWrittenOnTheCareersPage(unittest.TestCase):
+    BODY = "<p>Responsibilities: " + "greet visitors and keep the calendar. " * 12 + "</p>"
+
+    def scrape(self, html, url="https://x.org/careers-page"):
+        from jobhunt.discover import scrape_careers_page
+        from jobhunt.fetch import Response
+
+        class F:
+            def get(self, u, **k):
+                return Response(u, 200, html, True, "", u)
+        return scrape_careers_page(url, F())
+
+    def test_each_heading_is_its_own_posting(self):
+        jobs = self.scrape(f"<h2>Front Desk Associate</h2>{self.BODY}<h3>Location: Brooklyn, NY</h3>"
+                           f"<h2>House Manager</h2>{self.BODY}<h2>About us</h2><p>We hire Editors.</p>")
+        self.assertEqual([j["title"] for j in jobs], ["Front Desk Associate", "House Manager"])
+        self.assertEqual(jobs[1]["url"], "https://x.org/careers-page#house-manager")
+        self.assertNotIn("About us", jobs[1]["description"])
+        self.assertFalse(any(j["needs_detail"] for j in jobs))
+
+    def test_title_label_and_pdf_sections(self):
+        jobs = self.scrape(f"<h4>Jobs</h4><strong>Title: Office Manager</strong>{self.BODY}")
+        self.assertEqual(jobs[0]["title"], "Office Manager")
+        jobs = self.scrape('<h5>Office Manager</h5><a href="/files/abc123.pdf">Apply</a>')
+        self.assertEqual(jobs[0]["url"], "https://x.org/files/abc123.pdf")
+
+    def test_assets_and_templates_are_not_postings_and_http_links_are_upgraded(self):
+        jobs = self.scrape('<a href="/careers/{{{data.link}}}">x</a><link href="/wp-content/plugins/a/view/b.css">'
+                           '<a href="http://x.org/up/Email-Design-Associate.pdf">Email Design Associate</a>')
+        self.assertEqual([j["url"] for j in jobs], ["https://x.org/up/Email-Design-Associate.pdf"])
+
+    def test_a_careers_page_with_no_role_on_it_is_not_a_job(self):
+        from jobhunt.discover import fill_detail
+        from jobhunt.fetch import Response
+        html = "<title>Join the Team</title><p>We value people.</p>"
+
+        class F:
+            def get(self, u, **k):
+                return Response(u, 200, html, True, "", u)
+        stub = self.scrape(html)[0]
+        self.assertIsNone(fill_detail(stub, F()))
+
+    def test_menu_text_is_not_an_employer(self):
+        from jobhunt.loop import _MENU_WORDS
+        self.assertTrue(_MENU_WORDS.search("Events Academic Partners Media"))
+        self.assertFalse(_MENU_WORDS.search("Lupine Pictures"))
 
 
 class TestDuplicatesRateLimitsAndExclusions(unittest.TestCase):
