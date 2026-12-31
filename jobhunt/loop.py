@@ -288,6 +288,9 @@ def verify_pending(conn: sqlite3.Connection, f: Fetcher, stats: IterationStats,
         if res["verification_status"] == "DEAD":
             conn.execute("UPDATE jobs SET tier='REJECT' WHERE job_id=?", (r["job_id"],))
             stats.rejected += 1
+        if stats.verified % 25 == 0:      # saved as it goes, so a long check shows it is moving
+            conn.commit()
+            print(f"  live check: {stats.verified} of {len(rows)} jobs, {stats.rejected} closed", flush=True)
     conn.commit()
 
 
