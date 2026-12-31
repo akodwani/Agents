@@ -906,3 +906,14 @@ class TestCrawlOrderAndProbe:
         conn.execute("UPDATE jobs SET verification_status='DEAD', tier='REJECT'")
         store(conn, raw)
         assert conn.execute("SELECT verification_status FROM jobs").fetchone()[0] == "UNCERTAIN"
+
+    def test_a_page_that_names_its_job_is_believed(self):
+        from jobhunt.discover import fill_detail
+        from jobhunt.fetch import Response
+
+        class F:
+            def get(self, url, **k):
+                return Response(url, 200, "<title>Production Accountant, 60 Minutes Job Details | Paramount</title>"
+                                          "<p>Reports to the Executive Producer.</p>", True, "", url)
+        got = fill_detail({"url": "https://careers.paramount.com/job/x/1/"}, F())
+        assert got["title"] == "Production Accountant, 60 Minutes"

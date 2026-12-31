@@ -248,7 +248,8 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
     text = out["description"]
     # A title without a role word ("Working with us") is the page, not the job:
     # look for the role named in the text ("...a full-time Casting & Media Assistant").
-    if not _ROLE_WORD.search(out.get("title") or ""):
+    # A page that says "<title> Job Details" has named its job, role word or not.
+    if not _ROLE_WORD.search(out.get("title") or "") and not re.search(r"\S Job Details$", out.get("title") or ""):
         m = re.search(r"((?:[A-Z][\w+/.-]*[ \t]+(?:&[ \t]+)?){1,4}(?:Assistant|Associate|Coordinator|Specialist|Manager|"
                       r"Producer|Intern|Editor|Writer|Analyst|Receptionist|Designer|Planner|Stylist|Agent|Representative))\b", text)
         # On a careers page the role must come with its description: a menu item or a
