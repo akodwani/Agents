@@ -313,7 +313,7 @@ CANDIDATE_EXCLUDED_TITLE_PATTERNS = [
     r"\bbusiness intelligence\b", r"\breporting analyst\b", r"\bdata analyst\b",
     r"\bsales\b", r"\baccount executive\b", r"\b(?:account|business|sales) development representative\b",
     r"\bsdr\b", r"\bbdr\b", r"\bquota\b",
-    r"\bvideo editor\b", r"\bvideo editing\b", r"\bpost[- ]production editor\b",
+    r"\bvideo\b.*\beditor\b", r"\beditor\b.*\bvideo\b", r"\bvideo editing\b", r"\bpost[- ]production editor\b",
     r"\beditor\s*/\s*(?:producer|animator)\b",
     # Fraud, risk, collections, trading and pricing: financial analysis under other names.
     r"\bfraud\b", r"\brisk (?:management|analyst|support)\b", r"\bcollections (?:and|associate|specialist|coordinator|analyst)\b",

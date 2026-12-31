@@ -788,3 +788,44 @@ class TestDuplicatesRateLimitsAndExclusions(unittest.TestCase):
         for good in ("Corporate Receptionist", "Registrar Associate", "Office Coordinator - NYC", "Recruiting Coordinator",
                      "Collections Assistant, Costume Institute", "Newsroom Operations Coordinator", "Library Assistant"):
             self.assertEqual(penalties(good, "", "full_time", None)[0], 0, good)
+
+    def test_feeds_and_archives_are_not_postings(self):
+        from jobhunt.discover import scrape_careers_page
+        from jobhunt.fetch import Response
+        page = ('<a href="https://x.org/careers/feed/">f</a><a href="https://x.org/careers?format=rss">r</a>'
+                '<a href="https://x.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fx.org%2Fcareers%2F">o</a>'
+                '<a href="https://x.org/es/careers/">Es</a><a href="https://x.org/careers/about-us">A</a>'
+                '<a href="https://x.org/category/jobs/">c</a><a href="data:text/css;base64,/jobs/x">d</a>'
+                '<a href="https://x.org/jobs/SignOut/">s</a>'
+                '<a href="https://x.org/_files/ugd/be4a1f_9f03aa12bc34de56.pdf">Activity Specialist</a>'
+                '<a href="https://x.org/_files/ugd/be4a1f_1111aa12bc34de56.pdf">Annual Report</a>'
+                '<a href="https://x.org/files/Facilities-Technician.pdf">pdf</a>'
+                '<a href="https://x.org/careers/gallery-associate">Gallery Associate</a>')
+
+        class F:
+            def get(self, url, **k):
+                return Response(url, 200, page, True, "", url)
+        got = {j["url"] for j in scrape_careers_page("https://x.org/careers", F())}
+        self.assertEqual(got, {"https://x.org/_files/ugd/be4a1f_9f03aa12bc34de56.pdf",
+                               "https://x.org/files/Facilities-Technician.pdf",
+                               "https://x.org/careers/gallery-associate"})
+
+    def test_title_and_place_are_tidied(self):
+        from jobhunt.discover import tidy_place, tidy_title
+        for raw, want in (("We\u2019re Hiring: Development Associate", "Development Associate"),
+                          ("Apply for Program Manager at Young Judaea!", "Program Manager"),
+                          ("Assistant Director of Horticulture 09142026", "Assistant Director of Horticulture"),
+                          ("Senior Construction Manager 11 4 25", "Senior Construction Manager"),
+                          ("Director of Development ORGANIZATION BACKGROUND", "Director of Development"),
+                          ("director of education", "Director of Education"),
+                          ("Teaching Artist, Grades 9-12", "Teaching Artist, Grades 9-12"),
+                          ("Library Assistant 2026", "Library Assistant 2026")):
+            self.assertEqual(tidy_title(raw), want)
+        self.assertEqual(tidy_place("This is an on-site (890 & 280 Broadway, NYC) position."), "890 & 280 Broadway, NYC")
+        self.assertEqual(tidy_place("New "), "New York, NY")
+        self.assertEqual(tidy_place("Brooklyn, NY"), "Brooklyn, NY")
+
+    def test_video_producer_and_editor_is_ruled_out(self):
+        from jobhunt.score import penalties
+        self.assertGreaterEqual(penalties("Social Video Producer and Editor", "", "full_time", None)[0], 30)
+        self.assertEqual(penalties("Editorial Assistant", "", "full_time", None)[0], 0)

@@ -100,12 +100,19 @@ def resolve_ats(careers_url: str, f: Fetcher) -> tuple[str | None, str | None, s
 JOB_URL_RE = re.compile(r"/(?:job|jobs|career|careers|position|posting|opening|vacanc|view)[s]?/[^/]+", re.I)
 
 _ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|producer|intern|editor|writer|"
-                        r"analyst|receptionist|director|designer|planner|stylist|agent|representative|lead)\b", re.I)
+                        r"analyst|receptionist|director|designer|planner|stylist|agent|representative|lead|technician|tech|"
+                        r"administrator|admin|bookkeeper|gardener|educator|officer|attendant|counselor|fellow|guard|"
+                        r"usher|clerk|instructor|teacher|supervisor|aide|worker)\b", re.I)
 
 
 # Section pages under /careers/ or /jobs/ that are never a posting.
 _NOT_POSTING = re.compile(r"/(?:careers?|jobs?)/(?:benefits|internships?|students?|employers?|alumni[\w-]*|toolkit|search|join-(?:our-team|us|the-team)|students-and-graduates|externship-program|hiring-cycle|"
-                          r"login|culture|our-[\w-]+|faqs?|events|teams?|locations?)/?$", re.I)
+                          r"login|culture|our-[\w-]+|about[\w-]*|faqs?|events|teams?|locations?)/?$|"
+                          # feeds, sign-out links, language copies and archive pages of the careers page itself
+                          r"/feed/?$|/wp-json/|/oembed|/sign-?(?:out|in|up)\b|/log-?(?:out|in)\b|/category/|"
+                          r"/[a-z]{2}(?:-[a-z]{2})?/(?:careers?|jobs?)/?$", re.I)
+_PAGE_TITLE = re.compile(r"^(?:current |open |all )?(?:jobs?|careers?|positions?|openings?|employment|opportunities|vacancies)"
+                         r"(?: archives?| openings?| opportunities| listings?)?$", re.I)
 _NO_OPENINGS = re.compile(r"\bno (?:current(?:ly)? |other )?(?:open|available|job|vacan|employment)\w*(?: job| career)?\s*"
                           r"(?:positions?|openings?|opportunit\w+|roles|vacancies|right now|at (?:this|the)|at)|"
                           r"job openings?\s+no items found|not (?:currently )?hiring", re.I)
@@ -114,12 +121,52 @@ _PDF_POSTING = re.compile(r"(?:^|[-_ ])(?:jd|job|position|hiring)(?:[-_ .]|$)|/j
 _PDF_OTHER = re.compile(r"application|benefit|policy|guide|handbook|form\b|notice|\bmap\b|report|adjunct|faculty", re.I)
 
 
-def pdf_posting(href: str) -> bool:
+def tidy_title(title: str) -> str:
+    """The job's name without what the page wrapped round it."""
+    t = re.sub(r"\s+", " ", title or "").strip()
+    t = re.sub(r"^(?:we(?:['\u2019]re| are) hiring|now hiring|job opening|open position)\s*[:!\u2013-]\s*(?:an? )?", "", t, flags=re.I)
+    m = re.match(r"apply (?:for|to be) (?:the |an? )?(.+?)(?: at .+)?!?$", t, re.I)
+    if m and _ROLE_WORD.search(m.group(1)):
+        t = m.group(1)
+    t = re.sub(r"\s+organi[sz]ation background$", "", t, flags=re.I)
+    # The file's date left on the end: "Horticulture 09142026", "Manager 11 4 25".
+    t = re.sub(r"[\s-]+(?:\d{6}|\d{8}|\d{1,2}[ .]\d{1,2}[ .](?:20)?\d\d)$", "", t)
+    if t and t == t.lower():
+        t = re.sub(r"\b(And|Of|The|For|To|In|At|A)\b", lambda m: m.group(1).lower() if m.start() else m.group(1), t.title())
+    return t.strip()
+
+
+def tidy_place(place: str) -> str:
+    """"This is an on-site (890 & 280 Broadway, NYC) position." -> "890 & 280 Broadway, NYC"."""
+    p = re.sub(r"\s+", " ", place or "").strip(" .,-")
+    if p == "New":                                # "New York" split across two lines
+        return "New York, NY"
+    if re.match(r"(?:this|the|our)\b", p, re.I):
+        m = re.search(r"\(([^()]*\b(?:NYC|NY|New York|Manhattan|Brooklyn|Queens|Bronx|Staten Island)\b[^()]*)\)", p)
+        if m:
+            return m.group(1).strip()
+    return p
+
+
+def link_texts(page: str, base: str) -> dict[str, str]:
+    """Address -> the words of its link."""
+    out: dict[str, str] = {}
+    for m in re.finditer(r"<a\b[^>]*?href=[\"']([^\"']+\.pdf[^\"']*)[\"'][^>]*>(.*?)</a>", page, re.S | re.I):
+        words = re.sub(r"\s+", " ", html_to_text(m.group(2), limit=200)).strip()
+        if words:
+            out.setdefault(urljoin(base, m.group(1).replace("&amp;", "&")), words)
+    return out
+
+
+def pdf_posting(href: str, text: str = "") -> bool:
     path = unquote(urlparse(href).path)
     if not path.lower().endswith(".pdf"):
         return False
     name = path.rsplit("/", 1)[-1][:-4]
     words = re.sub(r"[-_]+", " ", name)
+    # A file stored under a code ("be4a_9f03.pdf") is known only by its link's words.
+    if text and len(text) < 90 and re.fullmatch(r"[0-9a-f ]{12,}", words) and not _PDF_OTHER.search(text):
+        return bool(_ROLE_WORD.search(text))
     return not _PDF_OTHER.search(words) and bool(
         _ROLE_WORD.search(words) or _PDF_POSTING.search(name) or re.search(r"/jobs?/", path, re.I))
 
@@ -167,8 +214,8 @@ def pdf_detail(stub: dict, page: str) -> dict | None:
             place = "Staten Island, NY"
     else:
         place = f"{m.group(1)}, NY"
-    return {**stub, "title": re.sub(r"\s+", " ", title), "description": text, "needs_detail": False,
-            "location": stub.get("location") or place}
+    return {**stub, "title": tidy_title(title), "description": text, "needs_detail": False,
+            "location": tidy_place(stub.get("location") or place)}
 
 
 def fill_detail(stub: dict, f: Fetcher) -> dict | None:
@@ -230,6 +277,10 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
         m = re.search(r"\b((?:[A-Z][a-z]+ ){0,2}[A-Z][a-z]+)\s*,\s*(United States|USA|[A-Z]{2})\b", text[:4000])
         if m:
             out["location"] = f"{m.group(1)}, {m.group(2)}"
+    out["title"] = tidy_title(out["title"])
+    out["location"] = tidy_place(out.get("location") or "")
+    if _PAGE_TITLE.match(out["title"]):
+        return None                         # "Jobs Archives": a list, not a job
     return out if out["title"] else None
 
 
@@ -270,12 +321,12 @@ def page_sections(page: str, url: str) -> list[dict]:
         slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
         if slug in seen:
             continue
-        stub = {"title": title.title() if title.isupper() else title, "location": "", "ats_provider": "company_site"}
+        stub = {"title": tidy_title(title.title() if title.isupper() else title), "location": "", "ats_provider": "company_site"}
         if len(text) >= 300 and _SECTION_BODY.search(text):
             m = re.search(r"\bLocation\s*:\s*([^|\n$]{2,60})", text)
             link = f"{url.split('#')[0]}#{slug}"
             out.append({**stub, "url": link, "application_url": link, "description": f"{title}\n{text}",
-                        "location": m.group(1).strip(" ,.-") if m else "", "needs_detail": False})
+                        "location": tidy_place(m.group(1)) if m else "", "needs_detail": False})
             seen.add(slug)
         else:
             pdf = next((h for h in links(body[end:stop], url) if urlparse(h).path.lower().endswith(".pdf")), "")
@@ -326,15 +377,18 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
     own_key = re.sub(r"[^a-z0-9]", "", own.group(1).lower()) if own else ""
     if own and re.search(r"Showing 0\S*0 of 0", r.text):
         return []
+    words = link_texts(r.text, r.url)
     for href in links(r.text, r.url):
         p = urlparse(href)
+        if p.scheme not in ("http", "https") or re.search(r"\bformat=(?:rss|ical|json)\b|\bfeed=", p.query, re.I):
+            continue
         if p.scheme == "http" and r.url.startswith("https://") and p.netloc == urlparse(r.url).netloc:
             href = "https" + href[4:]               # an old plain link on a secure site
         if _ASSET.search(p.path):
             continue
-        if not (JOB_URL_RE.search(p.path) or (not own and pdf_posting(href))) or _NOT_POSTING.search(p.path):
+        if not (JOB_URL_RE.search(p.path) or (not own and pdf_posting(href, words.get(href, "")))) or _NOT_POSTING.search(p.path):
             continue
-        if p.path.lower().endswith(".pdf") and not pdf_posting(href):
+        if p.path.lower().endswith(".pdf") and not pdf_posting(href, words.get(href, "")):
             continue
         seg = re.sub(r"[^a-z0-9]", "", p.path.lstrip("/").split("/")[0].lower())
         # "goldcrest-post" postings on the "goldcrest-post-productions-ltd" page: either may be the longer name.

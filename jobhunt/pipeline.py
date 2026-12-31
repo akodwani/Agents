@@ -164,6 +164,16 @@ def score_row(row: dict[str, Any]) -> dict[str, Any]:
         res.rationale.append("out of scope: the title names a region outside the US")
         res.tier = "REJECT"
 
+    # ... or that names a city abroad after a divider ("Program Coordinator | Jerusalem").
+    if re.search(r"(?:[|(,:/]|\s[-\u2013\u2014])\s*(?:jerusalem|tel aviv|israel|london|paris|berlin|madrid|barcelona|milan|rome|"
+                 r"amsterdam|dublin|toronto|montreal|vancouver|mexico city|sao paulo|hong kong|singapore|tokyo|seoul|"
+                 r"shanghai|beijing|mumbai|delhi|bangalore|bengaluru|sydney|melbourne|dubai|nairobi|lagos)\b",
+                 row.get("title") or "", re.I) \
+            and not re.search(r"\b(remote|new york|nyc)\b", row.get("title") or "", re.I) \
+            and not re.search(r"\b(new york|nyc|brooklyn|manhattan|queens|bronx)\b", row.get("location") or "", re.I):
+        res.rationale.append("out of scope: the title names a city outside the US")
+        res.tier = "REJECT"
+
     # The posting describes another company than the board's owner.
     other = identity_mismatch(row.get("company") or "", row.get("description") or "")
     if other:

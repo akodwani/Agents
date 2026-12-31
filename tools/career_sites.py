@@ -96,8 +96,29 @@ def _queue_redirect(conn, row_host: str, employer: str, url: str, note: str) -> 
                  (f"redirects to {other}, which needs access", row_host))
 
 
+def _probe_all(urls: list[str], f: Fetcher, workers: int = 8) -> dict[str, tuple[str, str]]:
+    """Test the new sites several at once. Only one address per site is tested
+    here, so every site still sees one slow visitor; the rest wait their turn."""
+    from concurrent.futures import ThreadPoolExecutor
+    per_host: dict[str, str] = {}
+    for u in urls:
+        provider, slug = detect_ats(u) if u else (None, None)
+        if provider in BY_NAME and slug:
+            if provider in OPEN_PROVIDERS:
+                continue
+            u = BY_NAME[provider].board_url(slug)
+        if u:
+            per_host.setdefault(urlparse(u).netloc.lower(), u)
+    # Each worker gets its own fetcher when it is the real one; tests pass a stand-in.
+    make = (lambda: Fetcher(default_retries=0)) if type(f) is Fetcher else (lambda: f)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = {u: pool.submit(probe, h, u, make()) for h, u in per_host.items()}
+        return {u: j.result() for u, j in jobs.items()}
+
+
 def add(conn, items: list[dict], f: Fetcher) -> dict:
     counts = {"board": 0, "site": 0, "none": 0, "unknown_employer": 0}
+    probed = _probe_all([(it.get("url") or "").strip() for it in items], f)
     for it in items:
         emps = conn.execute("SELECT * FROM employers WHERE LOWER(TRIM(name))=LOWER(TRIM(?))",
                             (it["employer"],)).fetchall()
@@ -131,7 +152,7 @@ def add(conn, items: list[dict], f: Fetcher) -> dict:
                          "WHERE employer_id=?", (url, emp["employer_id"]))
             counts["site"] += 1
         host = urlparse(url).netloc.lower()
-        status, note = probe(host, url, f)
+        status, note = probed.get(url) or probe(host, url, f)
         known = conn.execute("SELECT employer FROM career_sites WHERE host=?", (host,)).fetchone()
         employers = ", ".join(sorted({*(known["employer"].split(", ") if known else []), emp["name"]}))
         conn.execute("INSERT INTO career_sites (host, employer, url, status, found_at, checked_at, note) "
