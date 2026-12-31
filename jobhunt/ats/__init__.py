@@ -345,7 +345,7 @@ class Teamtailor:
 
     @classmethod
     def detect(cls, url: str) -> str | None:
-        m = re.search(r"([a-z0-9_-]+)\.teamtailor\.com", url or "", re.I)
+        m = re.search(r"\b(?!(?:app|www|assets|career|support)\.)([a-z0-9_-]+)\.teamtailor\.com", url or "", re.I)
         return m.group(1) if m else None
 
     @staticmethod

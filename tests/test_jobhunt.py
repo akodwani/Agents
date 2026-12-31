@@ -829,3 +829,19 @@ class TestDuplicatesRateLimitsAndExclusions(unittest.TestCase):
         from jobhunt.score import penalties
         self.assertGreaterEqual(penalties("Social Video Producer and Editor", "", "full_time", None)[0], 30)
         self.assertEqual(penalties("Editorial Assistant", "", "full_time", None)[0], 0)
+
+    def test_menu_item_on_a_careers_page_is_not_an_opening(self):
+        from jobhunt.ats import detect_ats
+        from jobhunt.discover import fill_detail
+        from jobhunt.fetch import Response
+
+        def read(page):
+            class F:
+                def get(self, url, **k):
+                    return Response(url, 200, page, True, "", url)
+            return fill_detail({"url": "https://x.org/jobs", "is_careers_page": True}, F())
+        self.assertIsNone(read("<title>Jobs at X</title><p>Our products: Library Assistant and more. About us.</p>"))
+        got = read("<title>Working with us</title><p>We seek a full-time Casting Assistant. Responsibilities: scheduling.</p>")
+        self.assertEqual(got["title"], "Casting Assistant")
+        self.assertEqual(detect_ats("https://app.teamtailor.com/companies/x"), (None, None))
+        self.assertEqual(detect_ats("https://acme.teamtailor.com/jobs"), ("teamtailor", "acme"))

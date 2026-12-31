@@ -109,7 +109,7 @@ _ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|
 _NOT_POSTING = re.compile(r"/(?:careers?|jobs?)/(?:benefits|internships?|students?|employers?|alumni[\w-]*|toolkit|search|join-(?:our-team|us|the-team)|students-and-graduates|externship-program|hiring-cycle|"
                           r"login|culture|our-[\w-]+|about[\w-]*|faqs?|events|teams?|locations?)/?$|"
                           # feeds, sign-out links, language copies and archive pages of the careers page itself
-                          r"/feed/?$|/wp-json/|/oembed|/sign-?(?:out|in|up)\b|/log-?(?:out|in)\b|/category/|"
+                          r"/jobs/all/|/jobs/(?:program|calendar)\.html$|/feed/?$|/wp-json/|/oembed|/sign-?(?:out|in|up)\b|/log-?(?:out|in)\b|/category/|"
                           r"/[a-z]{2}(?:-[a-z]{2})?/(?:careers?|jobs?)/?$", re.I)
 _PAGE_TITLE = re.compile(r"^(?:current |open |all )?(?:jobs?|careers?|positions?|openings?|employment|opportunities|vacancies)"
                          r"(?: archives?| openings?| opportunities| listings?)?$", re.I)
@@ -251,7 +251,9 @@ def fill_detail(stub: dict, f: Fetcher) -> dict | None:
     if not _ROLE_WORD.search(out.get("title") or ""):
         m = re.search(r"((?:[A-Z][\w+/.-]*[ \t]+(?:&[ \t]+)?){1,4}(?:Assistant|Associate|Coordinator|Specialist|Manager|"
                       r"Producer|Intern|Editor|Writer|Analyst|Receptionist|Designer|Planner|Stylist|Agent|Representative))\b", text)
-        if m:
+        # On a careers page the role must come with its description: a menu item or a
+        # staff member's title ("Library Assistant", "Executive Director") is no opening.
+        if m and not (stub.get("is_careers_page") and not _SECTION_BODY.search(text[max(0, m.start() - 300): m.end() + 2500])):
             out["title"] = m.group(1).strip()
         elif stub.get("is_careers_page"):
             return None                     # "Careers", "Join the Team": the page itself, no opening on it
