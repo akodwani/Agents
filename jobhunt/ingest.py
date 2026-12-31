@@ -24,7 +24,7 @@ def ingest_file(path: str | Path, conn: sqlite3.Connection | None = None,
                 default_source: str = "websearch") -> dict[str, int]:
     own = conn is None
     conn = conn or connect()
-    counts = {"inserted": 0, "duplicate": 0, "merged_upgraded": 0, "skipped_incomplete": 0}
+    counts = {"inserted": 0, "seen_again": 0, "duplicate": 0, "merged_upgraded": 0, "skipped_incomplete": 0}
     with Path(path).open() as fh:
         for line in fh:
             line = line.strip()

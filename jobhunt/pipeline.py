@@ -298,7 +298,24 @@ def better_url(a: dict, b: sqlite3.Row) -> bool:
 
 def store(conn: sqlite3.Connection, raw: dict[str, Any]) -> tuple[str, str]:
     """Normalise, score, dedupe and persist. Returns (job_id, action)."""
-    row = score_row(build_row(raw))
+    row = build_row(raw)
+    # The same posting read again: refresh its text, but keep when it was first
+    # found and what the last live check said. A job marked dead that is listed
+    # again goes back to unchecked.
+    known = conn.execute("SELECT * FROM jobs WHERE job_id=?", (row["job_id"],)).fetchone()
+    if known:
+        if len(row.get("description") or "") < 200 < len(known["description"] or ""):
+            row = build_row({**raw, "description": known["description"]})
+        row["first_seen"] = known["first_seen"] or row["first_seen"]
+        row["notes"] = known["notes"] or row.get("notes")
+        if raw.get("verification_status"):
+            pass                      # this source brings its own check
+        elif known["verification_status"] and known["verification_status"] != "DEAD":
+            for col in ("verification_status", "verification_timestamp", "verification_evidence"):
+                row[col] = known[col]
+        elif known["verification_status"] == "DEAD":
+            row["verification_timestamp"] = row["verification_evidence"] = ""
+    row = score_row(row)
     if not row["title"] or not row["company"]:
         return "", "skipped_incomplete"
 
@@ -319,7 +336,7 @@ def store(conn: sqlite3.Connection, raw: dict[str, Any]) -> tuple[str, str]:
 
     upsert(conn, "jobs", row, "job_id")
     conn.commit()
-    return row["job_id"], "inserted"
+    return row["job_id"], "seen_again" if known else "inserted"
 
 
 # --------------------------------------------------------- title learning --

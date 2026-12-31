@@ -233,6 +233,8 @@ def crawl_employer(conn: sqlite3.Connection, emp: sqlite3.Row, f: Fetcher,
         if action == "inserted":
             matching += 1
             stats.admitted += 1
+        elif action == "seen_again":
+            matching += 1
         elif action in {"duplicate", "merged_upgraded"}:
             stats.duplicates += 1
 

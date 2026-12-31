@@ -887,3 +887,22 @@ class TestCrawlOrderAndProbe:
         asked.clear()
         slugprobe.probe_all(conn, None, limit=10, verbose=False)
         assert not asked                                                           # misses are remembered
+
+    def test_reading_a_known_job_again_keeps_its_history(self, tmp_path):
+        from jobhunt.pipeline import store
+        conn = self._db(tmp_path)
+        raw = {"title": "Studio Coordinator", "company": "Acme Stage", "location": "New York, NY",
+               "application_url": "https://job-boards.greenhouse.io/acme/jobs/123456", "description": "Schedule rooms. " * 40}
+        jid, first = store(conn, raw)
+        conn.execute("UPDATE jobs SET first_seen='2026-09-01T00:00:00Z', verification_status='LIVE_CONFIRMED', "
+                     "verification_timestamp='2026-12-30T00:00:00Z' WHERE job_id=?", (jid,))
+        again, second = store(conn, {**raw, "description": ""})      # a title-only listing this time
+        row = conn.execute("SELECT * FROM jobs").fetchall()
+        assert (first, second, again, len(row)) == ("inserted", "seen_again", jid, 1)
+        assert row[0]["first_seen"].startswith("2026-09-01")
+        assert row[0]["verification_status"] == "LIVE_CONFIRMED"
+        assert row[0]["verification_timestamp"] == "2026-12-30T00:00:00Z"
+        assert "Schedule rooms" in row[0]["description"]
+        conn.execute("UPDATE jobs SET verification_status='DEAD', tier='REJECT'")
+        store(conn, raw)
+        assert conn.execute("SELECT verification_status FROM jobs").fetchone()[0] == "UNCERTAIN"
