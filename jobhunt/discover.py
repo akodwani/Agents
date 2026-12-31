@@ -382,7 +382,7 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
     words = link_texts(r.text, r.url)
     for href in links(r.text, r.url):
         p = urlparse(href)
-        if p.scheme not in ("http", "https") or re.search(r"\bformat=(?:rss|ical|json)\b|\bfeed=", p.query, re.I):
+        if p.scheme not in ("http", "https") or re.search(r"\bformat=(?:rss|ical|json)\b|\bfeed=|\bloc(?:ale)?=(?!en)", p.query, re.I):
             continue
         if p.scheme == "http" and r.url.startswith("https://") and p.netloc == urlparse(r.url).netloc:
             href = "https" + href[4:]               # an old plain link on a secure site
