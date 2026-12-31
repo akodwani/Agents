@@ -422,6 +422,23 @@ DORMANT_AFTER = 3
 DORMANT_DAYS = 30
 
 
+def due_employers(conn: sqlite3.Connection, limit: int) -> list[sqlite3.Row]:
+    """The employers to read next, most worth reading first."""
+    return conn.execute(
+        "SELECT * FROM employers WHERE (last_checked IS NULL OR last_checked < ?) "
+        "AND NOT (COALESCE(empty_crawls, 0) >= ? AND COALESCE(last_crawled, '') > ?) "
+        # An employer with somewhere to read (a careers page, board or website) comes
+        # before one known only by name, and one never checked before one due again,
+        # so new sources are read in the run that adds them.
+        "ORDER BY (COALESCE(careers_url, '') <> '' OR COALESCE(website, '') <> '' "
+        "OR COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
+        "(last_checked IS NULL) DESC, (COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
+        "priority DESC, matching_jobs DESC LIMIT ?",
+        (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 86400)), DORMANT_AFTER,
+         time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - DORMANT_DAYS * 86400)), limit)
+    ).fetchall()
+
+
 def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
                   employer_budget: int = 40, reason: str = "") -> IterationStats:
     stats = IterationStats(iteration=iteration, expansion_reason=reason)
@@ -436,18 +453,12 @@ def run_iteration(conn: sqlite3.Connection, f: Fetcher, iteration: int,
     stats.notes.append(f"board probe: {probed['boards_found']} boards found "
                        f"among {probed['probed']} employers without one")
 
-    todo = conn.execute(
-        "SELECT * FROM employers WHERE (last_checked IS NULL OR last_checked < ?) "
-        "AND NOT (COALESCE(empty_crawls, 0) >= ? AND COALESCE(last_crawled, '') > ?) "
-        # Employers never crawled come first, so new sources (directories,
-        # careers sites, boards just found) are read in the run that adds them.
-        "ORDER BY (last_crawled IS NULL) DESC, (COALESCE(ats_provider, '') NOT IN ('', 'company_site')) DESC, "
-        "priority DESC, matching_jobs DESC LIMIT ?",
-        (time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 86400)), DORMANT_AFTER,
-         time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - DORMANT_DAYS * 86400)), employer_budget)
-    ).fetchall()
+    todo = due_employers(conn, employer_budget)
 
-    for emp in todo:
+    for n, emp in enumerate(todo, 1):
+        if n % 25 == 0:
+            print(f"  crawl: {n} of {len(todo)} employers, {stats.candidates} openings read, "
+                  f"{stats.admitted} added", flush=True)
         try:
             crawl_employer(conn, emp, f, stats)
         except Exception as exc:                     # noqa: BLE001
@@ -505,7 +516,7 @@ def run(max_iterations: int = 12, employer_budget: int = 40) -> list[IterationSt
         stats = run_iteration(conn, f, i, employer_budget, reason)
         history.append(stats)
         print(f"[iter {i}] candidates={stats.candidates} admitted={stats.admitted} "
-              f"verified={stats.verified} rejected={stats.rejected} dupes={stats.duplicates}")
+              f"verified={stats.verified} rejected={stats.rejected} dupes={stats.duplicates}", flush=True)
         if plateaued(history):
             print("Marginal discovery has plateaued; stopping.")
             break

@@ -206,8 +206,36 @@ def _recent(conn: sqlite3.Connection, query: str) -> bool:
     return (dt.datetime.now(dt.timezone.utc) - when).days < RETRY_DAYS
 
 
+def _ask(fn, slug: str, f: Fetcher) -> tuple:
+    try:
+        return fn(slug, f)
+    except Exception:  # noqa: BLE001 - an odd answer is a miss, not a crash
+        return False, None, 0
+
+
+def _prefetch(conn: sqlite3.Connection, names: list[str], f: Fetcher) -> dict[str, tuple]:
+    """Ask the providers about these employers at the same time, one thread each.
+
+    Each provider is a separate host with its own delay between requests, so no
+    host is asked any faster than before; only the waiting overlaps."""
+    from concurrent.futures import ThreadPoolExecutor
+    slugs = list(dict.fromkeys(s for n in names for s in candidate_slugs(n)))
+    todo = {p: [s for s in slugs if not _recent(conn, f"{p}:{s}")] for p, _ in PROBERS}
+
+    def one(item):
+        provider, fn = item
+        return {f"{provider}:{s}": _ask(fn, s, f) for s in todo[provider]}
+
+    out: dict[str, tuple] = {}
+    with ThreadPoolExecutor(len(PROBERS)) as pool:
+        for part in pool.map(one, PROBERS):
+            out.update(part)
+    return out
+
+
 def probe_employer(conn: sqlite3.Connection, employer_id: str, name: str,
-                   f: Fetcher, iteration: int = 0) -> tuple[str, str] | None:
+                   f: Fetcher, iteration: int = 0,
+                   answers: dict[str, tuple] | None = None) -> tuple[str, str] | None:
     """Find (provider, slug) for one employer, or None. Logs every probe."""
     slugs = candidate_slugs(name)
     if not slugs:
@@ -218,10 +246,7 @@ def probe_employer(conn: sqlite3.Connection, employer_id: str, name: str,
             q = f"{provider}:{slug}"
             if _recent(conn, q):
                 continue
-            try:
-                hit, board_name, count = fn(slug, f)
-            except Exception:
-                hit, board_name, count = False, None, 0
+            hit, board_name, count = (answers or {}).get(q) or _ask(fn, slug, f)
             record_search(conn, iteration, "slug_probe", q, 1 if hit else 0, 0,
                           f"employer={name}; board_name={board_name or ''}; jobs={count}")
 
@@ -256,8 +281,13 @@ def probe_all(conn: sqlite3.Connection, f: Fetcher, limit: int = 400,
         if len(rows) >= limit:
             break
     found = 0
-    for row in rows:
-        hit = probe_employer(conn, row["employer_id"], row["name"], f, iteration)
+    answers: dict[str, tuple] = {}
+    for i, row in enumerate(rows):
+        if i % 25 == 0:          # in batches, so an interrupted run loses little
+            answers = _prefetch(conn, [r["name"] for r in rows[i:i + 25]], f)
+            if i:
+                print(f"  board probe: {i} of {len(rows)} employers, {found} boards found", flush=True)
+        hit = probe_employer(conn, row["employer_id"], row["name"], f, iteration, answers)
         if hit:
             provider, slug = hit
             from .ats import BY_NAME

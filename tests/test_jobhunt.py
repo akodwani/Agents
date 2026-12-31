@@ -845,3 +845,45 @@ class TestDuplicatesRateLimitsAndExclusions(unittest.TestCase):
         self.assertEqual(got["title"], "Casting Assistant")
         self.assertEqual(detect_ats("https://app.teamtailor.com/companies/x"), (None, None))
         self.assertEqual(detect_ats("https://acme.teamtailor.com/jobs"), ("teamtailor", "acme"))
+
+
+class TestCrawlOrderAndProbe:
+    def _db(self, tmp_path):
+        from jobhunt.db import connect
+        return connect(tmp_path / "t.db")
+
+    def test_new_careers_sites_come_before_names_with_nowhere_to_read(self, tmp_path):
+        from jobhunt.loop import due_employers
+        conn = self._db(tmp_path)
+        for eid, url, checked in (("name-only", "", None), ("read-before", "https://a.org/jobs", "2020-01-01T00:00:00Z"),
+                                  ("new-site", "https://b.org/jobs", None)):
+            conn.execute("INSERT INTO employers (employer_id, name, careers_url, last_checked) VALUES (?,?,?,?)",
+                         (eid, eid, url, checked))
+        self_order = [r["employer_id"] for r in due_employers(conn, 10)]
+        assert self_order == ["new-site", "read-before", "name-only"]
+
+    def test_probing_side_by_side_finds_and_logs_the_same_as_one_by_one(self, tmp_path, monkeypatch):
+        from jobhunt import slugprobe
+        asked = []
+
+        def fake(provider, answer):
+            def fn(slug, f):
+                asked.append((provider, slug))
+                return answer.get(slug, (False, None, 0))
+            return fn
+        monkeypatch.setattr(slugprobe, "PROBERS", [
+            ("greenhouse", fake("greenhouse", {"acmestage": (True, "Someone Else", -1)})),
+            ("workable", fake("workable", {})),
+            ("lever", fake("lever", {"acmestage": (True, None, 4)})),
+            ("ashby", fake("ashby", {}))])
+        conn = self._db(tmp_path)
+        for n in ("Acme Stage", "Nobody Here"):
+            conn.execute("INSERT INTO employers (employer_id, name) VALUES (?,?)", (n, n))
+        got = slugprobe.probe_all(conn, None, limit=10, verbose=False)
+        assert got == {"probed": 2, "boards_found": 1}
+        row = conn.execute("SELECT * FROM employers WHERE name='Acme Stage'").fetchone()
+        assert (row["ats_provider"], row["ats_slug"]) == ("lever", "acmestage")   # another firm's board is refused
+        assert len(asked) == len(set(asked))                                       # nothing asked twice
+        asked.clear()
+        slugprobe.probe_all(conn, None, limit=10, verbose=False)
+        assert not asked                                                           # misses are remembered
