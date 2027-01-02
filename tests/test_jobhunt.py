@@ -685,6 +685,32 @@ class TestOpeningsWrittenOnTheCareersPage(unittest.TestCase):
                 return Response(u, 200, html, True, "", u)
         return scrape_careers_page(url, F())
 
+    def test_titles_are_taken_out_of_the_blurb(self):
+        from jobhunt.discover import tidy_place, tidy_title
+        for raw, want in (("Drama Desk Award-winning TADA! Youth Theater actively seeks a House Manager for", "House Manager"),
+                          ("TADA! Youth Theater Summer Camp Assistants TADA! is seeking Camp Assistants to", "Camp Assistants"),
+                          ("The Acting Company | General Manager | External Recruitment Posting", "General Manager"),
+                          ("Marketing & Communications Associate About the Role", "Marketing & Communications Associate"),
+                          ("Job Description MT TAs", "MT TAs"), ("Coordinator | Brooklyn", "Coordinator"),
+                          ("Casting Assistant", "Casting Assistant")):
+            self.assertEqual(tidy_title(raw), want)
+        self.assertEqual(tidy_place("</strong>Queensborough CC"), "Queensborough CC")
+
+    def test_house_manager_is_front_of_house_not_management(self):
+        from jobhunt.loop import title_relevant
+        from jobhunt.score import penalties
+        self.assertTrue(title_relevant("House Manager"))
+        self.assertEqual(penalties("House Manager", "", "part_time", None)[0], 0)
+        for t in ("General Manager", "Front of House Manager", "Warehouse Manager"):
+            self.assertGreaterEqual(penalties(t, "", "full_time", None)[0], 25, t)
+
+    def test_pdf_with_one_word_per_line_is_rejoined(self):
+        from jobhunt.discover import pdf_detail
+        words = ("TADA! Youth Theater seeks a House Manager for its musical. Responsibilities: " + "seat the audience " * 25).split()
+        d = pdf_detail({"url": "https://x.org/House-Manager.pdf"}, "".join(f"<p>{w}</p>" for w in words))
+        self.assertEqual(d["title"], "House Manager")
+        self.assertIn("seeks a House Manager for its musical", d["description"])
+
     def test_check_back_line_does_not_hide_an_opening(self):
         jobs = self.scrape(f"<h2>House Manager</h2>{self.BODY}<h2>Later</h2><p>Check back for future openings.</p>")
         self.assertEqual([j["title"] for j in jobs], ["House Manager"])

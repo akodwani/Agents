@@ -272,7 +272,8 @@ LOW_PRIORITY_TITLE_PATTERNS = [
 ]
 
 HARD_EXCLUDE_TITLE_PATTERNS = [
-    r"\bmanager\b", r"\bdirector\b", r"\bhead of\b", r"\bvp\b", r"\bvice president\b",
+    # A theatre's "House Manager" runs front of house for a show: shift work, not seniority.
+    r"(?<!(?<!of )\bhouse )\bmanager\b", r"\bdirector\b", r"\bhead of\b", r"\bvp\b", r"\bvice president\b",
     r"\bprincipal\b", r"\bstaff engineer\b", r"\bchief\b", r"\blead\b(?!s? generation)",
     r"\bsenior\b", r"\bsr\.?\b", r"\bexecutive director\b",
     # Credentialed or technical professions the candidate has no path into

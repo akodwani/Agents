@@ -104,6 +104,8 @@ _ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|
                         r"administrator|admin|bookkeeper|gardener|educator|officer|attendant|counselor|fellow|guard|"
                         r"usher|clerk|instructor|teacher|supervisor|aide|worker)\b", re.I)
 
+_ROLE_PLURAL = re.compile(_ROLE_WORD.pattern[:-3] + r")s?\b", re.I)
+
 
 # Section pages under /careers/ or /jobs/ that are never a posting.
 _NOT_POSTING = re.compile(r"/(?:careers?|jobs?)/(?:benefits|internships?|students?|employers?|alumni[\w-]*|toolkit|search|join-(?:our-team|us|the-team)|students-and-graduates|externship-program|hiring-cycle|"
@@ -131,7 +133,18 @@ def tidy_title(title: str) -> str:
     m = re.match(r"apply (?:for|to be) (?:the |an? )?(.+?)(?: at .+)?!?$", t, re.I)
     if m and _ROLE_WORD.search(m.group(1)):
         t = m.group(1)
-    t = re.sub(r"\s+organi[sz]ation background$", "", t, flags=re.I)
+    t = re.sub(r"\s+(?:organi[sz]ation background|about the (?:role|position|job))$", "", t, flags=re.I)
+    # "Youth Theater actively seeks a House Manager for" -> "House Manager"
+    m = re.search(r"\b(?:seeks|is seeking|seeking)\s+(?:an?\s+|the\s+)?(?:(?:full|part)[- ]time\s+|experienced\s+)*"
+                  r"((?:[A-Z][\w&/'.-]*\s+){0,5}[A-Z][\w'-]*)", t)
+    if m and _ROLE_PLURAL.search(m.group(1)):
+        t = m.group(1)
+    # "The Acting Company | General Manager | External Posting": the part that names the role
+    parts = [x.strip() for x in re.split(r"\s\|\s", t)]
+    roles = [x for x in parts if _ROLE_PLURAL.search(x)]
+    if len(parts) > 1 and len(roles) == 1:
+        t = roles[0]
+    t = re.sub(r"^(?:job|position) description\s*[:-]?\s+(?=\S)", "", t, flags=re.I)
     # The file's date left on the end: "Horticulture 09142026", "Manager 11 4 25".
     t = re.sub(r"[\s-]+(?:\d{6}|\d{8}|\d{1,2}[ .]\d{1,2}[ .](?:20)?\d\d)$", "", t)
     if t and t == t.lower():
@@ -141,7 +154,7 @@ def tidy_title(title: str) -> str:
 
 def tidy_place(place: str) -> str:
     """"This is an on-site (890 & 280 Broadway, NYC) position." -> "890 & 280 Broadway, NYC"."""
-    p = re.sub(r"\s+", " ", place or "").strip(" .,-")
+    p = re.sub(r"\s+", " ", re.sub(r"</?[a-z]+\d?>", " ", place or "", flags=re.I)).strip(" .,-")
     if p == "New":                                # "New York" split across two lines
         return "New York, NY"
     if re.match(r"(?:this|the|our)\b", p, re.I):
@@ -181,6 +194,10 @@ def pdf_detail(stub: dict, page: str) -> dict | None:
     if not re.search(r"responsib|qualification|duties|requirements|\bis seeking\b", re.sub(r"\s+", " ", text), re.I):
         return None
     lines = [html_to_text(x, limit=200).strip() for x in re.findall(r"<p>(.*?)</p>", page, re.S)][:40]
+    rows = [x for x in text.split("\n") if x.strip()]
+    if len(rows) > 60 and sum(len(x.split()) for x in rows) < 1.5 * len(rows):
+        # One word per line: put the sentences back together, a line per bullet or heading.
+        text = re.sub(r"\s*([\u25cf\u25cb\u2022])\s*", r"\n\1 ", re.sub(r"\s+", " ", text))
     title = ""
     for x in lines:
         m = re.search(r"(?:title|position posting|^position)\s*:\s*(\S.{3,89})$", x, re.I)

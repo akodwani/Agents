@@ -106,7 +106,7 @@ def title_relevant(title: str) -> bool:
                "specialist", "analyst", "operations",
                # the candidate's two tracks (2026-12-17)
                "casting", "talent", "booker", "booking", "model", "showroom", "sample", "stylist",
-               "styling", "wardrobe", "studio", "concierge", "receptionist", "front desk", "front of house",
+               "styling", "wardrobe", "studio", "concierge", "receptionist", "front desk", "front of house", "house manager", "usher",
                "library", "admissions", "enrollment", "membership", "proctor", "leasing", "attendant",
                "visitor", "guest", "walker", "scheduler")
     return any(g in t for g in generic)
