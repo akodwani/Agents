@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 
 from .config.taxonomy import CLOSED_PATTERNS
 from .db import now
-from .extract import html_to_text, job_posting_ld, parse_job_posting_ld
+from .extract import html_to_text, run_ended, job_posting_ld, parse_job_posting_ld
 from .fetch import Fetcher
 from .normalize import norm_company, norm_title
 
@@ -258,8 +258,13 @@ def verify(url: str, expected_title: str, expected_company: str, f: Fetcher,
 
     if urlparse(url).path.lower().endswith(".pdf"):
         # A PDF can stay online after the job is filled: never confirmed from the file alone.
-        out["verification_status"] = "LIKELY_LIVE" if title_ok else "UNCERTAIN"
-        evidence.append("posted as a PDF, still online; ask the employer whether it is open")
+        ended = run_ended(url, html_to_text(r.text, limit=20000))
+        if ended:
+            out["verification_status"] = "DEAD"
+            evidence.append(f"posted as a PDF whose work dates ended {ended}")
+        else:
+            out["verification_status"] = "LIKELY_LIVE" if title_ok else "UNCERTAIN"
+            evidence.append("posted as a PDF, still online; ask the employer whether it is open")
     elif api_state == "open" and (title_ok or company_ok or ld):
         # The employer's own ATS lists it as open and the posting page loaded:
         # that is the apply mechanism, whether or not the button is server-rendered.

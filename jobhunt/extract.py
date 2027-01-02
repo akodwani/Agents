@@ -167,3 +167,32 @@ def links(html: str, base: str = "") -> list[str]:
             continue
         out.append(urljoin(base, href) if base else href)
     return out
+
+
+_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august",
+           "september", "october", "november", "december")
+_RUN = re.compile(r"\b(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:,?\s+20\d\d)?\s*[-\u2013\u2014]\s*"
+                  r"(?:(Jan|Feb|Mar|Apr|May|June?|July?|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.?\s+)?(\d{1,2})\b(?:,?\s+(20\d\d))?")
+
+
+def run_ended(url: str, text: str, today=None) -> str:
+    """For a job tied to one run of dates ("November 12-December 17"): the date it
+    ended, when every run the posting names is over; "" otherwise.
+
+    The year, when the text leaves it out, is the first one in which the run falls
+    after the file was uploaded (".../uploads/2026/04/..."); without either, unknown."""
+    import datetime as dt
+    today = today or dt.date.today()
+    up = re.search(r"/uploads/(20\d\d)/(\d\d)/", url or "")
+    ends = []
+    for m in _RUN.finditer(re.sub(r"\s+", " ", text or "")):
+        month = next(i for i, n in enumerate(_MONTHS, 1) if n.startswith((m.group(2) or m.group(1)).lower()[:3]))
+        try:
+            if m.group(4):
+                ends.append(dt.date(int(m.group(4)), month, int(m.group(3))))
+            elif up:
+                y, mo = int(up.group(1)), int(up.group(2))
+                ends.append(dt.date(y + (month < mo), month, int(m.group(3))))
+        except ValueError:
+            continue
+    return max(ends).isoformat() if ends and max(ends) < today else ""

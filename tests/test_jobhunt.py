@@ -696,6 +696,17 @@ class TestOpeningsWrittenOnTheCareersPage(unittest.TestCase):
             self.assertEqual(tidy_title(raw), want)
         self.assertEqual(tidy_place("</strong>Queensborough CC"), "Queensborough CC")
 
+    def test_a_run_of_dates_that_has_passed_is_over(self):
+        import datetime as dt
+        from jobhunt.extract import run_ended
+        now, up = dt.date(2027, 1, 2), "https://x.org/wp-content/uploads/2026/04/a.pdf"
+        self.assertEqual(run_ended(up, "November 12-December 17 (5 weeks) Rehearsal: November 14-22", now), "2026-12-17")
+        self.assertEqual(run_ended(up, "Camp: June 15-Sept 4", now), "2026-09-04")
+        self.assertEqual(run_ended("https://x.org/a.pdf", "Camp: June 15-Sept 4", now), "")      # no year known
+        self.assertEqual(run_ended("https://x.org/wp-content/uploads/2026/12/a.pdf",
+                                   "January 21-23; January 21-February 15, 2027", now), "")
+        self.assertEqual(run_ended(up, "Full-time, open until filled. Posted May 3.", now), "")
+
     def test_house_manager_is_front_of_house_not_management(self):
         from jobhunt.loop import title_relevant
         from jobhunt.score import penalties

@@ -15,7 +15,7 @@ import re
 from urllib.parse import unquote, urljoin, urlparse
 
 from .ats import detect_ats, ADAPTERS
-from .extract import links, html_to_text
+from .extract import links, html_to_text, run_ended
 from .fetch import Fetcher
 
 CAREERS_PATHS = [
@@ -193,6 +193,8 @@ def pdf_detail(stub: dict, page: str) -> dict | None:
     text = html_to_text(page, limit=12000)
     if not re.search(r"responsib|qualification|duties|requirements|\bis seeking\b", re.sub(r"\s+", " ", text), re.I):
         return None
+    if run_ended(stub.get("url", ""), text):
+        return None                         # "November 12-December 17", and that has passed
     lines = [html_to_text(x, limit=200).strip() for x in re.findall(r"<p>(.*?)</p>", page, re.S)][:40]
     rows = [x for x in text.split("\n") if x.strip()]
     if len(rows) > 60 and sum(len(x.split()) for x in rows) < 1.5 * len(rows):
