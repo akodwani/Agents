@@ -1,10 +1,10 @@
 # Search log
 
-Generated 2026-12-31T23:01:32Z.
+Generated 2027-01-02T08:27:04Z.
 
 ## Run conditions — read this first
 
-**Runs of 2026-12-11, 2026-12-16, 2026-12-17, 2026-12-22, 2026-12-23 and 2026-12-31** (iterations 6–93); retuned to the candidate's two-track brief on 2026-12-17. This run had direct access to the public ATS job-board
+**Runs of 2026-12-11, 2026-12-16, 2026-12-17, 2026-12-22, 2026-12-23, 2026-12-31 and 2027-01-02** (iterations 6–97); retuned to the candidate's two-track brief on 2026-12-17. This run had direct access to the public ATS job-board
 APIs (Greenhouse, Lever, Ashby, Workable, Recruitee, Jobvite, iCIMS) plus eight Workday tenants and
 Paylocity, after the network allowlist was extended for this purpose. Employer homepages and
 careers sites on their own domains are reachable only once the candidate has approved them (see the
@@ -32,6 +32,10 @@ employer's own board API still lists it *and* its page loads without closure lan
 
 **First-seen dates repaired (2026-12-31):** reading a known job again had reset its first-seen date and its live check, and counted it as newly admitted. "Admitted" counts of earlier iterations may therefore be too high (iteration 82 was checked against saved copies and is right). The original dates of 1,267 jobs were restored from earlier copies of the database.
 
+**Access requests refused (2027-01-02):** the careers pages of 160 more employers were looked up. The allowlist then held 309 hosts, and the environment service rejected both requests to add 35 more without giving a reason. Those employers' own sites were not read in this run; they stay queued (`career_sites.py pending`).
+
+
+
 ## Company careers websites
 
 Found by searching for each new employer's careers page (`tools/career_sites.py`). A site is read only after access is approved and only where robots.txt allows it.
@@ -43,8 +47,10 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | centerforfiction.org | Mercantile Library Association of the City of New York | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | drawingcenter.org | Drawing Center | Blocks automated readers (not retried) | blocked with HTTP 429; not retried |
 | jobs.rand.org | RAND Corporation | Blocks automated readers (not retried) | blocked with HTTP 429; not retried |
+| nysfocus.com | New York Focus News | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | publicprep.org | Public Preparatory Network | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | signaturetheatre.org | Signature Theatre Company | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
+| theclimatemuseum.submittable.com | Climate Museum | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | www.americaontech.org | America on Tech | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | www.elmuseo.org | Amigos Del Museo Del Barrio | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | www.excellenceschools.org | Public Preparatory Network | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
@@ -57,14 +63,55 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | www.sbecacs.org | South Bronx Early College Academy Charter School | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | www.theory.com | Theory | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
 | www.warbyparker.com | Warby Parker | Blocks automated readers (not retried) | blocked with HTTP 403; not retried |
+| 651arts.org | Kings Majestic Corporation | Waiting for access approval | this environment does not allow the site yet |
+| about.readworks.org | Readworks | Waiting for access approval | this environment does not allow the site yet |
 | apple.com | Apple TV+ | Waiting for access approval | this environment does not allow the site yet |
+| bax.org | Brooklyn Arts Exchange | Waiting for access approval | this environment does not allow the site yet |
+| brooklynyouthchorus.org | Brooklyn Youth Chorus Academy | Waiting for access approval | this environment does not allow the site yet |
 | careers-audacy.icims.com | Audacy | Waiting for access approval | this environment does not allow the site yet |
-| careers-careers2-extensishr.icims.com | Leadership Academy | Waiting for access approval | job board linked from the employer's careers page |
+| careers-careers2-extensishr.icims.com | Leadership Academy | Waiting for access approval | this environment does not allow the site yet |
+| chashama.org | Chashama | Waiting for access approval | this environment does not allow the site yet |
+| chessintheschools.org | Chess-in-the-schools | Waiting for access approval | this environment does not allow the site yet |
+| committeeof100.applytojob.com | Committee of 100 | Waiting for access approval | this environment does not allow the site yet |
+| dan-azic-l946.squarespace.com | Riverside Language Program | Waiting for access approval | this environment does not allow the site yet |
+| debate.nyc | New York City Urban Debate League | Waiting for access approval | this environment does not allow the site yet |
+| girlswritenow.org | Girls Write Now | Waiting for access approval | this environment does not allow the site yet |
+| harmonyprogram.org | Harmony Program | Waiting for access approval | this environment does not allow the site yet |
+| joanganzcooneycenter.org | Joan Ganz Cooney Center Foreducational Media and Research | Waiting for access approval | this environment does not allow the site yet |
 | jobs.apple.com | Apple TV+ | Waiting for access approval | redirects to apple.com, which needs access |
+| jobsfirstnyc.org | Jobsfirstnyc | Waiting for access approval | this environment does not allow the site yet |
+| mastervoices.org | Mastervoices | Waiting for access approval | redirects to www.mastervoices.org, which needs access |
+| newamericanleaders.org | New American Leaders | Waiting for access approval | this environment does not allow the site yet |
+| newfest.org | New Festival | Waiting for access approval | this environment does not allow the site yet |
+| nyyc.org | New York Yacht Club Foundation | Waiting for access approval | this environment does not allow the site yet |
+| ootbtheatrics.com | Out of the Box Theatrics | Waiting for access approval | redirects to www.ootbtheatrics.com, which needs access |
+| printedmatter.org | Printed Matter | Waiting for access approval | redirects to www.printedmatter.org, which needs access |
 | queensmuseum.org | Queens Museum of Art New York City Building | Waiting for access approval | this environment does not allow the site yet |
-| thinkglobalschool.bamboohr.com | Tgs-think Global School | Waiting for access approval | job board linked from the employer's careers page |
-| up2ussports.bamboohr.com | Up2us | Waiting for access approval | job board linked from the employer's careers page |
-| www.seedcommons.org | Seed Commons | Waiting for access approval | this environment does not allow the site yet |
+| salmagundi.org | Salmagundi Club | Waiting for access approval | this environment does not allow the site yet |
+| societyillustrators.org | Society of Illustrators | Waiting for access approval | this environment does not allow the site yet |
+| thehowinstitute.org | How Institute for Society | Waiting for access approval | this environment does not allow the site yet |
+| up2ussports.bamboohr.com | Up2us | Waiting for access approval | redirects to www.bamboohr.com, which needs access |
+| urbandesignforum.org | Forum for Urban Design | Waiting for access approval | this environment does not allow the site yet |
+| westharlemdc.org | West Harlem Development Corporation | Waiting for access approval | this environment does not allow the site yet |
+| www.americancomposers.org | American Composers Orchestra | Waiting for access approval | this environment does not allow the site yet |
+| www.americaneedsyou.org | America Needs You | Waiting for access approval | this environment does not allow the site yet |
+| www.bamboohr.com | Up2us | Waiting for access approval | up2ussports.bamboohr.com redirects here |
+| www.blackfarmerfund.org | Black Farmer Fund | Waiting for access approval | this environment does not allow the site yet |
+| www.cara-nyc.org | Center for Art Research and Alliances | Waiting for access approval | this environment does not allow the site yet |
+| www.centerforarchitecture.org | Center for Architecture | Waiting for access approval | this environment does not allow the site yet |
+| www.centerforlearnerequity.org | Center for Learner Equity | Waiting for access approval | this environment does not allow the site yet |
+| www.dramatistsguild.com | Dramatists Guild of America | Waiting for access approval | this environment does not allow the site yet |
+| www.elmcharterschool.org | Friends of Elm Community Charter School | Waiting for access approval | this environment does not allow the site yet |
+| www.lacnyc.org | Literacy Assistance Center | Waiting for access approval | this environment does not allow the site yet |
+| www.mas.org | Municipal Art Society of New York | Waiting for access approval | this environment does not allow the site yet |
+| www.mastervoices.org | Mastervoices | Waiting for access approval | mastervoices.org redirects here |
+| www.nas.org | National Association of Scholars | Waiting for access approval | this environment does not allow the site yet |
+| www.nysscpa.org | Foundation for Accounting Education | Waiting for access approval | this environment does not allow the site yet |
+| www.parsonsdance.org | Parsons Dance Foundation | Waiting for access approval | this environment does not allow the site yet |
+| www.sculpture-center.org | Sculpture Center | Waiting for access approval | this environment does not allow the site yet |
+| www.sonsoftherevolution.org | Sons of the Revolution in the State of New York | Waiting for access approval | this environment does not allow the site yet |
+| www.thebattery.org | Battery Conservancy | Waiting for access approval | this environment does not allow the site yet |
+| 52project.org | 52nd Street Project | Readable (crawled) | robots.txt allows it and the page loads |
 | 70facesmedia.org | 70 Faces Media | Readable (crawled) | robots.txt allows it and the page loads |
 | allstars.org | All Stars Project | Readable (crawled) | robots.txt allows it and the page loads |
 | amshq.org | American Montessori Society | Readable (crawled) | robots.txt allows it and the page loads |
@@ -72,8 +119,10 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | aperture.org | Aperture Foundation | Readable (crawled) | robots.txt allows it and the page loads |
 | apexforyouth.org | Apex for Youth | Readable (crawled) | robots.txt allows it and the page loads |
 | app.trinethire.com | Dreamyard Project, Learning Through an Expanded Arts Program, Mccarton Foundation for Developmental Disabilities, National Education Opportunity Network, New York City Charter School of the Arts | Readable (crawled) | robots.txt allows it and the page loads |
+| arete.applicantstack.com | Arete Education | Readable (crawled) | robots.txt allows it and the page loads |
 | art-newyork.org | Alliance of Resident Theatres New York | Readable (crawled) | robots.txt allows it and the page loads |
 | asianamericansforequality.applytojob.com | Renaissance Economic Development Corporation | Readable (crawled) | robots.txt allows it and the page loads |
+| bellvoices.squarespace.com | Bell Voices | Readable (crawled) | robots.txt allows it and the page loads |
 | bfany.org | Building for the Arts NY | Readable (crawled) | robots.txt allows it and the page loads |
 | bgligschool.org | Bronx Global Learning Institute for Girls | Readable (crawled) | robots.txt allows it and the page loads |
 | bksny.org | Brooklyn Kindergarten Society | Readable (crawled) | robots.txt allows it and the page loads |
@@ -86,14 +135,18 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | careers.foundationforcontemporaryarts.org | Foundation for Contemporary Arts | Readable (crawled) | robots.txt allows it and the page loads |
 | careers.paramount.com | Paramount | Readable (crawled) | robots.txt allows it and the page loads |
 | careers.pvh.com | Calvin Klein, PVH | Readable (crawled) | careers site is built in JavaScript (Phenom); the crawler cannot list its jobs from the page yet |
+| careers.singforhope.org | Sing for Hope | Readable (crawled) | robots.txt allows it and the page loads |
 | careers.tapestry.com | Coach, Kate Spade, Tapestry | Readable (crawled) | readable, but the job list is built in JavaScript (SuccessFactors); the crawler cannot list jobs from the page yet |
 | centaur.ai | Centaur Labs | Readable (crawled) | robots.txt allows it and the page loads |
 | centaurlabs.com | Centaur Labs | Readable (crawled) | robots.txt allows it and the page loads |
 | communityroots.org | Community Roots Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | corlearsschool.org | Corlears School | Readable (crawled) | robots.txt allows it and the page loads |
+| creativetime.org | Creative Time | Readable (crawled) | robots.txt allows it and the page loads |
 | curatorsintl.org | Independent Curators International | Readable (crawled) | robots.txt allows it and the page loads |
 | dancetheatreofharlem.org | Dance Theatre of Harlem | Readable (crawled) | robots.txt allows it and the page loads |
+| dancingclassrooms.org | Dancing Classrooms | Readable (crawled) | robots.txt allows it and the page loads |
 | deepdub.ai | Deepdub | Readable (crawled) | robots.txt allows it and the page loads |
+| dosomething.org | Do Something | Readable (crawled) | robots.txt allows it and the page loads |
 | e4e.org | Educators for Excellence | Readable (crawled) | robots.txt allows it and the page loads |
 | emblazeacademy.org | Emblaze Academy Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | entertainmentcareers.net | Buchwald, Jim Carnahan Casting | Readable (crawled) | robots.txt allows it and the page loads |
@@ -119,8 +172,10 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | heterodoxacademy.org | Heterodox Academy | Readable (crawled) | robots.txt allows it and the page loads |
 | hudsonriverpark.org | Friends of Hudson River Park | Readable (crawled) | robots.txt allows it and the page loads |
 | ieje.org | M2 the Institute for Experiential Jewish Education | Readable (crawled) | robots.txt allows it and the page loads |
+| innovateedu.bamboohr.com | Innovateedu | Readable (crawled) | robots.txt allows it and the page loads |
 | inwoodacademy.org | Friends of Inwood Academy for Leadership Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | irishartscenter.applytojob.com | An Claidheamh Soluis | Readable (crawled) | robots.txt allows it and the page loads |
+| jazzgallery.org | Jazz Gallery | Readable (crawled) | robots.txt allows it and the page loads |
 | jobs.jobvite.com | WNYC / New York Public Radio | Readable (crawled) | robots.txt allows it and the page loads |
 | knightcolumbia.org | Knight First Amendment Institute at Columbia University | Readable (crawled) | robots.txt allows it and the page loads |
 | lincnyc.org | Literacy | Readable (crawled) | robots.txt allows it and the page loads |
@@ -128,6 +183,7 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | lmcc.net | Lower Manhattan Cultural Council | Readable (crawled) | robots.txt allows it and the page loads |
 | manhattancharterschool.org | Manhattan Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | marcjacobs.applytojob.com | Marc Jacobs | Readable (crawled) | robots.txt allows it and the page loads |
+| masa.hrpartner.io | Masa-mexed | Readable (crawled) | robots.txt allows it and the page loads |
 | mercycenterbronx.org | Mercy Center | Readable (crawled) | robots.txt allows it and the page loads |
 | movingimage.org | Museum of the Moving Image | Readable (crawled) | robots.txt allows it and the page loads |
 | movingimage.us | Museum of the Moving Image | Readable (crawled) | robots.txt allows it and the page loads |
@@ -138,6 +194,7 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | nutopia.com | Nutopia | Readable (crawled) | robots.txt allows it and the page loads |
 | nypl.pinpointhq.com | New York Public Library | Readable (crawled) | robots.txt allows it and the page loads |
 | nypublicradio.org | WNYC / New York Public Radio | Readable (crawled) | robots.txt allows it and the page loads |
+| openavenuesfoundation.org | Open Avenues Foundation | Readable (crawled) | robots.txt allows it and the page loads |
 | opportunitynetwork.org | New York Opportunity Network | Readable (crawled) | robots.txt allows it and the page loads |
 | oslmusic.org | St Lukes Chamber Ensemble | Readable (crawled) | robots.txt allows it and the page loads |
 | papercup.com | Papercup | Readable (crawled) | robots.txt allows it and the page loads |
@@ -149,6 +206,7 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | rockingtheboat.org | Rocking the Boat | Readable (crawled) | robots.txt allows it and the page loads |
 | rooftopfilms.com | Rooftop Films | Readable (crawled) | robots.txt allows it and the page loads |
 | rosalyn-yalow-charter-school.breezy.hr | Rosalyn Yalow Charter School | Readable (crawled) | robots.txt allows it and the page loads |
+| rosiestheaterkids.org | Rosies Theater Kids | Readable (crawled) | robots.txt allows it and the page loads |
 | rpa.org | Regional Plan Association | Readable (crawled) | robots.txt allows it and the page loads |
 | seedco.org | Structured Employment Economic Development Corporation | Readable (crawled) | robots.txt allows it and the page loads |
 | sobro.org | South Bronx Overall Economic Development Corporation | Readable (crawled) | robots.txt allows it and the page loads |
@@ -157,19 +215,24 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | studentsachieve.applytojob.com | Student Achievement Partners | Readable (crawled) | robots.txt allows it and the page loads |
 | sundance.org | Sundance Institute | Readable (crawled) | robots.txt allows it and the page loads |
 | swissinstitute.net | Swiss Institute | Readable (crawled) | robots.txt allows it and the page loads |
+| tadatheater.com | Tada Theatre and Dance Alliance | Readable (crawled) | robots.txt allows it and the page loads |
 | takerootjustice.org | Community Development Project | Readable (crawled) | robots.txt allows it and the page loads |
 | telyehudah.org | Young Judaea Camp Tel Yehudah | Readable (crawled) | robots.txt allows it and the page loads |
 | tfana.org | Theatre for a New Audience | Readable (crawled) | robots.txt allows it and the page loads |
 | the-co-op-school.careerplug.com | Co-op School | Readable (crawled) | robots.txt allows it and the page loads |
+| theactingcompany.org | Group I Acting Company | Readable (crawled) | robots.txt allows it and the page loads |
 | thegotham.org | The Gotham Film & Media Institute | Readable (crawled) | robots.txt allows it and the page loads |
 | theintercept.com | Intercept Media | Readable (crawled) | robots.txt allows it and the page loads |
 | thenewgroup.org | New Group | Readable (crawled) | robots.txt allows it and the page loads |
+| thepeoplestheatre.org | Peoples Theatre Project | Readable (crawled) | robots.txt allows it and the page loads |
+| thinkglobalschool.bamboohr.com | Tgs-think Global School | Readable (crawled) | robots.txt allows it and the page loads |
 | thinkglobalschool.org | Tgs-think Global School | Readable (crawled) | robots.txt allows it and the page loads |
 | tribecafilm.applytojob.com | Tribeca Enterprises | Readable (crawled) | robots.txt allows it and the page loads |
 | tribecafilm.com | Tribeca Enterprises | Readable (crawled) | robots.txt allows it and the page loads |
 | trickleup.org | Trickle Up Program | Readable (crawled) | robots.txt allows it and the page loads |
 | typemediacenter.org | Type Media Center | Readable (crawled) | robots.txt allows it and the page loads |
 | umez.org | Upper Manhattan Empowerment Zone Development Corporation | Readable (crawled) | robots.txt allows it and the page loads |
+| vertexacademies.applytojob.com | Vertex Partnership Academies | Readable (crawled) | robots.txt allows it and the page loads |
 | vineyardtheatre.org | Vineyard Theatre and Workshop Center | Readable (crawled) | robots.txt allows it and the page loads |
 | wforce.applicantstack.com | Workforce Outsource Services | Readable (crawled) | robots.txt allows it and the page loads |
 | wonderdynamics.applytojob.com | Wonder Dynamics | Readable (crawled) | robots.txt allows it and the page loads |
@@ -180,14 +243,19 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | www.bam.org | Brooklyn Academy of Music | Readable (crawled) | robots.txt allows it and the page loads |
 | www.beitrabban.org | Beit Rabban Day School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.bike.nyc | Bike New York | Readable (crawled) | robots.txt allows it and the page loads |
+| www.brooklynjesuit.org | Brooklyn Jesuit Prep | Readable (crawled) | robots.txt allows it and the page loads |
 | www.brooklynkids.org | Brooklyn Childrens Museum Corp | Readable (crawled) | robots.txt allows it and the page loads |
 | www.capriholdings.com | Michael Kors | Readable (crawled) | links on to Michael Kors and Jimmy Choo careers pages |
 | www.careers-page.com | Compass Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.careerwiseusa.org | Careerwise New York | Readable (crawled) | robots.txt allows it and the page loads |
+| www.cccadi.org | Visual Arts Research & Resource Ctr Relating to the Caribbean | Readable (crawled) | robots.txt allows it and the page loads |
 | www.changesummer.org | Change Summer | Readable (crawled) | robots.txt allows it and the page loads |
+| www.childrenandscreens.org | Children and Screens-institute of Digital Media and Child Developmen | Readable (crawled) | robots.txt allows it and the page loads |
 | www.civicbuilders.org | Civic New Markets Support Corporation II | Readable (crawled) | robots.txt allows it and the page loads |
+| www.clubbedthumb.org | Clubbed Thumb | Readable (crawled) | robots.txt allows it and the page loads |
 | www.communityroots.org | Community Roots Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.corlearsschool.org | Corlears School | Readable (crawled) | robots.txt allows it and the page loads |
+| www.creativeartworks.org | Creative Arts Workshops for Kids | Readable (crawled) | robots.txt allows it and the page loads |
 | www.cristoreyny.org | Cristo Rey New York High School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.csi.cuny.edu | College of Staten Island Auxiliary Services Corp | Readable (crawled) | robots.txt allows it and the page loads |
 | www.dfoy.org | Directions for Our Youth | Readable (crawled) | robots.txt allows it and the page loads |
@@ -205,33 +273,44 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | www.globalprivatecapital.org | Global Private Capital Association | Readable (crawled) | robots.txt allows it and the page loads |
 | www.globalschoolbrooklyn.org | German School Brooklyn | Readable (crawled) | robots.txt allows it and the page loads |
 | www.harlemcommonwealth.org | Harlem Commonwealth Council | Readable (crawled) | robots.txt allows it and the page loads |
+| www.hbstudio.org | Herbert Berghof Studio | Readable (crawled) | robots.txt allows it and the page loads |
 | www.heartshare.org | Heartshare Education Center | Readable (crawled) | robots.txt allows it and the page loads |
+| www.humanitiesny.org | New York Council for the Humanities | Readable (crawled) | robots.txt allows it and the page loads |
 | www.iheartmedia.com | iHeartMedia | Readable (crawled) | robots.txt allows it and the page loads |
 | www.iheartmediacareers.com | iHeartMedia | Readable (crawled) | robots.txt allows it and the page loads |
 | www.ilchs.org | International Leadership Charter School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.ipsos.com | Ipsos | Readable (crawled) | robots.txt allows it and the page loads |
 | www.ivyhillprep.org | Ivy Hill Preparatory School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.jewishfoodsociety.org | Jewish Food Society | Readable (crawled) | robots.txt allows it and the page loads |
+| www.kivunim.org | Kivunim | Readable (crawled) | robots.txt allows it and the page loads |
 | www.law.cuny.edu | City University of New York School of Law Foundation | Readable (crawled) | robots.txt allows it and the page loads |
 | www.leadershipacademy.org | Leadership Academy | Readable (crawled) | robots.txt allows it and the page loads |
+| www.limon.nyc | Jose Limon Dance Foundation | Readable (crawled) | robots.txt allows it and the page loads |
 | www.metroqueens.org | Boys & Girls Club of Metro Queens | Readable (crawled) | robots.txt allows it and the page loads |
 | www.mind-builders.org | Mindbuilders Creative Arts | Readable (crawled) | robots.txt allows it and the page loads |
+| www.mindsmatter.org | Minds Matter | Readable (crawled) | robots.txt allows it and the page loads |
 | www.mlb.com | Major League Baseball Youth Foundation | Readable (crawled) | robots.txt allows it and the page loads |
 | www.mnn.org | Manhattan Community Access Corporation | Readable (crawled) | robots.txt allows it and the page loads |
 | www.monks.com | Media.Monks | Readable (crawled) | robots.txt allows it and the page loads |
 | www.nepgroup.com | NEP Virtual Studios | Readable (crawled) | robots.txt allows it and the page loads |
+| www.neweconomynyc.org | New Economy Project | Readable (crawled) | robots.txt allows it and the page loads |
+| www.neweconomyproject.org | New Economy Project | Readable (crawled) | robots.txt allows it and the page loads |
 | www.northsidecenter.org | Northside Center for Child Developement Day School | Readable (crawled) | robots.txt allows it and the page loads |
 | www.nyc.gov | Mayors Fund to Advance New York City, NYC Mayor's Office of Media and Entertainment, Workforce Development Corp | Readable (crawled) | robots.txt allows it and the page loads |
 | www.nycfirst.org | NYC First | Readable (crawled) | robots.txt allows it and the page loads |
 | www.nyys.org | New York Youth Symphony | Readable (crawled) | robots.txt allows it and the page loads |
+| www.ootbtheatrics.com | Out of the Box Theatrics | Readable (crawled) | robots.txt allows it and the page loads |
 | www.papercup.com | Papercup | Readable (crawled) | robots.txt allows it and the page loads |
 | www.pewresearch.org | Pew Research Center | Readable (crawled) | robots.txt allows it and the page loads |
 | www.pointsourceyouth.org | Point Source Youth | Readable (crawled) | robots.txt allows it and the page loads |
+| www.printedmatter.org | Printed Matter | Readable (crawled) | robots.txt allows it and the page loads |
 | www.projectbasta.com | Arizou Dba Basta | Readable (crawled) | robots.txt allows it and the page loads |
 | www.pw.org | Poets & Writers | Readable (crawled) | robots.txt allows it and the page loads |
+| www.qcc.cuny.edu | Queensborough Community College Fund | Readable (crawled) | robots.txt allows it and the page loads |
 | www.respeecher.com | Respeecher | Readable (crawled) | robots.txt allows it and the page loads |
 | www.riverdaleonline.org | Riverdale Neighborhood House | Readable (crawled) | robots.txt allows it and the page loads |
 | www.rws.com | Papercup | Readable (crawled) | robots.txt allows it and the page loads |
+| www.seedcommons.org | Seed Commons | Readable (crawled) | robots.txt allows it and the page loads |
 | www.sefaria.org | Sefaria | Readable (crawled) | robots.txt allows it and the page loads |
 | www.sobro.org | South Bronx Overall Economic Development Corporation | Readable (crawled) | robots.txt allows it and the page loads |
 | www.sundance.org | Sundance Institute | Readable (crawled) | robots.txt allows it and the page loads |
@@ -254,16 +333,16 @@ Found by searching for each new employer's careers page (`tools/career_sites.py`
 | flatironnomad.nyc | Flatiron 23rd Street Partnershipdistrict Management Association | Unreachable | HTTP 404 |
 | ghettofilm.org | Ghetto Film School | Unreachable | HTTP 404 |
 | greenehillschool.org | Greene Hill School | Unreachable | network: ConnectionError: HTTPConnectionPool(host='greenehillschool.org', port=80): Max retries exceeded with url: /careers-at-ghs (Caused by NameResolutionError("HTTPConnection(host='greenehillschool.org', port=80): Failed to resolve 'greenehillschool.org' ([Errno -2] Name or service not known)")) |
+| radioambulante.org | Radio Ambulante Studios | Unreachable | HTTP 404 |
 | school-empowerment-network-inc.breezy.hr | School Empowerment Network | Unreachable | HTTP 404 |
 | the-marcy-lab-school.breezy.hr | Marcy Lab | Unreachable | HTTP 404 |
+| thebaffler.com | Baffler Foundation | Unreachable | HTTP 404 |
 | www.amdoc.org | American Documentary | Unreachable | HTTP 404 |
 | www.dctvny.org | Downtown Community Television Center | Unreachable | network: SSLError: HTTPSConnectionPool(host='www.dctvny.org', port=443): Max retries exceeded with url: /s/about/jobs (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)'))) |
 | www.ghettofilm.org | Ghetto Film School | Unreachable | HTTP 404 |
 | www.hannahsenesh.org | Hannah Senesh Community Day School | Unreachable | HTTP 404 |
-| www.neweconomynyc.org | New Economy Project | Unreachable | HTTP 500 |
-| www.neweconomyproject.org | New Economy Project | Unreachable | HTTP 500 |
 
-Employers looked up so far: **545**; still to look up: **1015**.
+Employers looked up so far: **705**; still to look up: **1005**.
 
 ## Iterations
 
@@ -2296,6 +2375,95 @@ Workday boards answered 429 and were left for the next run. Candidate count was 
 10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com, leftrighttv.com.
 
 
+### Iteration 94 (2027-01-02T07:41:32Z → 2027-01-02T07:56:25Z)
+
+- candidates seen: 49
+- verified: 60
+- admitted: 6
+- rejected: 6
+- new titles discovered: drama desk award winning tada youth theater actively seeks a wardrobe supervisor for, marketing communications coordinator
+- why this iteration expanded: first sweep of this run over all watched employers; board probe: 0 boards found among 150 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 234 employers in the database have never been crawled.
+3. Companies not yet crawled: 234 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: drama desk award winning tada youth theater actively seeks a wardrobe supervisor for, marketing communications coordinator.
+5. Analytics/corporate over-production check: 71 of 858 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.1 vs freedom-professional 56.1; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 416 admitted.
+9. Links failing verification: 198 DEAD, 466 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com, leftrighttv.com.
+
+
+### Iteration 95 (2027-01-02T07:56:25Z → 2027-01-02T07:58:41Z)
+
+- candidates seen: 0
+- verified: 60
+- admitted: 0
+- rejected: 0
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 83 employers in the database have never been crawled.
+3. Companies not yet crawled: 83 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 71 of 858 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.1 vs freedom-professional 56.1; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 416 admitted.
+9. Links failing verification: 198 DEAD, 466 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com, leftrighttv.com.
+
+
+### Iteration 96 (2027-01-02T07:58:41Z → 2027-01-02T08:01:31Z)
+
+- candidates seen: 0
+- verified: 60
+- admitted: 0
+- rejected: 0
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 83 employers in the database have never been crawled.
+3. Companies not yet crawled: 83 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 71 of 858 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.1 vs freedom-professional 56.1; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 416 admitted.
+9. Links failing verification: 198 DEAD, 466 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, condenast.wd5.myworkdayjobs.com, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com.
+
+
+### Iteration 97 (2027-01-02T08:01:31Z → 2027-01-02T08:03:33Z)
+
+- candidates seen: 0
+- verified: 60
+- admitted: 0
+- rejected: 0
+- why this iteration expanded: previous round admitted new jobs; continuing employer + title expansion; board probe: 0 boards found among 0 employers without one; posting text fetched for 0 of 9 title-only rows
+
+**Self-critique:**
+
+1. Underrepresented families: none - all families have >=3 admitted jobs.
+2. Source types not yet exhausted: 83 employers in the database have never been crawled.
+3. Companies not yet crawled: 83 (see companies_to_watch.csv, check_status=not_checked).
+4. New titles this iteration: none.
+5. Analytics/corporate over-production check: 71 of 858 admitted jobs are analyst/ops-titled - acceptable.
+6. Generic-title risk inside entertainment employers: mitigated by crawling whole boards rather than title-searching only.
+7. Film-proximity vs acting freedom: mean score of film-side families 60.1 vs freedom-professional 56.1; the model is not over-rewarding film proximity.
+8. Flexible professional alternatives: 416 admitted.
+9. Links failing verification: 198 DEAD, 469 still UNCERTAIN above score 55.
+10. Blocked or inaccessible sources needing an alternate route: api.smartrecruiters.com, condenast.wd5.myworkdayjobs.com, www.a24films.com, runwayml.com, www.nytimes.com, www.idealist.org, www.linkedin.com, netflix.com, aetv.com, sonypictures.com, lionsgate.com, roku.com, tubitv.com, fubo.tv, killerfilms.com, cineticmedia.com, protozoa.com, topic.com, anonymouscontent.com, imagine-entertainment.com, bigbeachfilms.com, planbent.com, sugar23.com, impactpartnersfilm.com, radicalmedia.com.
+
+
 
 ## Searches executed
 
@@ -2465,7 +2633,7 @@ Total distinct queries (excluding board probes, summarised below): **157**
 
 Employers whose own websites could not be reached were looked up directly on the public ATS board APIs, using slugs built from the full company name. A board was accepted only if the ATS reported a matching company name, or (for ATSs that report no name) the slug was an exact rendering of the whole company name and the board had openings. One-word names are flagged as unconfirmed.
 
-- probes sent: **12870**; boards that exist: **107**
+- probes sent: **14154**; boards that exist: **109**
 - boards accepted as belonging to the employer: **75**
 
 | employer | ATS | slug | identity |
@@ -2566,8 +2734,10 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 - `lever:nielsen` — employer=Nielsen; board_name=; jobs=0
 - `workable:100-treetops-lane-investment` — employer=100 Treetops Lane Investment Group; board_name=Designest; jobs=0
 - `workable:100-treetops-lane-investment-group` — employer=100 Treetops Lane Investment Group; board_name=Designest; jobs=0
+- `workable:100-women-in-finance-association` — employer=100 Women in Finance Association; board_name=Designest; jobs=0
 - `workable:100treetopslaneinvestment` — employer=100 Treetops Lane Investment Group; board_name=Designest; jobs=0
 - `workable:100treetopslaneinvestmentgroup` — employer=100 Treetops Lane Investment Group; board_name=Designest; jobs=0
+- `workable:100womeninfinanceassociation` — employer=100 Women in Finance Association; board_name=Designest; jobs=0
 - `workable:10th-avenue-cultural-society` — employer=10th Avenue Cultural Society; board_name=Cognizant Technology Solutions; jobs=0
 - `workable:10thavenueculturalsociety` — employer=10th Avenue Cultural Society; board_name=Cognizant Technology Solutions; jobs=0
 - `workable:34th-street-partnership` — employer=34th Street Partnership; board_name=Percolate; jobs=0
@@ -2586,12 +2756,14 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | domain | status | detail | last checked |
 |--------|--------|--------|--------------|
 | 3arts.com | blocked_network |  | 2026-12-22T08:26:35Z |
+| 651arts.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | a3artistsagency.com | blocked_network |  | 2026-12-22T08:26:35Z |
+| about.readworks.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | aetv.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | alkemy-x.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | all3media.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | amazon.jobs | blocked_network |  | 2026-12-23T12:23:57Z |
-| amcn.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| amcn.wd5.myworkdayjobs.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | anonymouscontent.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | app.careerplug.com | blocked_network |  | 2026-12-31T22:07:04Z |
 | apple.com | blocked_network |  | 2026-12-23T12:23:57Z |
@@ -2606,6 +2778,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | augenblickstudios.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | bam.org | blocked_network |  | 2026-12-22T08:26:35Z |
 | banijay.com | blocked_network |  | 2026-12-17T10:23:16Z |
+| bax.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | bbdo.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | bettymaecasting.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | bigbeachfilms.com | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2614,44 +2787,53 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | blacklist.tv | blocked_network |  | 2026-12-31T21:42:54Z |
 | bleeckerstreetmedia.com | blocked_network |  | 2026-12-23T12:23:57Z |
 | bricartsmedia.org | blocked_network |  | 2026-12-22T08:26:35Z |
+| brooklynyouthchorus.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | buchwald.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | businessinsider.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | caa.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | captions.ai | blocked_network |  | 2026-12-31T21:42:54Z |
 | careers-audacy.icims.com | blocked_network |  | 2026-12-31T22:07:04Z |
 | careers-careers2-extensishr.icims.com | blocked_network |  | 2026-12-31T22:07:04Z |
-| careers.cookunity.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| careers.cookunity.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | cartuna.tv | blocked_network |  | 2026-12-31T21:42:54Z |
 | centerforfiction.org | blocked_network |  | 2026-12-31T22:07:04Z |
+| chashama.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | chelseapictures.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| chessintheschools.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | chimneygroup.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | cineticmedia.com | blocked_network |  | 2026-12-22T08:26:35Z |
+| committeeof100.applytojob.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | company3.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | concordiastudio.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | condenast.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| condenast.wd5.myworkdayjobs.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | cosmostreet.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | criterion.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | cuny.jobs | blocked_network |  | 2026-12-31T22:43:12Z |
+| dan-azic-l946.squarespace.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | dctvny.org | blocked_network |  | 2026-12-31T21:42:54Z |
+| debate.nyc | blocked_network |  | 2027-01-02T08:03:33Z |
 | disguise.one | blocked_network |  | 2026-12-31T21:42:54Z |
 | disney.com | blocked_network |  | 2026-12-23T12:23:57Z |
 | doomsdayentertainment.com | blocked_network |  | 2026-12-31T21:42:54Z |
-| dowjones.wd1.myworkdayjobs.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| dowjones.wd1.myworkdayjobs.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | drawingcenter.org | blocked_network |  | 2026-12-31T22:07:04Z |
 | droga5.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | eyelinestudios.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | finalcut.tv | blocked_network |  | 2026-12-31T21:42:54Z |
 | flawlessai.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | forrester.com | blocked_network |  | 2026-12-22T08:26:35Z |
-| fox.wd1.myworkdayjobs.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| fox.wd1.myworkdayjobs.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | framestore.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | framestore.recruitee.com | blocked_network |  | 2026-12-31T22:07:04Z |
 | fremantle.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | fubo.tv | blocked_network |  | 2026-12-22T08:26:35Z |
+| girlswritenow.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | goldcrestpost.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | grandview.la | blocked_network |  | 2026-12-22T08:26:35Z |
 | gut.tv | blocked_network |  | 2026-12-31T21:42:54Z |
 | gwcnyc.com | blocked_network |  | 2026-12-17T10:23:16Z |
+| harmonyprogram.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | hellomonday.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | higgsfield.ai | blocked_network |  | 2026-12-31T21:42:54Z |
 | hornetinc.com | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2663,13 +2845,16 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | imagine-entertainment.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | impactpartnersfilm.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | impossiblecasting.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| indd.adobe.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | innovativeartists.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | invisible.co | blocked_network |  | 2026-12-17T10:23:16Z |
 | ipsos.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | itvamerica.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | jigsawprods.com | blocked_network |  | 2026-12-31T21:42:54Z |
-| job-boards.eu.greenhouse.io | blocked_network |  | 2026-12-31T22:43:12Z |
+| joanganzcooneycenter.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| job-boards.eu.greenhouse.io | blocked_network |  | 2027-01-02T08:03:33Z |
 | jobs.apple.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| jobsfirstnyc.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | kantar.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | killerfilms.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | kinolorber.com | blocked_network |  | 2026-12-23T12:23:57Z |
@@ -2682,7 +2867,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | luxmc.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | mackcut.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | magpictures.com | blocked_network |  | 2026-12-31T21:42:54Z |
-| mark43.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| mark43.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | matadorcontent.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | mediamonks.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | metaphysic.ai | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2695,12 +2880,16 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | mssngpeces.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | neonrated.com | blocked_network |  | 2026-12-11T04:12:53Z |
 | netflix.com | blocked_network |  | 2026-12-22T08:26:35Z |
+| newamericanleaders.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| newfest.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | niceshoes.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | nielsen.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | nyc.gov | blocked_network |  | 2026-12-22T08:26:35Z |
 | nypl.org | blocked_network |  | 2026-12-17T07:39:56Z |
 | nypublicradio.org | blocked_network |  | 2026-12-23T12:23:57Z |
-| nytimes.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| nysfocus.com | blocked_network |  | 2027-01-02T08:03:33Z |
+| nytimes.wd5.myworkdayjobs.com | blocked_network |  | 2027-01-02T08:03:33Z |
+| nyyc.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | objectandanimal.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | optimistinc.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | oscilloscope.net | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2710,6 +2899,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | pewresearch.org | blocked_network |  | 2026-12-22T08:26:35Z |
 | phosphenefx.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | planbent.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| playbill.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | pmc.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | poly.cam | blocked_network |  | 2026-12-17T10:23:16Z |
 | postworks.com | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2728,6 +2918,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | riffrafffilms.tv | blocked_network |  | 2026-12-31T21:42:54Z |
 | roku.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | runwayml.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='runwayml.com', port=443): Max retries exceeded with url: / (Caused by Pro | 2026-09-06T13:43:03Z |
+| salmagundi.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | shadevfx.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | sharpentertainment.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | showofforce.com | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2735,6 +2926,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | silverspoonanimation.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | siriusxm.com | blocked_network |  | 2026-12-23T12:23:57Z |
 | smugglersite.com | blocked_network |  | 2026-12-17T10:23:16Z |
+| societyillustrators.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | sonypictures.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | sparksandhoney.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | spline.design | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2745,7 +2937,9 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | talosfilms.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | telseyandco.com | blocked_network |  | 2026-12-17T07:39:56Z |
 | theatlantic.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| theclimatemuseum.submittable.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | thefuturelaboratory.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| thehowinstitute.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | themill.com | blocked_network |  | 2026-12-11T04:12:53Z |
 | themolecule.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | titmouse.net | blocked_network |  | 2026-12-22T08:26:35Z |
@@ -2754,16 +2948,18 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | tribecafilm.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | trulyoriginal.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | tubitv.com | blocked_network |  | 2026-12-11T04:12:53Z |
-| umusic.wd5.myworkdayjobs.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| umusic.wd5.myworkdayjobs.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | uniondocs.org | blocked_network |  | 2026-12-31T21:42:54Z |
 | unioneditorial.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | untitledent.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | up2ussports.bamboohr.com | blocked_network |  | 2026-12-31T22:07:04Z |
-| veronicabeard.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| urbandesignforum.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| veronicabeard.com | blocked_network |  | 2027-01-02T08:03:33Z |
 | vimeo.com | blocked_network |  | 2026-12-23T12:23:57Z |
 | voxmedia.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | walltowall.co.uk | blocked_network |  | 2026-12-31T21:42:54Z |
 | wbd.com | blocked_network |  | 2026-12-23T12:23:57Z |
+| westharlemdc.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | wk.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | wmeagency.com | blocked_network |  | 2026-12-22T08:26:35Z |
 | wnet.org | blocked_network |  | 2026-12-23T12:23:57Z |
@@ -2771,24 +2967,40 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | wonderdynamics.com | blocked_network |  | 2026-12-17T10:23:16Z |
 | work.co | blocked_network |  | 2026-12-22T08:26:35Z |
 | www.a24films.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.a24films.com', port=443): Max retries exceeded with url: / (Caused by | 2026-09-06T13:43:03Z |
+| www.americancomposers.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| www.americaneedsyou.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.americaontech.org | blocked_network |  | 2026-12-31T22:07:04Z |
+| www.blackfarmerfund.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.businessinsider.com | blocked_network |  | 2026-12-23T12:23:57Z |
+| www.cara-nyc.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| www.centerforarchitecture.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| www.centerforlearnerequity.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.codeandtheory.com | blocked_network |  | 2026-12-17T08:15:32Z |
 | www.dancetheatreofharlem.org | blocked_network |  | 2026-12-31T22:43:12Z |
+| www.dramatistsguild.com | blocked_network |  | 2027-01-02T08:03:33Z |
+| www.elmcharterschool.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.elmuseo.org | blocked_network |  | 2026-12-31T22:43:12Z |
-| www.idealist.org | blocked_network |  | 2026-12-31T21:42:54Z |
+| www.idealist.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.ienyc.edu | blocked_network |  | 2026-12-31T22:07:04Z |
 | www.indeed.com | blocked_network |  | 2026-12-31T22:07:04Z |
 | www.jcrew.com | blocked_network |  | 2026-12-31T21:42:54Z |
+| www.lacnyc.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.linkedin.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.linkedin.com', port=443): Max retries exceeded with url: / (Caused by | 2026-09-06T13:43:06Z |
 | www.magendavidyeshivah.org | blocked_network |  | 2026-12-31T22:43:12Z |
+| www.mas.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.michaelkors.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | www.moma.org | blocked_network |  | 2026-12-31T21:42:54Z |
+| www.nas.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.northwestbronx.org | blocked_network |  | 2026-12-31T22:43:12Z |
+| www.nysscpa.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.nytimes.com | blocked_network | network: ProxyError: HTTPSConnectionPool(host='www.nytimes.com', port=443): Max retries exceeded with url: / (Caused by  | 2026-09-06T13:43:04Z |
 | www.ogilvy.com | blocked_network |  | 2026-12-31T22:43:12Z |
+| www.parsonsdance.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.samsara.com | blocked_network |  | 2026-12-23T12:23:57Z |
 | www.sbecacs.org | blocked_network |  | 2026-12-31T22:43:12Z |
+| www.sculpture-center.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| www.sonsoftherevolution.org | blocked_network |  | 2027-01-02T08:03:33Z |
+| www.thebattery.org | blocked_network |  | 2027-01-02T08:03:33Z |
 | www.theory.com | blocked_network |  | 2026-12-31T21:42:54Z |
 | www.warbyparker.com | blocked_network |  | 2026-12-31T22:43:12Z |
 | www.ycombinator.com | blocked_network |  | 2026-12-31T21:42:54Z |
@@ -2800,30 +3012,34 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | www.weareroku.com | http_202 |  | 2026-12-31T21:42:54Z |
 | ghettofilm.org | http_404 |  | 2026-12-31T21:42:54Z |
 | greenehillschool.org | http_404 |  | 2026-12-31T22:07:04Z |
+| mastervoices.org | http_404 |  | 2027-01-02T08:03:33Z |
+| openavenuesfoundation.org | http_404 |  | 2027-01-02T08:03:33Z |
+| radioambulante.org | http_404 |  | 2027-01-02T08:03:33Z |
 | school-empowerment-network-inc.breezy.hr | http_404 |  | 2026-12-31T22:07:04Z |
 | the-marcy-lab-school.breezy.hr | http_404 |  | 2026-12-31T21:42:54Z |
+| thebaffler.com | http_404 |  | 2027-01-02T08:03:33Z |
 | www.hannahsenesh.org | http_404 |  | 2026-12-31T22:43:12Z |
 | www.nyc.gov | http_404 |  | 2026-12-31T22:43:12Z |
-| condenast.wd5.myworkdayjobs.com | http_422 |  | 2026-12-31T22:43:12Z |
 | careers.siriusxm.com | network_error |  | 2026-12-31T21:42:54Z |
 | numismatics.org | network_error |  | 2026-12-31T22:43:12Z |
 | www.dctvny.org | network_error |  | 2026-12-31T22:07:04Z |
-| 70facesmedia.org | ok |  | 2026-12-31T21:42:54Z |
-| aliceandolivia.hire.trakstar.com | ok |  | 2026-12-31T21:42:54Z |
+| 70facesmedia.org | ok |  | 2027-01-02T08:03:33Z |
+| aliceandolivia.hire.trakstar.com | ok |  | 2027-01-02T08:03:33Z |
 | allstars.org | ok |  | 2026-12-31T21:42:54Z |
 | amshq.org | ok |  | 2026-12-31T22:43:12Z |
 | anthologyfilmarchives.org | ok |  | 2026-12-31T21:42:54Z |
 | aperture.org | ok |  | 2026-12-31T22:43:12Z |
 | apexforyouth.org | ok |  | 2026-12-31T21:42:54Z |
-| api.ashbyhq.com | ok |  | 2026-12-31T22:43:12Z |
-| api.lever.co | ok |  | 2026-12-31T22:43:12Z |
-| app.trinethire.com | ok |  | 2026-12-31T22:07:04Z |
-| apply.workable.com | ok |  | 2026-12-31T22:43:12Z |
+| api.ashbyhq.com | ok |  | 2027-01-02T08:03:33Z |
+| api.lever.co | ok |  | 2027-01-02T08:03:33Z |
+| app.trinethire.com | ok |  | 2027-01-02T08:03:33Z |
+| apply.workable.com | ok |  | 2027-01-02T08:03:33Z |
+| arete.applicantstack.com | ok |  | 2027-01-02T08:03:33Z |
 | art-newyork.org | ok |  | 2026-12-31T22:43:12Z |
 | asianamericansforequality.applytojob.com | ok |  | 2026-12-31T22:07:04Z |
-| boards-api.greenhouse.io | ok |  | 2026-12-31T22:43:12Z |
-| boards.greenhouse.io | ok |  | 2026-12-31T22:43:12Z |
-| bricartsmedia.bamboohr.com | ok |  | 2026-12-31T22:43:12Z |
+| boards-api.greenhouse.io | ok |  | 2027-01-02T08:03:33Z |
+| boards.greenhouse.io | ok |  | 2027-01-02T08:03:33Z |
+| bricartsmedia.bamboohr.com | ok |  | 2027-01-02T08:03:33Z |
 | bridgepreparatorycharterschool.applytojob.com | ok |  | 2026-12-31T22:43:12Z |
 | buck.co | ok |  | 2026-12-31T21:42:54Z |
 | careers.paramount.com | ok |  | 2026-12-31T21:42:54Z |
@@ -2836,7 +3052,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | deepdub.ai | ok |  | 2026-12-31T21:42:54Z |
 | e4e.org | ok |  | 2026-12-31T22:43:12Z |
 | entertainmentcareers.net | ok |  | 2026-12-31T21:42:54Z |
-| exaltyouth.bamboohr.com | ok |  | 2026-12-31T22:43:12Z |
+| exaltyouth.bamboohr.com | ok |  | 2027-01-02T08:03:33Z |
 | fieldofvision.org | ok |  | 2026-12-31T21:42:54Z |
 | fifthavenue.nyc | ok |  | 2026-12-31T22:43:12Z |
 | filmforum.org | ok |  | 2026-12-31T21:42:54Z |
@@ -2853,13 +3069,14 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | herjustice.org | ok |  | 2026-12-31T22:43:12Z |
 | heterodoxacademy.org | ok |  | 2026-12-31T22:07:04Z |
 | hudsonriverpark.org | ok |  | 2026-12-31T22:07:04Z |
-| ieje.org | ok |  | 2026-12-31T21:42:54Z |
+| ieje.org | ok |  | 2027-01-02T08:03:33Z |
 | inwoodacademy.org | ok |  | 2026-12-31T22:07:04Z |
 | irishartscenter.applytojob.com | ok |  | 2026-12-31T22:43:12Z |
-| job-boards.greenhouse.io | ok |  | 2026-12-31T22:43:12Z |
-| jobs.ashbyhq.com | ok |  | 2026-12-31T22:43:12Z |
+| jazzgallery.org | ok |  | 2027-01-02T08:03:33Z |
+| job-boards.greenhouse.io | ok |  | 2027-01-02T08:03:33Z |
+| jobs.ashbyhq.com | ok |  | 2027-01-02T08:03:33Z |
 | jobs.jobvite.com | ok |  | 2026-12-31T22:07:04Z |
-| jobs.lever.co | ok |  | 2026-12-31T22:43:12Z |
+| jobs.lever.co | ok |  | 2027-01-02T08:03:33Z |
 | jobs.rand.org | ok |  | 2026-12-31T21:42:54Z |
 | knightcolumbia.org | ok |  | 2026-12-31T22:43:12Z |
 | lincnyc.org | ok |  | 2026-12-31T22:07:04Z |
@@ -2868,7 +3085,7 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | marcjacobs.applytojob.com | ok |  | 2026-12-23T12:23:57Z |
 | movingimage.us | ok |  | 2026-12-31T21:42:54Z |
 | nepgroup.com | ok |  | 2026-12-31T21:42:54Z |
-| newmusicusa.org | ok |  | 2026-12-31T22:07:04Z |
+| newmusicusa.org | ok |  | 2027-01-02T08:03:33Z |
 | nutopia.com | ok |  | 2026-12-31T21:42:54Z |
 | nypl.pinpointhq.com | ok |  | 2026-12-31T22:07:04Z |
 | opportunitynetwork.org | ok |  | 2026-12-31T22:43:12Z |
@@ -2876,9 +3093,9 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | papercup.com | ok |  | 2026-12-31T21:42:54Z |
 | pointsourceyouth.bamboohr.com | ok |  | 2026-12-31T22:43:12Z |
 | pucknews.applytojob.com | ok |  | 2026-12-31T22:07:04Z |
-| ragbone.applytojob.com | ok |  | 2026-12-31T22:43:12Z |
+| ragbone.applytojob.com | ok |  | 2027-01-02T08:03:33Z |
 | reacschool.schoolinsites.com | ok |  | 2026-12-31T22:43:12Z |
-| rfcuny.wd108.myworkdayjobs.com | ok |  | 2026-12-31T22:43:12Z |
+| rfcuny.wd108.myworkdayjobs.com | ok |  | 2027-01-02T08:03:33Z |
 | rooftopfilms.com | ok |  | 2026-12-31T21:42:54Z |
 | rosalyn-yalow-charter-school.breezy.hr | ok |  | 2026-12-31T22:43:12Z |
 | rpa.org | ok |  | 2026-12-31T22:43:12Z |
@@ -2888,18 +3105,22 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | studentsachieve.applytojob.com | ok |  | 2026-12-31T21:42:54Z |
 | sundance.org | ok |  | 2026-12-31T21:42:54Z |
 | swissinstitute.net | ok |  | 2026-12-31T22:07:04Z |
-| tfana.org | ok |  | 2026-12-31T21:42:54Z |
+| tadatheater.com | ok |  | 2027-01-02T08:03:33Z |
+| tfana.org | ok |  | 2027-01-02T08:03:33Z |
+| theactingcompany.org | ok |  | 2027-01-02T08:03:33Z |
 | thegotham.org | ok |  | 2026-12-31T21:42:54Z |
 | tribecafilm.applytojob.com | ok |  | 2026-12-23T12:23:57Z |
 | trickleup.org | ok |  | 2026-12-31T22:43:12Z |
-| vhr-pbs.wd115.myworkdayjobs.com | ok |  | 2026-12-31T22:43:12Z |
+| vertexacademies.applytojob.com | ok |  | 2027-01-02T08:03:33Z |
+| vhr-pbs.wd115.myworkdayjobs.com | ok |  | 2027-01-02T08:03:33Z |
 | wforce.applicantstack.com | ok |  | 2026-12-31T22:43:12Z |
 | wonderdynamics.applytojob.com | ok |  | 2026-12-23T12:23:57Z |
 | www.afrolatinjazz.org | ok |  | 2026-12-31T22:07:04Z |
-| www.aimeleondore.com | ok |  | 2026-12-31T21:42:54Z |
+| www.aimeleondore.com | ok |  | 2027-01-02T08:03:33Z |
 | www.anthologyfilmarchives.org | ok |  | 2026-12-31T21:42:54Z |
 | www.bam.org | ok |  | 2026-12-31T21:42:54Z |
-| www.bellwetherstaffing.com | ok |  | 2026-12-31T21:42:54Z |
+| www.bellwetherstaffing.com | ok |  | 2027-01-02T08:03:33Z |
+| www.bike.nyc | ok |  | 2027-01-02T08:03:33Z |
 | www.brooklynkids.org | ok |  | 2026-12-31T21:42:54Z |
 | www.careers-page.com | ok |  | 2026-12-31T22:43:12Z |
 | www.changesummer.org | ok |  | 2026-12-31T22:43:12Z |
@@ -2914,12 +3135,13 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | www.filmlinc.org | ok |  | 2026-12-31T21:42:54Z |
 | www.gillenbrewer.com | ok |  | 2026-12-31T22:43:12Z |
 | www.globalprivatecapital.org | ok |  | 2026-12-31T22:07:04Z |
+| www.humanitiesny.org | ok |  | 2027-01-02T08:03:33Z |
 | www.ilchs.org | ok |  | 2026-12-31T22:43:12Z |
 | www.ipsos.com | ok |  | 2026-12-31T21:42:54Z |
 | www.ivyhillprep.org | ok |  | 2026-12-31T22:43:12Z |
 | www.jewishjobs.com | ok |  | 2026-12-31T22:07:04Z |
 | www.law.cuny.edu | ok |  | 2026-12-31T22:43:12Z |
-| www.mccorklecasting.com | ok |  | 2026-12-31T21:42:54Z |
+| www.mccorklecasting.com | ok |  | 2027-01-02T08:03:33Z |
 | www.metroqueens.org | ok |  | 2026-12-31T22:43:12Z |
 | www.mind-builders.org | ok |  | 2026-12-31T22:43:12Z |
 | www.mlb.com | ok |  | 2026-12-31T22:07:04Z |
@@ -2929,11 +3151,11 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 | www.nycfirst.org | ok |  | 2026-12-31T22:43:12Z |
 | www.paycomonline.net | ok |  | 2026-12-31T22:43:12Z |
 | www.projectbasta.com | ok |  | 2026-12-31T22:07:04Z |
-| www.pw.org | ok |  | 2026-12-31T22:07:04Z |
+| www.pw.org | ok |  | 2027-01-02T08:03:33Z |
 | www.respeecher.com | ok |  | 2026-12-31T21:42:54Z |
 | www.riverdaleonline.org | ok |  | 2026-12-31T22:07:04Z |
 | www.seedcommons.org | ok |  | 2026-12-31T22:43:12Z |
-| www.sobro.org | ok |  | 2026-12-31T22:07:04Z |
+| www.sobro.org | ok |  | 2027-01-02T08:03:33Z |
 | www.tapestry.com | ok |  | 2026-12-23T12:23:57Z |
 | www.thelangschool.org | ok |  | 2026-12-31T22:43:12Z |
 | www.theparisreview.org | ok |  | 2026-12-31T22:43:12Z |
@@ -2943,11 +3165,10 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 
 ## Employer coverage
 
-- employers in database: **2051**
-- employers whose current openings were actually reached: **1889**
-- status `not_checked`: 68
+- employers in database: **2201**
+- employers whose current openings were actually reached: **2107**
 - status `board_found`: 5
-- status `ok`: 1872
+- status `ok`: 2090
 - status `rate_limited`: 12
 - status `unresolved`: 94
 
@@ -2956,10 +3177,10 @@ Boards that exist under a guessed slug but were **rejected** as belonging to a d
 - DEAD: 198
 - LIKELY_LIVE: 59
 - LIVE_CONFIRMED: 858
-- UNCERTAIN: 678
+- UNCERTAIN: 683
 - tier REJECT: 940
-- tier RESEARCH_ONLY: 326
+- tier RESEARCH_ONLY: 328
 - tier STRETCH: 199
 - tier APPLY_GOOD_FIT: 182
-- tier PART_TIME: 78
+- tier PART_TIME: 81
 - tier APPLY_NOW: 68
