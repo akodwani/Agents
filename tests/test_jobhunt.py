@@ -664,7 +664,9 @@ class TestPdfPostingsAndEmptyPages(unittest.TestCase):
         from jobhunt.discover import scrape_careers_page
         from jobhunt.fetch import Response
         for line in ("There are currently no job openings at Aperture.", "There are no open positions available right now.",
-                     "There are currently no open opportunities.", "JOB OPENING\n No items found."):
+                     "There are currently no open opportunities.", "JOB OPENING\n No items found.",
+                     "There are no jobs listed at this time.", "At the moment, we don't have any open positions.",
+                     "Please check back for future job listings."):
             class F:
                 def get(self, url, **k):
                     return Response(url, 200, f"<html><body><h1>Careers</h1><p>{line}</p></body></html>", True, "", url)
@@ -682,6 +684,15 @@ class TestOpeningsWrittenOnTheCareersPage(unittest.TestCase):
             def get(self, u, **k):
                 return Response(u, 200, html, True, "", u)
         return scrape_careers_page(url, F())
+
+    def test_check_back_line_does_not_hide_an_opening(self):
+        jobs = self.scrape(f"<h2>House Manager</h2>{self.BODY}<h2>Later</h2><p>Check back for future openings.</p>")
+        self.assertEqual([j["title"] for j in jobs], ["House Manager"])
+
+    def test_applicantstack_postings_are_read(self):
+        jobs = self.scrape('<a href="/x/detail/a2u39t8pfzjt">Group Leader</a><a href="/x/login">Log in</a>',
+                           "https://arete.applicantstack.com/x/openings")
+        self.assertEqual([j["url"] for j in jobs], ["https://arete.applicantstack.com/x/detail/a2u39t8pfzjt"])
 
     def test_each_heading_is_its_own_posting(self):
         jobs = self.scrape(f"<h2>Front Desk Associate</h2>{self.BODY}<h3>Location: Brooklyn, NY</h3>"

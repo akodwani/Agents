@@ -97,7 +97,7 @@ def resolve_ats(careers_url: str, f: Fetcher) -> tuple[str | None, str | None, s
     return None, None, None
 
 
-JOB_URL_RE = re.compile(r"/(?:job|jobs|career|careers|position|posting|opening|vacanc|view)[s]?/[^/]+", re.I)
+JOB_URL_RE = re.compile(r"/(?:job|jobs|career|careers|position|posting|opening|vacanc|view)[s]?/[^/]+|^/x/detail/[a-z0-9]+", re.I)
 
 _ROLE_WORD = re.compile(r"\b(assistant|associate|coordinator|specialist|manager|producer|intern|editor|writer|"
                         r"analyst|receptionist|director|designer|planner|stylist|agent|representative|lead|technician|tech|"
@@ -115,7 +115,10 @@ _PAGE_TITLE = re.compile(r"^(?:current |open |all )?(?:jobs?|careers?|positions?
                          r"(?: archives?| openings?| opportunities| listings?)?$", re.I)
 _NO_OPENINGS = re.compile(r"\bno (?:current(?:ly)? |other )?(?:open|available|job|vacan|employment)\w*(?: job| career)?\s*"
                           r"(?:positions?|openings?|opportunit\w+|roles|vacancies|right now|at (?:this|the)|at)|"
-                          r"job openings?\s+no items found|not (?:currently )?hiring", re.I)
+                          r"job openings?\s+no items found|not (?:currently )?hiring|\bno jobs (?:are )?(?:currently )?(?:listed|posted|available)|"
+                          r"\b(?:don['\u2019]t|do not) (?:currently )?have any (?:open|available|job)", re.I)
+# Said by pages with nothing open, but also under a list of openings.
+_CHECK_BACK = re.compile(r"\bcheck back\b.{0,20}\bfor (?:future|new) (?:job|opening|opportunit|position)", re.I)
 # A posting published as a PDF: named for a role or as a job description.
 _PDF_POSTING = re.compile(r"(?:^|[-_ ])(?:jd|job|position|hiring)(?:[-_ .]|$)|/jobs?/", re.I)
 _PDF_OTHER = re.compile(r"application|benefit|policy|guide|handbook|form\b|notice|\bmap\b|report|adjunct|faculty", re.I)
@@ -406,6 +409,8 @@ def scrape_careers_page(careers_url: str, f: Fetcher) -> list[dict]:
         return []
     if not out:
         out = page_sections(r.text, r.url)
+    if not out and _CHECK_BACK.search(html_to_text(r.text, limit=20000)):
+        return []
     if not out:
         # A careers page with no posting links may be the posting itself.
         out.append({"url": r.url, "application_url": r.url, "title": "", "location": "",
